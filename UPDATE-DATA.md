@@ -197,4 +197,25 @@ Dữ liệu ở `data/projects-deep.js`. Sửa trong `tools/gen_deep.py` rồi c
 - Thêm trường handover: "quý II/2029" vào profile-cxl.js.- Kết luận đầu báo cáo theo tài chính khách (điểm không đổi): thiếu vốn tự có ngay cả khi vay tối đa → "Dự án tốt, nhưng chưa vừa tài chính của bạn" + gợi ý căn rẻ hơn / dự án thay thế; trả thẳng nhưng thiếu tiền (vay thêm thì đủ) → giữ kết luận, thêm câu lưu ý cần vay thêm. Hai trường hợp này hiện màu cam.- Câu trọng số viết bằng lời thường ("tính gấp đôi", "tính gấp rưỡi", "chỉ tính một nửa"...) thay cho ký hiệu ×2, ×1,5, kèm ví dụ.
 - HSG thời hạn sở hữu: lâu dài (căn hộ để ở trong dự án nhà ở thương mại; đất ở sử dụng ổn định lâu dài theo Luật Đất đai 2024 Điều 171, Nghị định 102/2024). Chưa thấy văn bản riêng của dự án nêu thời hạn; khi ký HĐMB đối chiếu mục thời hạn.
 - Ô "Tài chính" của mọi dự án tính theo vốn khách: thiếu tiền trả thẳng / thiếu vốn tự có kể cả khi vay 70% không còn ghi "Đạt". Lời kết luận đổi 1PN → 1BR.
-- Thử lại: 864 tổ hợp HSG + 42 dự án × 4 tình huống, không lỗi.
+- Thử lại: 864 tổ hợp HSG + 42 dự án × 4 tình huống, không lỗi.- Khách thiếu nhiều tiền (số tiền có, theo cách trả đã chọn, chưa tới 70% giá căn rẻ nhất của dòng đang xem) ở dự án Masterise: mục thay thế đổi thành "Lựa chọn vừa với số tiền của bạn", liệt kê tới 5 dự án Masterise khác (ưu tiên cùng thành phố) có dòng căn vừa tiền khi vay tối đa 70%, kèm vốn tự có cần, khoảng cách về trung tâm, điểm dòng căn rẻ nhất.
+## 15/12/2026 – giao diện dễ đọc (theo góp ý người dùng thử)
+- A. Đầu báo cáo là thẻ kết luận: vòng điểm, câu kết luận ngắn, nhãn trạng thái (pháp lý, tài chính, số rủi ro – bấm để mở tab Việc cần làm), các ô số: giá dòng căn, nhận nhà / tình trạng, khoảng cách về trung tâm, giá thuê.
+- B. 15 tiêu chí thu thành dòng có biểu tượng, thanh điểm, điểm; bấm mới mở lý do và con số; nút "Mở tất cả / Thu gọn". Cách tính điểm (trọng số) chuyển vào mục thu gọn "Cách tính điểm". Tiêu chí chất lượng vị trí căn luôn mở để chọn mặt căn, tầng.
+- C. Báo cáo chia 4 tab: Tổng quan, Tiền và thanh toán, Lựa chọn khác, Việc cần làm. Trên điện thoại tab xếp 2×2; bảng lựa chọn khác thành dạng thẻ.
+- D. Tab Tiền: ô số (vốn tự có, khoản vay, trả góp mỗi tháng, thu nhập nên có; trả thẳng thì tổng tiền, cách trả, tiền lãi 0 đ); lịch đóng tiền dạng thanh tiến độ và các mốc; phần diễn giải dài để trong mục thu gọn. Rủi ro và việc cần làm thành danh sách có biểu tượng. Tóm tắt nhanh: 3 điểm mạnh dạng nhãn xanh.
+- Nguồn số liệu thu gọn, bấm để xem. Trang báo cáo HSG ngắn lại khoảng một nửa (khoảng 10.500 px còn khoảng 5.400 px trên máy tính).
+- Thử lại: 864 tổ hợp HSG + 42 dự án × 4 tình huống (bấm cả 4 tab, nút Mở tất cả), không lỗi; kiểm tra trên điện thoại 375 px và chế độ tối.
+## 15/12/2026 (chiều) – gọn chiều dọc, lịch đóng tiền, tình trạng bàn giao
+- Sửa lỗi bố cục: khi mở một tiêu chí, phần chi tiết bị dồn sang nửa phải (trùng tên lớp CSS `.crit` cũ). Nay ô số liệu (khung vàng) nằm bên trái, xếp 2 cột; lý do và "Đọc thêm" bên phải. Trên điện thoại xếp lần lượt. Rút gọn 2 ô dài của HSG (thời hạn sở hữu, sổ hồng).
+- Lịch đóng tiền: khi vay (hoặc thiếu tiền, phương án vay thêm), mỗi đợt ghi rõ "Bạn đóng" hay "Ngân hàng giải ngân" và số tiền; thanh tiến độ 2 màu. Vốn tự có đóng trước, ngân hàng giải ngân phần sau. Bỏ câu "vay tới 70%, lãi 0%" bị lặp.
+- Đã rà: trả góp 8,8 tỷ lãi 10%/25 năm khoảng 80 tr/tháng; vốn tự có / khoản vay theo mức vay đã chọn; trả thẳng không còn chữ vay, lãi.
+- Lựa chọn thay thế: mỗi dự án ghi tình trạng bàn giao (✅ đã bàn giao, 🔄 đang bàn giao theo đợt, 🏗️ chưa bàn giao + thời điểm dự kiến). Bảng `HO` trong index.html, tra cứu 15/12/2026; mốc chưa thống nhất ghi "cần xác nhận".
+- Sửa chữ tiêu chí lấp đầy của Masteri Grand Coast, Lumière SpringBay: "Mới bàn giao một phần" thành "Chưa bàn giao (khu Ocean Park 2 đã có cư dân về ở theo đợt)"; giữ nguyên điểm.
+- Phát hiện (chưa sửa): Masteri Park Place (mpp) đang ghi ở Ocean Park 1, Gia Lâm, Hà Nội; thực tế dự án nằm trong The Global City, TP.HCM.
+- Thử lại: 864 tổ hợp HSG (thêm kiểm tra lịch đóng tiền cộng đủ 100%, phần ngân hàng đúng mức vay) + 42 dự án × 4 tình huống, không lỗi.
+## 15/12/2026 – sửa Masteri Park Place (mpp)
+- Dữ liệu cũ đặt nhầm dự án ở Vinhomes Ocean Park 1, Gia Lâm, Hà Nội. Thực tế là phân khu căn hộ của Masterise trong The Global City (Đỗ Xuân Hợp, Thủ Đức, TP.HCM), khoảng 1.728 căn, 4 tòa (Cafeland, Savills; cần xác nhận), chưa bàn giao, dự kiến khoảng quý I/2028.
+- Giữ giá rao 107–136 tr/m² (batdongsan, trang dự án này). Sửa: vị trí, cụm so giá (An Phú – Thảo Điền, TP.HCM), hạ tầng quanh dự án và view (theo The Global City), khoảng cách 12,3 km / 28 phút tới chợ Bến Thành, giá thuê tham khảo căn hộ trong The Global City (2PN 18–30 tr), lợi suất ước 2,5–3,3%, phí quản lý theo mức Masterise thường gặp, chu kỳ theo thị trường TP.HCM + chính sách Masterise, so sánh với The Global City, Lumière Riverside, Masteri Thảo Điền.
+- Bỏ Masteri Park Place khỏi bảng so sánh của Masteri Waterfront, Masteri Lakeside.
+- Sửa trong tools/gen_deep.py, gen_q15.py, gen_units.py rồi chạy lại; data/projects-2.js sửa tay. Lumière SpringBay, Masteri Grand Coast: đưa chữ "chưa bàn giao" vào gen_q15.py (lớp op2new) để chạy lại không mất.
+- Điểm dòng 2BR phiếu đầu tư từ 57 thành 61 do số liệu đúng vị trí (không nâng tay). Không còn xuất hiện trong gợi ý của dự án Hà Nội.

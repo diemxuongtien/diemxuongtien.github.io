@@ -1434,15 +1434,15 @@ const Q={
 "mpp": {
 "vitri": [
 70,
-"Google Maps (08/12/2026): 14,7 km, khoảng 33 phút lái xe tới Hồ Gươm (đo theo Vinhomes Ocean Park 1). Điểm = trung bình thang quãng đường và thang thời gian; giờ cao điểm thường lâu hơn."
+"Google Maps (08/12/2026): 12,3 km, khoảng 28 phút lái xe tới chợ Bến Thành (đo theo The Global City). Điểm = trung bình thang quãng đường và thang thời gian; giờ cao điểm thường lâu hơn."
 ],
 "ngoai": [
-75,
-"Khu ven trung tâm đã có dân cư; trường, bệnh viện, siêu thị trong bán kính vài km, một phần nằm trong đại đô thị."
+85,
+"Khu đô thị đã hình thành: trường, bệnh viện, chợ, siêu thị có sẵn quanh dự án."
 ],
 "laptl": [
-70,
-"Dự án mới nằm trong đại đô thị đã có cư dân; cần theo dõi tiến độ bàn giao từng tòa."
+55,
+"Chưa bàn giao (dự kiến khoảng quý I/2028); trong The Global City mới có cư dân khu nhà phố SOHO, các khu căn hộ đang xây và bàn giao dần."
 ],
 "cdt": [
 85,
@@ -1453,28 +1453,28 @@ const Q={
 "Căn hộ Vinhomes, Masterise ở đô thị lớn giữ giá tốt qua chu kỳ: giá rao Royal City, Symphony, Times City tăng bình quân 19–22%/năm trong 5 năm; Masteri Thảo Điền mở bán khoảng 35 tr/m² (2014), nay rao 50–85 tr/m²."
 ],
 "cpsh": [
-55,
-"Phí quản lý khoảng 20.000–21.000 đ/m², theo mức Masteri Waterfront cùng khu (chưa VAT; nguồn: trang môi giới, chưa phải biểu phí chính thức). Thêm gửi xe, bảo trì, nội thất. Thang: ≤10.000 85, ≤15.000 75, ≤20.000 65, cao hơn 55."
+65,
+"Phí quản lý khoảng 18.000–22.000 đ/m², mức thường gặp ở dự án Masterise (trang môi giới), chưa có biểu phí riêng (chưa VAT; nguồn: trang môi giới, chưa phải biểu phí chính thức). Thêm gửi xe, bảo trì, nội thất. Thang: ≤10.000 85, ≤15.000 75, ≤20.000 65, cao hơn 55."
 ],
 "qh": [
 75,
-"Hưởng hạ tầng phía Đông."
+"Gần Thủ Thiêm, Vành đai 2, cao tốc Long Thành."
 ],
 "xd": [
 80,
 "Masterise bàn giao theo chuẩn các dự án trước; dự án này chưa bàn giao nên chưa kiểm chứng."
 ],
 "chuky": [
-58,
-"Thị trường căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026) (đang có lợi thế đàm phán). Chỉ khoảng 40 tin rao bán lại: ít hàng, khó ép giá. Không mặc định giá giảm là đáy."
+65,
+"Thị trường căn hộ thứ cấp TP.HCM gần như đi ngang so với cùng kỳ (CBRE Q3/2026). Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư. Không mặc định giá giảm là đáy."
 ],
 "noi": [
-85,
-"Đại đô thị đang vận hành: công viên lớn, hồ, trường học, bệnh viện, trung tâm thương mại trong khu."
+70,
+"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."
 ],
 "thue": [
-30,
-"Lợi suất gộp 2PN (khoảng) khoảng 1,5–2%/năm; trừ thuế cho thuê 10%, trống 1 tháng/năm, phí và sửa chữa khoảng 0,3% giá trị: ròng khoảng 0,9–1,3%/năm, thấp hơn nhiều lãi vay 12–14%. Giá thuê là giá rao."
+50,
+"Lợi suất gộp 2PN (tham khảo giá thuê căn hộ trong The Global City) khoảng 2,5–3,3%/năm; trừ thuế cho thuê 10%, trống 1 tháng/năm, phí và sửa chữa khoảng 0,3% giá trị: ròng khoảng 1,8–2,4%/năm, thấp hơn nhiều lãi vay 12–14%. Giá thuê là giá rao."
 ],
 "rr": [
 60,
@@ -1505,7 +1505,7 @@ const Q={
 ],
 "laptl": [
 55,
-"Mới bàn giao một phần, khu vực còn ít dân; tốc độ lấp đầy phụ thuộc hạ tầng và việc làm quanh đó."
+"Chưa bàn giao (khu Ocean Park 2 đã có cư dân về ở theo đợt); tốc độ lấp đầy phụ thuộc hạ tầng và việc làm quanh đó."
 ],
 "cdt": [
 85,
@@ -1564,7 +1564,7 @@ const Q={
 ],
 "laptl": [
 55,
-"Mới bàn giao một phần, khu vực còn ít dân; tốc độ lấp đầy phụ thuộc hạ tầng và việc làm quanh đó."
+"Chưa bàn giao (khu Ocean Park 2 đã có cư dân về ở theo đợt); tốc độ lấp đầy phụ thuộc hạ tầng và việc làm quanh đó."
 ],
 "cdt": [
 85,
@@ -2605,7 +2605,7 @@ const Q={
 "_small": 0
 }
 };
-const S={"vtl": [["Lao Động: khu biệt thự Nam An Khánh lại ngập sâu", "https://news.laodong.vn/xa-hoi/khu-nha-lien-ke-trieu-do-o-ha-noi-lai-ngap-sau-trong-nuoc-1587327.ldo"], ["Tiền Phong: Mua nhà triệu USD vẫn loay hoay chống ngập", "https://tienphong.vn/mua-nha-trieu-usd-van-loay-hoay-chong-ngap-post1877748.tpo"]], "vgpd": [["RFA (11/2026): Cần Giờ còn gì dưới bãi bồi", "https://rfa.org/vietnamese/trong-nuoc/2026/11/28/vin-can-gio-du-an-vinhomes-vingroup/"], ["Chính sách bán hàng Green Paradise từ 19/11/2026 (trang môi giới)", "https://vinhome.com.vn/news/chinh-sach-ban-hang-vinhomes-green-paradise-can-gio-thang-11-2026/"]], "vhvb": [["RFA (11/2026): ĐTM Vinhomes Làng Vân", "https://rfa.org/vietnamese/trong-nuoc/2026/11/09/vinhomes-lang-van-deo-hai-van-vingroup/"]], "vwc": [["VietnamFinance: Vinhomes Wonder City tăng tốc (cư dân từ 3/2026)", "https://vietnamfinance.vn/vinhomes-wonder-city-tang-toc-cung-cu-hich-ha-tang-va-ban-le-phia-tay-ha-noi-d145147.html"]], "vgp": [["VTC News (1/2026): Vành đai 3 và Vinhomes Grand Park, hơn 70.000 cư dân", "https://vtcnews.vn/duong-vanh-dai-3-tai-dinh-vi-vinhomes-grand-park-tren-ban-do-megacity-moi-ar1000199.html"]], "smc": [["Phí dịch vụ Vinhomes Smart City (trang môi giới)", "https://camnangvinhomes.com/tong-hop-cac-loai-phi-dich-vu-tai-vinhomes-smart-city-hang-thang.html"]], "mwf": [["Ocean City: phí quản lý Masteri Waterfront", "https://myoceancity.vn/help-center/masteri-waterfront-c1132.html"]], "vcp": [["Phí quản lý Vinhomes Central Park (trang môi giới)", "https://chothuevinhomescentralpark.com/phi-quan-ly-vinhomes-central-park/"]], "tch": [["Phí dịch vụ Times City (trang môi giới)", "https://vinhomesland.vn/phi-dich-vu-vinhomes-times-city/"]], "metro": [["Phí dịch vụ Vinhomes Metropolis (OneHousing)", "https://onehousing.vn/blog/phi-dich-vu-chung-cu-vinhomes-metropolis-la-bao-nhieu-n17t"]], "gbay": [["Phí dịch vụ Vinhomes Green Bay (An Việt Land)", "https://anvietland.vn/thong-tin-chi-tiet-ve-phi-dich-vu-tai-vinhomes-green-bay-me-tri/"]], "mtd": [["OneHousing: phí dịch vụ các dự án Masterise", "https://onehousing.vn/thong-tin-va-doi-song/tham-khao-phi-dich-vu-tai-cac-du-an-masterise-homes"], ["VnExpress (2014): mở bán Masteri Thảo Điền", "https://vnexpress.net/mo-ban-du-an-masteri-thao-dien-3098302.html"]], "vgr": [["Thư Viện Nhà Đất: phí quản lý chung cư Vinhomes TP.HCM", "https://thuviennhadat.vn/bat-dong-san/phi-quan-ly-chung-cu-vinhomes-tai-tphcm-2025-chi-tiet-nhat-17157.html"]], "mga": [["Phí dịch vụ chung cư Masterise tại Global Gate Cổ Loa (trang môi giới)", "https://vinhomescoloadonganh.com.vn/phi-dich-vu-chung-cu-masterise"]], "hlx": [["Chính sách bán hàng Hạ Long Xanh 11/2026 (trang môi giới)", "https://vinhomeshalongxanh.vn/chinh-sach-ban-hang-vinhomes-ha-long-xanh"]], "tgc": [["REB: giá và chính sách các phân khu The Global City (11/2026)", "https://reb.vn/gia-ban-chinh-sach-ban-hang-cac-phan-khu-tai-the-global-city-cua-masterise-homes/"]], "cxl": [["Chính sách lãi suất Masterise Homes 2026 (trang môi giới)", "https://masterisehomesland.vn/tin-tuc/chinh-sach-lai-suat-dac-quyen-masterise-homes-2026/"]]};
+const S={"vtl": [["Lao Động: khu biệt thự Nam An Khánh lại ngập sâu", "https://news.laodong.vn/xa-hoi/khu-nha-lien-ke-trieu-do-o-ha-noi-lai-ngap-sau-trong-nuoc-1587327.ldo"], ["Tiền Phong: Mua nhà triệu USD vẫn loay hoay chống ngập", "https://tienphong.vn/mua-nha-trieu-usd-van-loay-hoay-chong-ngap-post1877748.tpo"]], "vgpd": [["RFA (11/2026): Cần Giờ còn gì dưới bãi bồi", "https://rfa.org/vietnamese/trong-nuoc/2026/11/28/vin-can-gio-du-an-vinhomes-vingroup/"], ["Chính sách bán hàng Green Paradise từ 19/11/2026 (trang môi giới)", "https://vinhome.com.vn/news/chinh-sach-ban-hang-vinhomes-green-paradise-can-gio-thang-11-2026/"]], "vhvb": [["RFA (11/2026): ĐTM Vinhomes Làng Vân", "https://rfa.org/vietnamese/trong-nuoc/2026/11/09/vinhomes-lang-van-deo-hai-van-vingroup/"]], "vwc": [["VietnamFinance: Vinhomes Wonder City tăng tốc (cư dân từ 3/2026)", "https://vietnamfinance.vn/vinhomes-wonder-city-tang-toc-cung-cu-hich-ha-tang-va-ban-le-phia-tay-ha-noi-d145147.html"]], "vgp": [["VTC News (1/2026): Vành đai 3 và Vinhomes Grand Park, hơn 70.000 cư dân", "https://vtcnews.vn/duong-vanh-dai-3-tai-dinh-vi-vinhomes-grand-park-tren-ban-do-megacity-moi-ar1000199.html"]], "smc": [["Phí dịch vụ Vinhomes Smart City (trang môi giới)", "https://camnangvinhomes.com/tong-hop-cac-loai-phi-dich-vu-tai-vinhomes-smart-city-hang-thang.html"]], "mwf": [["Ocean City: phí quản lý Masteri Waterfront", "https://myoceancity.vn/help-center/masteri-waterfront-c1132.html"]], "vcp": [["Phí quản lý Vinhomes Central Park (trang môi giới)", "https://chothuevinhomescentralpark.com/phi-quan-ly-vinhomes-central-park/"]], "tch": [["Phí dịch vụ Times City (trang môi giới)", "https://vinhomesland.vn/phi-dich-vu-vinhomes-times-city/"]], "metro": [["Phí dịch vụ Vinhomes Metropolis (OneHousing)", "https://onehousing.vn/blog/phi-dich-vu-chung-cu-vinhomes-metropolis-la-bao-nhieu-n17t"]], "gbay": [["Phí dịch vụ Vinhomes Green Bay (An Việt Land)", "https://anvietland.vn/thong-tin-chi-tiet-ve-phi-dich-vu-tai-vinhomes-green-bay-me-tri/"]], "mtd": [["OneHousing: phí dịch vụ các dự án Masterise", "https://onehousing.vn/thong-tin-va-doi-song/tham-khao-phi-dich-vu-tai-cac-du-an-masterise-homes"], ["VnExpress (2014): mở bán Masteri Thảo Điền", "https://vnexpress.net/mo-ban-du-an-masteri-thao-dien-3098302.html"]], "vgr": [["Thư Viện Nhà Đất: phí quản lý chung cư Vinhomes TP.HCM", "https://thuviennhadat.vn/bat-dong-san/phi-quan-ly-chung-cu-vinhomes-tai-tphcm-2025-chi-tiet-nhat-17157.html"]], "mga": [["Phí dịch vụ chung cư Masterise tại Global Gate Cổ Loa (trang môi giới)", "https://vinhomescoloadonganh.com.vn/phi-dich-vu-chung-cu-masterise"]], "hlx": [["Chính sách bán hàng Hạ Long Xanh 11/2026 (trang môi giới)", "https://vinhomeshalongxanh.vn/chinh-sach-ban-hang-vinhomes-ha-long-xanh"]], "mpp": [["Cafeland: phân khu Masteri Park Place, The Global City (khoảng 1.728 căn, 4 tòa)", "https://cafeland.vn/du-an/phan-khu-masteri-park-place-the-global-city-tphcm-4713.html"]], "tgc": [["REB: giá và chính sách các phân khu The Global City (11/2026)", "https://reb.vn/gia-ban-chinh-sach-ban-hang-cac-phan-khu-tai-the-global-city-cua-masterise-homes/"]], "cxl": [["Chính sách lãi suất Masterise Homes 2026 (trang môi giới)", "https://masterisehomesland.vn/tin-tuc/chinh-sach-lai-suat-dac-quyen-masterise-homes-2026/"]]};
 window.DXT_DATA.marketSrc=(window.DXT_DATA.marketSrc||[]).concat([["VnEconomy: dự án Vingroup trong cuộc đua ngược dòng (giá tăng 19–22%/năm)", "https://vneconomy.vn/du-an-cua-vingroup-trong-cuoc-dua-nguoc-dong.htm"], ["CafeF: giá thứ cấp Hà Nội giảm 8% so với cùng kỳ (CBRE Q3/2026)", "https://cafef.vn/thanh-khoan-chung-cu-lao-doc-gia-thu-cap-tai-ha-noi-quay-dau-giam-188261118114059863.chn"], ["Tiền Phong: giá căn hộ thứ cấp Hà Nội, TP.HCM về khoảng 60 triệu/m²", "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo"], ["VnExpress: Hà Nội áp trần giá dịch vụ chung cư 16.500 đ/m²", "https://vnexpress.net/ha-noi-tiep-tuc-ap-tran-gia-dich-vu-chung-cu-16-500-dong-mot-m2-4877080.html"]]);
 for(const p of window.DXT_DATA.projects){ if(Q[p.id]) p.q15=Object.assign({},Q[p.id],p.q15||{}); if(S[p.id]) p.src=(p.src||[]).concat(S[p.id]); }
 })();
