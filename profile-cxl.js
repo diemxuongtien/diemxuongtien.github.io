@@ -1,0 +1,164 @@
+/* Hồ sơ riêng Lumière Hanoi Seasons Garden (id "cxl"), cập nhật 14/12/2026.
+   Dự án có hồ sơ riêng thì trang web dùng hồ sơ này thay cho cách chấm chung:
+   - chỉ hỏi loại sản phẩm dự án có (HSG chỉ có căn hộ), chọn tòa rồi chọn dòng căn của tòa đó;
+   - hướng, view theo đúng mặt tòa trên mặt bằng chủ đầu tư;
+   - các tiêu chí viết riêng cho dự án.
+   Số liệu chưa xác thực ghi "khoảng" hoặc "cần xác nhận với CĐT". Giá là giá rao / dự kiến. */
+window.DXT_PROFILE = window.DXT_PROFILE || {};
+window.DXT_PROFILE.cxl = {
+ kinds: ["hi"],
+ updated: "15/12/2026",
+ handover: "quý II/2029",
+ /* phương án thanh toán theo chính sách bán hàng đăng báo (Báo Hà Tĩnh 01/06/2026, dẫn website dự án) */
+ pay: {
+  steps: [[0.10, "Ký thỏa thuận đặt mua"], [0.10, "Khoảng 60 ngày sau"], [0.05, "Ký HĐMB (dự kiến 10/2026)"], [0.75, "Phần còn lại: các đợt khoảng 5% mỗi quý, đợt cuối khi nhận bàn giao (dự kiến quý II/2029)"]],
+  perks: ["Vay tới 70%, hỗ trợ lãi suất 0% tới bàn giao", "Miễn phí quản lý 24 tháng (48 tháng nếu đã sở hữu sản phẩm Masterise)", "Chiết khấu thanh toán sớm: CĐT chưa công bố mức, hỏi bảng tính"],
+  src: "chính sách bán hàng đăng trên Báo Hà Tĩnh 01/06/2026, dẫn website dự án; bài không nêu số đợt và tỷ lệ đợt cuối, đối chiếu bản chính sách hiện hành"
+ },
+ zone: "Phân khu The Bloom: tòa L1 và L2 (một số tài liệu bán hàng gọi là The Petal, P1 và P2)",
+ pm: [120, 180],
+ pmNote: "giá rao / dự kiến khoảng 120–180 triệu/m² thông thủy theo tiến độ thanh toán chuẩn, tùy tầng, hướng; thanh toán sớm thấp hơn (trang phân phối, Market Times)",
+ /* L1, L2: số căn mỗi sàn điển hình theo mặt bằng tầng CĐT công bố (nhavin.vn đăng lại, đối chiếu mặt bằng tổng thể) */
+ towers: {
+  L1: {name: "Tòa L1", per: 23, lifts: 14, short: "46 tầng, có studio và căn lớn",
+   info: "46 tầng: tầng 1–2 shophouse, tầng 3–4 tiện ích cư dân, căn hộ từ tầng 5 đến 46. Sàn điển hình khoảng 23 căn, 14 thang máy, 3 thang bộ. Tầng 23 là tầng lánh nạn, ít căn hơn.",
+   units: {
+    "Studio": {a: [27, 28.5], n: 1, k: "warn", t: "Studio", note: "Chỉ 1 căn mỗi sàn (trục 12), quay vào sân trong. Hợp người độc thân hoặc cho thuê; tệp mua lại hẹp vì người ở lâu dài thường cần phòng ngủ riêng."},
+    "1BR": {a: [46, 60], n: 5, k: "ok", note: "5 căn mỗi sàn (trục 05, 09, 11, 15, 19). Diện tích rộng hơn 1BR tòa L2."},
+    "1BR+": {a: [77, 85], n: 7, k: "ok", note: "7 căn mỗi sàn, là dòng nhiều nhất tòa L1. Bản 1BR+ ở L1 có 2 WC và phòng đa năng, diện tích 77–85 m², gần bằng một căn 2BR; dùng được như 2 phòng ngủ cho gia đình trẻ."},
+    "2BR": {a: [77, 88], n: 4, k: "ok", note: "4 căn mỗi sàn (trục 02, 03, 05A, 10), 2 WC. Nhóm khách ở thực đông nhất, dễ bán lại."},
+    "2BR+": {a: [100, 120], n: 3, k: "ok", note: "3 căn mỗi sàn (trục 01, 08A, 18A), có phòng đa năng làm phòng thứ 3 khi con lớn."},
+    "3BR+": {a: [131, 142], n: 3, k: "warn", note: "3 căn mỗi sàn (trục 06, 18, 23; căn 23 là căn góc bo cong). Hợp gia đình đa thế hệ; tổng tiền lớn nên tệp mua lại hẹp."},
+    "Penthouse": {a: null, n: 0, k: "warn", t: "Duplex / Penthouse", note: "Chỉ ở các tầng trên cùng, số lượng rất ít; trang phân phối ghi khoảng 124–377 m². Chưa có bảng giá riêng, cần xác nhận với CĐT."}
+   },
+   faces: [
+    ["Mặt đường Nguyễn Trãi – hướng Tây Bắc", 76, "Nhìn ra phố, Royal City và tuyến metro 2A; thoáng, view thành phố đẹp nhất về đêm. Tầng thấp nghe ồn xe và tàu; từ tầng trung trở lên ồn, bụi giảm rõ, kính Low-E cản nắng chiều. Trục 01, 02, 03, 05A, 05."],
+    ["Sân trong – hướng Đông Nam", 88, "Nhìn xuống sân nội khu (bể bơi, vườn) giữa L1 và L2; hướng mát, yên tĩnh. Bên kia sân là tòa L2. Trục 08, 08A, 09, 10, 11, 12."],
+    ["Mặt Tây Nam – vườn, quảng trường của dự án", 74, "Nhìn ra vườn và quảng trường phía Tây Nam; xanh nhưng nắng chiều. Trục 18, 19, 20, 21, 22."],
+    ["Sân trong – hướng Đông Bắc", 80, "Nhìn vào sân nội khu; nắng sáng, ít nắng chiều. Trục 12A, 15, 15A, 16, 18A."],
+    ["Căn góc 23 – Tây Bắc và Tây Nam (phố và vườn)", 90, "Căn 3BR+ bo cong kính ở góc tòa, hai mặt view: phố Nguyễn Trãi, Royal City và vườn phía Tây Nam. Từ tầng trung trở lên nhìn được toàn cảnh phía Tây thành phố; nắng chiều hai mặt nên cần rèm, kính Low-E."],
+    ["Căn góc 18 – Tây Nam và Đông Nam (vườn, mảng xanh)", 92, "Căn 3BR+ cuối dãy, hai mặt nhìn vườn, quảng trường và mảng xanh của dự án, xa mặt đường nên yên tĩnh."],
+    ["Căn góc 06 – Tây Bắc và Đông Bắc (phố, hướng Ngã Tư Sở)", 88, "Căn 3BR+ đầu dãy, hai mặt view phố và phía trung tâm; tầng cao nhìn về hướng nội đô cũ."]
+   ]},
+  L2: {name: "Tòa L2", per: 26, lifts: 15, short: "43 tầng, nhiều 1BR, không có studio",
+   info: "43 tầng: tầng 1 shophouse, tầng 2–3 tiện ích cư dân, căn hộ từ tầng 4 đến 43. Sàn điển hình khoảng 26 căn, 15 thang máy, 3 thang bộ. Tầng 20 và 32 có gian lánh nạn, ít căn hơn. Không có studio.",
+   units: {
+    "1BR": {a: [47, 52], n: 10, k: "ok", note: "10 căn mỗi sàn, là dòng nhiều nhất tòa L2. Tổng tiền thấp nhất dự án nên dễ tìm người mua, người thuê; (số căn cạnh tranh tính ở mục khan hiếm dòng căn)."},
+    "1BR+": {a: [67, 76], n: 2, k: "ok", note: "Chỉ 2 căn mỗi sàn (trục 11, 20), 2 WC và phòng đa năng. Hiếm hơn 1BR+ tòa L1 nhưng nhỏ hơn khoảng 10 m²."},
+    "2BR": {a: [75, 84], n: 9, k: "ok", note: "9 căn mỗi sàn, 2 WC. Nhóm khách ở thực đông nhất."},
+    "2BR+": {a: [97, 106], n: 4, k: "ok", note: "4 căn mỗi sàn (trục 01, 08, 15, 26), có phòng đa năng."},
+    "3BR+": {a: [126.7, 126.7], n: 1, k: "warn", note: "Chỉ 1 căn mỗi sàn (trục 15A), 126,7 m². Rất hiếm trong tòa; tổng tiền lớn nên tệp mua lại hẹp."}
+   },
+   faces: [
+    ["Mặt Đông Nam – trường học, mảng xanh trung tâm", 88, "Nhìn về trường học và mảng xanh giữa dự án; hướng mát. Gần trường thì tiện cho con nhưng giờ tan học đông. Dãy ngoài phía Đông Nam (trục 09, 10, 11, 12A, 15A)."],
+    ["Sân trong – hướng Tây Bắc", 74, "Nhìn vào sân nội khu và sang tòa L1; nắng chiều nhẹ vì L1 che một phần. Dãy trong (trục 15, 16, 18, 18A, 19, 20)."],
+    ["Mặt Đông Bắc – phía Ngã Tư Sở", 78, "Nhìn ra khu dân cư phía Đông Bắc; nắng sáng, mát chiều. Căn đầu tòa sát đường Nguyễn Trãi nhìn được một phần phố, ồn hơn. Dãy ngoài phía Đông Bắc (trục 01, 02, 03, 05A, 06, 08A, 08)."],
+    ["Sân trong – hướng Tây Nam", 72, "Nhìn vào sân nội khu; nắng chiều. Dãy trong (trục 21–26)."],
+    ["Căn góc hai mặt thoáng (đầu, cuối dãy)", 92, "Hai mặt kính đón sáng và view; căn 3BR+ trục 15A ở góc Đông Nam – Tây Nam nhìn mảng xanh trung tâm. Trục góc khác theo mặt bằng tổng thể (08, 01, 26), cần đối chiếu bảng hàng."]
+   ]}
+ },
+ facesNote: "Hướng, view theo mặt bằng tầng và mặt bằng tổng thể CĐT công bố (mũi tên Bắc trên mặt bằng tầng chỉ chéo lên phải, mặt đường Nguyễn Trãi quay về Tây Bắc). Trục căn ghi theo mặt bằng tầng điển hình; khi chọn căn cần đối chiếu bảng hàng và xem tại chỗ có bị tòa khác che không.",
+ floors: {
+  "Tầng thấp (dưới tầng 12)": [72, "lợi về giá (thường rẻ hơn tầng cao), gần khối đế và tiện ích, đi lại nhanh; view hạn chế, mặt đường ồn hơn"],
+  "Tầng 12–25": [86, "đã vượt tầng bụi và ồn của mặt đường, view thoáng, chờ thang không lâu"],
+  "Tầng 26–37": [92, "vượt hẳn các công trình thấp quanh khu, view rộng ra thành phố, yên tĩnh"],
+  "Tầng 38 trở lên": [95, "view toàn thành phố, đẹp nhất tòa; giá cao hơn, chờ thang lâu hơn giờ cao điểm"],
+  "Tầng có gian lánh nạn (L1 tầng 23; L2 tầng 20, 32)": [86, "ít căn mỗi sàn nên riêng tư hơn; hỏi rõ vị trí căn so với gian lánh nạn"]
+ },
+ /* Nguyễn Tâm tự chấm pháp lý theo hồ sơ dự án, khách không phải chọn */
+ phap: [86, "Trang chính thức Masterise ghi chủ đầu tư là CTCP Đầu tư và Phát triển BĐS Minh An (GCNĐKDN 0110716251), Masterise Homes phát triển và công bố dự án theo thỏa thuận với Minh An. Hồ sơ dự án đủ các bước chính: quy hoạch 1/500 đã duyệt (3638/QĐ-UBND, 30/07/2015), quyết định giao đất (4998/QĐ-UBND, 06/10/2025), Sở Xây dựng Hà Nội chấp thuận chuyển nhượng dự án ngày 31/03/2026 (QĐ 515/QĐ-SXD theo trang phân phối). Theo lộ trình CĐT, HĐMB ký sau khi nghiệm thu phần móng, dự kiến từ 10/2026; đến 5/2026 phần lớn các tòa đã xong móng và 3 tầng hầm. Chủ đầu tư uy tín ký HĐMB đúng hẹn, nên điểm cao. Lưu ý duy nhất khi xuống tiền: căn phải ký HĐMB đứng tên pháp nhân Minh An kèm thư bảo lãnh ngân hàng; nếu chỉ còn là thỏa thuận ký quỹ, đặt cọc thì cân nhắc và kiểm tra thêm.",
+  [["Chủ đầu tư (pháp nhân)", "CTCP Minh An, 0110716251"], ["Quy hoạch 1/500", "3638/QĐ-UBND (30/07/2015)"], ["Giao đất", "4998/QĐ-UBND (06/10/2025)"], ["Chuyển nhượng dự án", "31/03/2026"], ["HĐMB", "từ 10/2026 theo lộ trình CĐT"], ["Thời hạn sở hữu", "lâu dài: căn hộ để ở trong dự án nhà ở thương mại, phần đất ở sử dụng ổn định lâu dài (Luật Đất đai 2024 Điều 171; Nghị định 102/2024); thời hạn ghi trên HĐMB và sổ hồng"], ["Sổ hồng", "cấp sau bàn giao; Masterise đã cấp sổ đúng cam kết ở Lumière Riverside, Masteri Centre Point"], ["Phí chuyển nhượng HĐMB trước bàn giao", "chưa công bố; hỏi CĐT"]]],
+ gate: "Pháp lý: hồ sơ dự án đủ; ký HĐMB đứng tên CTCP Minh An kèm bảo lãnh ngân hàng",
+ cdt: [92, "Masterise Homes thuộc nhóm uy tín cao nhất theo bộ tiêu chí của Nguyễn Tâm: làm dự án chuyên nghiệp từ Bắc vào Nam, các dự án trước bàn giao đúng hoặc sớm hơn kế hoạch, chuẩn bàn giao cao, ký HĐMB đúng hẹn, dự án có quy hoạch 1/500 đầy đủ, nộp tiền sử dụng đất, được chấp thuận nhà đầu tư, tầm nhìn dài hạn. Riêng dự án này: nhận chuyển nhượng 31/03/2026, khởi công khoảng 20/04/2026, đến 5/2026 phần lớn các tòa đã xong móng và 3 tầng hầm.",
+  [["Chuyển nhượng dự án", "31/03/2026"], ["Khởi công", "khoảng 20/04/2026"], ["Tiến độ 5/2026", "xong móng, 3 tầng hầm phần lớn các tòa"], ["Tổng thầu", "Coteccons (theo trang dự án)"]]],
+ xd: [84, "Tổng thầu Coteccons theo trang dự án và trang phân phối (một số trang nhắc thêm Delta, Ecoba; cần xác nhận với CĐT). Coteccons là tổng thầu hàng đầu Việt Nam, đã thi công nhiều dự án cao tầng lớn. Masterise có hồ sơ bàn giao đúng hẹn và cấp sổ đúng cam kết ở các dự án trước (Lumière Riverside, Masteri Centre Point, Lumière Evergreen). Chuẩn bàn giao theo trang phân phối: kính Low-E, thiết bị vệ sinh Kohler, bếp Bosch. Vận hành: hệ Masterise, clubhouse do Masterise Hospitality & Entertainment vận hành. Tiến độ: móng, 3 tầng hầm xong từ 5/2026; L1, L2 dự kiến bàn giao quý II/2029.",
+  [["Tổng thầu", "Coteccons, cần xác nhận"], ["Tiến độ 5/2026", "xong cốt 0.00, móng, 3 hầm phần lớn các tòa"], ["Bàn giao L1, L2", "dự kiến quý II/2029"]]],
+ vitri: [85, "233–235 Nguyễn Trãi, phường Khương Đình (Thanh Xuân cũ). Sát ga Thượng Đình tuyến metro 2A Cát Linh – Hà Đông, khoảng 1–1,5 km tới Ngã Tư Sở và Vành đai 2 trên cao, khoảng 1,5–2 km tới Vành đai 3 trên cao (Khuất Duy Tiến). Google Maps (08/12/2026): khoảng 10,9 km, 31 phút lái xe tới Hồ Gươm. Nguyễn Trãi hay tắc giờ cao điểm; metro là phương án thay thế tốt.",
+  [["Ga metro 2A Thượng Đình", "sát dự án"], ["Ngã Tư Sở", "khoảng 1–1,5 km"], ["Hồ Gươm", "khoảng 10,9 km, 31 phút lái xe"]]],
+ /* hạ tầng và tiện ích quanh dự án: [loại, tên, km, "run" | "build:năm" | "plan", ghi chú]. Khoảng cách đo trên bản đồ, cần đi thử giờ cao điểm */
+ infra: [
+  ["Metro", "Ga Thượng Đình, tuyến 2A Cát Linh – Hà Đông", 0.3, "run", "đang chạy; đi bộ vài phút"],
+  ["Thương mại", "Vincom Mega Mall Royal City, đối diện bên kia đường Nguyễn Trãi", 0.5, "run", "mua sắm, ăn uống, rạp phim"],
+  ["Đại học", "ĐHQG Hà Nội cơ sở Nguyễn Trãi (ĐH Khoa học Tự nhiên, ĐH Khoa học Xã hội và Nhân văn)", 1, "run", "nguồn người thuê: giảng viên, chuyên gia"],
+  ["Đại học", "ĐH Hà Nội, Học viện Công nghệ Bưu chính Viễn thông, ĐH Kiến trúc (trục Nguyễn Trãi)", 2.5, "run", "đang hoạt động"],
+  ["Bệnh viện", "Bệnh viện Đại học Y Hà Nội (Tôn Thất Tùng)", 2, "run", "bệnh viện đầu ngành"],
+  ["Bệnh viện", "Bệnh viện Bạch Mai (Giải Phóng)", 3.5, "run", "bệnh viện tuyến trung ương"],
+  ["Bệnh viện", "Bệnh viện Quân y 103, Viện Bỏng Lê Hữu Trác (Hà Đông)", 5, "run", "bệnh viện tuyến trung ương"],
+  ["Trường học", "Trường học trong dự án, cạnh tòa L2 (theo mặt bằng tổng thể)", null, "plan", "theo thiết kế, chưa xây"],
+  ["Hành chính", "UBND phường Khương Đình (phường mới sau sắp xếp 7/2025)", null, "run", "làm giấy tờ, hộ khẩu trong phường"],
+  ["Vành đai", "Vành đai 2 trên cao qua Ngã Tư Sở – Trường Chinh", 1.2, "run", "đang khai thác"],
+  ["Vành đai", "Vành đai 3 trên cao (Khuất Duy Tiến – Nguyễn Xiển)", 1.8, "run", "đi sân bay Nội Bài, cao tốc Pháp Vân"],
+  ["Metro", "Tuyến metro số 2 giai đoạn 2, kéo dài Trần Hưng Đạo – Thượng Đình", 0.3, "plan", "quy hoạch, chưa có mốc khởi công chắc chắn"],
+  ["Đô thị", "Tái thiết cụm nhà máy cũ Cao Xà Lá – Cao su – Thuốc lá Thăng Long thành khu đô thị", 0.5, "plan", "khu vực đang chuyển đổi dần, mỗi dự án một tiến độ"]
+ ],
+ ngoai: [86, "Khu nội đô đã hình thành đủ: metro sát dự án, trung tâm thương mại đối diện, các đại học lớn trong bán kính khoảng 1–3 km, bệnh viện đầu ngành khoảng 2–5 km, trường học trong dự án. Bấm xem danh sách bên dưới."],
+ qh: [80, "Hạ tầng lớn quanh dự án đã chạy: metro 2A, Vành đai 2 và 3 trên cao. Với người mua hôm nay, đây là điểm cộng chắc chắn vì không phải chờ dự án hạ tầng nào. Phần sẽ hoàn thiện tới lúc bàn giao (2029) là trong khu: các phân khu, trường học, công viên của dự án, cụm nhà máy cũ quanh khu chuyển đổi theo chủ trương giãn dân, đất trống ưu tiên công viên, tiện ích công cộng. Quy hoạch chưa có mốc chắc: metro số 2 kéo dài về Thượng Đình. Không thấy quy hoạch bất lợi (cầu cạn sát nhà, bãi rác) quanh dự án."],
+ noi: [86, "Chuẩn tiện ích hạng sang theo công bố của CĐT: clubhouse khoảng 4.500 m² thuộc sở hữu, quản lý và vận hành bởi Masterise Hospitality & Entertainment; bể bơi khoảng 4.000 m² dưới mái vòm; trang chính thức liệt kê khoảng 25 tiện ích ngoài trời (quảng trường sự kiện, khu skating, vườn đọc sách, gym ngoài trời, sân chơi trẻ em…); tiện ích trong nhà (gym, yoga, business lounge, thư viện, phòng làm việc chung); trường học trong dự án; 3 tầng hầm liên thông nối 10 tòa. Đến lúc bàn giao, tiện ích sân trong L1, L2 vận hành cùng tòa; các khu chung của cả dự án hoàn thiện theo từng phân khu. L1 khoảng 23 căn/sàn với 14 thang máy, L2 khoảng 26 căn/sàn với 15 thang.",
+  [["Quy mô", "khoảng 8,28 ha, 10 tòa"], ["Thang máy", "L1: 14 / khoảng 23 căn mỗi sàn; L2: 15 / khoảng 26 căn"]]],
+ cd: [80, "Chưa bàn giao nên chưa khảo sát được cộng đồng thật; chấm theo kịch bản. Với tổng tiền khoảng 6–25 tỷ/căn, người ở chủ yếu là gia đình thu nhập cao nội đô, chủ doanh nghiệp, chuyên gia, giảng viên, bác sĩ; một phần căn nhỏ do nhà đầu tư mua cho thuê. Lợi ích: cộng đồng có điều kiện, quan tâm quản lý tòa nhà và nếp sống; mở rộng quan hệ, con cái học cùng môi trường. Lưu ý: tòa L2 nhiều 1BR nên tỷ lệ người thuê, người ra vào sẽ cao hơn L1."],
+ /* chưa bàn giao: không chấm tỷ lệ lấp đầy hiện tại */
+ handed: false,
+ laptl: [82, "Nội đô phía Tây Nam đông dân, nhiều việc làm, quỹ đất mới gần như hết: nhu cầu ở thực và thuê có sẵn. Rủi ro: 10 tòa bàn giao nhiều đợt nên tổng thể dự án cần vài năm mới đông đủ."],
+ cpshFee: [18000, 22000],
+ cpsh: [82, "Khách chọn dòng Lumière thường không đặt nặng phí quản lý; điều đáng quan tâm ở nội đô là chỗ đỗ ô tô. HSG có 3 tầng hầm liên thông khoảng 227.539 m² nối cả 10 tòa (Báo Đầu Tư 29/05/2026), tức khoảng 50 m² hầm cho mỗi căn nếu dự án khoảng 4.500 căn; nhiều chung cư nội đô cũ chỉ có 1–2 hầm, thiếu chỗ ô tô thường xuyên. Hầm liên thông cũng giúp xe ra vào không phải vòng ra phố Nguyễn Trãi. Chưa có số chỗ ô tô trên mỗi căn và chính sách chỗ đỗ cố định: hỏi CĐT tỷ lệ chỗ ô tô / căn, phí gửi tháng, có mua hoặc thuê dài hạn chỗ cố định được không, trạm sạc xe điện."],
+ cpshNote: "Phí quản lý khoảng 18.000–22.000 đ/m²/tháng, mức thường gặp ở dự án Masterise (trang môi giới, chưa có biểu phí chính thức, chưa VAT), cùng quỹ bảo trì 2% nộp khi nhận nhà.",
+ gia: [68, "Giá rao HSG khoảng 120–180 triệu/m², cao hơn trung bình căn hộ mới nội đô (khoảng 102 triệu/m², CBRE Q3/2026) và Royal City bán lại (khoảng 85–103 triệu/m², nhà hơn 10 năm tuổi). Nhưng so đúng phân khúc hạng sang nội đô thì hợp lý: Vinhomes Metropolis (Liễu Giai, đã bàn giao) đang rao 1PN khoảng 8,9–9,4 tỷ, 2PN khoảng 12,1–15,6 tỷ. Hà Nội gần như không còn dự án hạng sang mới, quy mô lớn trong Vành đai 3, nên mức giá này phản ánh độ hiếm. Lưu ý khi so: đơn giá HSG tính trên m² thông thủy; giá rao Royal City, Metropolis thường theo diện tích ghi trên tin rao (có thể là tim tường, lớn hơn thông thủy khoảng 5–10%), nên chênh thực tế nhỏ hơn con số trên một chút. Chiết khấu thanh toán sớm làm giá thực trả thấp hơn; CĐT chưa công bố mức, hỏi bảng tính từng phương án."],
+ tk: [72, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB qua CĐT (có phí, có thủ tục); khi mới là thỏa thuận đặt cọc / ký quỹ thì gần như không bán lại được chính thức. Trang rao bán lớn đã có tin chuyển nhượng HSG, một số ghi giá thấp hơn giá CĐT; đây là giá rao, chưa có số giao dịch thành công."],
+ who: {
+  small: "Người mua lại, người thuê dòng nhỏ (Studio, 1BR): nhà đầu tư cho thuê, người trẻ thu nhập cao làm việc trung tâm, giảng viên ĐHQG, bác sĩ, chuyên gia. Tổng tiền thấp nhất dự án nên tệp mua đông nhất, nhưng cạnh tranh với nhiều căn cùng loại, nhất là 1BR tòa L2 (10 căn mỗi sàn).",
+  mid: "Người mua lại dòng 1BR+, 2BR: gia đình trẻ nội đô, người nâng cấp từ nhà cũ ở Thanh Xuân, Đống Đa, Cầu Giấy, Hà Đông. Nhóm đông nhất, dễ bán lại nhất.",
+  big: "Người mua lại dòng 2BR+, 3BR+, căn lớn: gia đình đa thế hệ, chủ doanh nghiệp tài chính mạnh. Tệp hẹp, bán lâu hơn; bù lại ít hàng cạnh tranh (L2 chỉ 1 căn 3BR+ mỗi sàn)."
+ },
+ chuky: [66, "Thị trường 12/2026: lãi vay thả nổi phổ biến khoảng 13–16%/năm, có nơi 18–19% (Dân Việt, Dân trí 12/2026); gói ưu đãi cố định khoảng 5,8–8,8%/năm trong 12–36 tháng đầu. Lãi cao làm sức mua yếu, giao dịch chậm, người mua có lợi thế đàm phán chiết khấu. Căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026); đã có tin rao chuyển nhượng HSG thấp hơn giá CĐT nhưng chưa thấy giao dịch cắt lỗ xác thực. Mua lúc thị trường chậm thì đàm phán được giá, nhưng không mặc định đây là đáy.",
+  [["Lãi thả nổi thị trường", "khoảng 13–16%/năm"], ["Lãi ưu đãi cố định", "khoảng 5,8–8,8%/năm"], ["Thứ cấp căn hộ HN", "giảm khoảng 8% so với cùng kỳ"]]],
+ vonNote: "Theo chính sách bán hàng (Báo Hà Tĩnh 01/06/2026, dẫn website dự án): vay tới 70%, hỗ trợ lãi suất 0% tới bàn giao dự kiến quý II/2029.",
+ /* phương án dòng tiền theo chính sách CĐT: vốn tự có 30%, ngân hàng 70% ân hạn tới bàn giao */
+ fin: {loan: 0.7, years: 25, rates: [8, 10, 13], note: "Nguồn: chính sách bán hàng đăng trên Báo Hà Tĩnh 01/06/2026 (dẫn website dự án): ngân hàng cho vay tới 70%, hỗ trợ lãi suất 0% tới bàn giao dự kiến quý II/2029, sau bàn giao áp dụng lãi cố định trong một thời gian (chưa công bố mức). Chính sách đổi theo đợt mở bán; đối chiếu bản hiện hành khi đặt chỗ."},
+ /* tiềm năng tăng giá: nhìn tới thời điểm bàn giao */
+ tang: [86, "Nhìn tới lúc bàn giao (2029), không chỉ hôm nay. (1) Chủ trương giãn dân: Hà Nội dự kiến dời khoảng 860.000 dân trong Vành đai 3 giai đoạn 2026–2045 (quy hoạch tổng thể Thủ đô, QĐ 2512/QĐ-UBND ngày 13/05/2026); đất trống ưu tiên làm công viên, tiện ích công cộng, hạn chế nhà ở mới, nên nguồn cung căn hộ mới trong Vành đai 3 sẽ còn ít đi (độ hiếm hiện tại chấm riêng ở mục Khan hiếm dự án). (2) Hạ tầng và tiện ích: metro 2A, Vành đai 2 và 3 trên cao đã chạy; đến 2029 nội khu 10 tòa, trường học, clubhouse, công viên hoàn thiện. (3) Nhu cầu: tệp khách nội đô có tiền thật nâng cấp nhà ở. Tham chiếu Hà Nội: Vinhomes Metropolis (Liễu Giai) mở bán năm 2016 từ khoảng 70 triệu/m² (VnEconomy 06/08/2016, theo đại lý phân phối), giá rao bán lại 2026 khoảng 170–235 triệu/m² (Batdongsan, Lao Động); đây là giá rao, sau khoảng 10 năm. Kịch bản tích cực: giá thứ cấp sau bàn giao vượt rõ giá mua hôm nay. Kịch bản cơ sở: tăng theo mặt bằng hạng sang nội đô. Kịch bản bất lợi: lãi suất cao kéo dài làm giá đi ngang 1–2 năm đầu sau bàn giao. Mức tăng cụ thể không cam kết.",
+  [["Giãn dân trong Vành đai 3", "khoảng 860.000 người, 2026–2045"], ["Vinhomes Metropolis", "khoảng 70 tr/m² (2016) → rao khoảng 170–235 tr/m² (2026)"], ["Bàn giao HSG", "dự kiến quý II/2029"]]],
+ /* giá thuê ước theo căn cùng phân khúc trong bán kính khoảng 5 km (giá rao 2026); HSG là hàng mới nên lấy nửa trên khoảng */
+ rent: null,
+ /* giá thuê theo triệu/m²/tháng, từ căn cùng phân khúc trong bán kính khoảng 5 km; căn nhỏ đơn giá thuê cao hơn căn lớn */
+ rentM: {"Studio": [0.33, 0.40], "1BR": [0.27, 0.32], "1BR+": [0.25, 0.30], "2BR": [0.24, 0.29], "2BR+": [0.22, 0.27], "3BR+": [0.20, 0.25]},
+ rentNote: "ước theo đơn giá thuê (triệu/m²/tháng) của căn cùng phân khúc trong bán kính khoảng 5 km: Royal City (đối diện) 1PN 55 m² khoảng 14–15 triệu (khoảng 0,26 tr/m²), 2PN 109 m² khoảng 17–22 triệu (khoảng 0,16–0,2 tr/m²); Vinhomes D'Capitale (Trần Duy Hưng) 2PN khoảng 17–23 triệu; The Matrix One (Mễ Trì) 2PN 87–90 m² khoảng 22–25 triệu (khoảng 0,25–0,28 tr/m²). HSG là hàng mới, chuẩn bàn giao cao hơn nên lấy nửa trên; Studio và 3BR+ ít căn so sánh, độ tin cậy thấp",
+ /* rủi ro: phần chung (nhìn tại lúc nhận nhà), phần lãi suất chỉ nêu khi khách vay hoặc cần vay thêm */
+ rr: [80, "Đánh giá tại thời điểm nhận nhà (dự kiến quý II/2029), không phải hôm nay. Tiến độ và chất lượng: rủi ro thấp, CĐT Masterise, tổng thầu Coteccons, móng và 3 tầng hầm đã xong; chuẩn bàn giao và vận hành theo hệ Masterise (clubhouse do Masterise Hospitality & Entertainment vận hành). Quy hoạch: không thấy quy hoạch bất lợi quanh dự án; Hà Nội đang giãn dân trong Vành đai 3, đất trống ưu tiên làm công viên, tiện ích công cộng. Tranh chấp: chưa thấy báo chí nêu. Môi trường: đến 2029 hạ tầng quanh khu cơ bản xong, bụi và ồn công trường giảm. Điểm còn phải kiểm tra: đoạn Nguyễn Trãi gần ĐH KHXH&NV (cách khoảng 1 km) từng ngập cục bộ khi mưa lớn (7/2023, 9/2024); hỏi CĐT cao độ sàn và giải pháp chống ngập 3 tầng hầm."],
+ rrRate: "Khoản vay: hỗ trợ lãi 0% tới bàn giao; sau đó lãi cố định một thời gian rồi thả nổi (hiện khoảng 13–16%/năm). Lãi có thể hạ vào 2029 nhưng không chắc; khoản trả góp tính ở phần nhận định đầu báo cáo.",
+ giugia: [82, "Đất nội đô hiếm, thương hiệu Masterise, dự án Masterise đã bàn giao ở TP.HCM giữ giá tốt qua chu kỳ. Rủi ro giữ giá nằm ở giá vào đã cao: mua đúng căn đẹp, giá tốt thì giữ giá tốt hơn căn mua đắt."],
+ buy: [
+  ["ok", "2BR và 1BR+ tòa L1 (77–88 m²): nhóm khách ở thực đông nhất, dễ bán lại nhất; 1BR+ L1 dùng như 2 phòng ngủ."],
+  ["ok", "1BR tòa L1 (46–60 m²) hoặc L2 (47–52 m²): tổng giá khoảng 5,5–10,8 tỷ, vay 70% thì vốn tự có khoảng 1,7–3,2 tỷ; mua để ở hoặc cho thuê chuyên gia."],
+  ["ok", "Căn quay sân trong hướng Đông Nam (L1) hoặc mặt Đông Nam (L2): mát, yên tĩnh, dễ bán lại."],
+  ["warn", "1BR tòa L2: tổng tiền dễ mua nhưng 10 căn mỗi sàn, khi bán lại cạnh tranh nhiều."],
+  ["warn", "3BR+ và căn lớn: hợp ở thực tài chính mạnh, không hợp mua để bán nhanh."],
+  ["ok", "Căn góc hai mặt view (L1 trục 06, 18, 23; L2 góc đầu, cuối dãy) từ tầng trung trở lên: đẹp nhất tòa, hiếm, giữ giá tốt."],
+  ["warn", "Căn mặt đường Nguyễn Trãi tầng thấp: lợi về giá nhưng ồn hơn; từ tầng trung trở lên view thành phố đẹp."]
+ ],
+ risk: [
+  "Ký HĐMB đứng tên CTCP Minh An (pháp nhân chủ đầu tư) kèm thư bảo lãnh ngân hàng; nếu chỉ còn thỏa thuận ký quỹ, đặt cọc thì hỏi rõ hạn ký HĐMB và điều kiện hoàn tiền.",
+  {loan: "Xin bản chính sách bán hàng hiện hành: tỷ lệ vay, thời hạn CĐT hỗ trợ lãi, lãi suất áp dụng sau ân hạn.", cash: "Xin bản chính sách bán hàng hiện hành: mức chiết khấu thanh toán sớm, tiến độ đóng tiền từng đợt."},
+  "Hỏi CĐT cao độ sàn và giải pháp chống ngập 3 tầng hầm (đoạn Nguyễn Trãi gần ĐH KHXH&NV từng ngập khi mưa lớn).",
+  "Hỏi CĐT phí chuyển nhượng HĐMB nếu bán lại trước bàn giao; khi ký HĐMB xem mục thời hạn sở hữu ghi \"lâu dài\".",
+  "Thời gian chờ nhận nhà khoảng 2,5 năm (L1, L2 dự kiến quý II/2029).",
+  "So giá căn cùng dòng giữa các phương án thanh toán và với căn chuyển nhượng đang rao trong dự án."
+ ],
+ pick: "Đẹp nhất là căn góc hai mặt view từ tầng trung trở lên; tầng càng cao càng nhìn rộng ra thành phố. Căn quay sân trong hướng Đông Nam (L1) hoặc mặt Đông Nam (L2) mát, yên tĩnh. Tầng thấp lợi về giá. Tránh căn sát phòng rác, sát lõi thang, căn tầng thấp mặt đường. Xem mặt bằng tầng để biết căn nhìn thẳng sang tòa bên kia sân ở khoảng cách bao xa.",
+ src: [
+  ["Báo Hà Tĩnh – chính sách bán hàng, tiến độ thanh toán Hanoi Seasons Garden (01/06/2026)", "https://baohatinh.vn/tim-hieu-chinh-sach-ban-hang-va-tien-do-thanh-toan-hanoi-seasons-garden-chi-tiet-post311562.html"],
+  ["VnEconomy – mở bán Vinhomes Metropolis (06/08/2016)", "https://vneconomy.vn/mo-ban-thanh-cong-vinhomes-metropolis.htm"],
+  ["Báo Đầu Tư – tiện ích, 3 tầng hầm Hanoi Seasons Garden (29/05/2026)", "https://baodautu.vn/batdongsan/he-tien-ich-uu-quyen-dinh-hinh-dau-an-bieu-tuong-cua-hanoi-seasons-garden-va-phan-khu-bloom-thuoc-lumiere-series-d607125.html"],
+  ["Masterise Homes – trang chính thức Hanoi Seasons Garden (chủ đầu tư CTCP Minh An)", "https://masterisehomes.com/Hanoi-Seasons-Garden"],
+  ["Tuổi Trẻ – Hà Nội dự kiến dời hơn 860.000 dân trong Vành đai 3", "https://tuoitre.vn/ha-noi-du-kien-doi-hon-860-000-dan-trong-vanh-dai-3-theo-2-giai-doan-20260130085256778.htm"],
+  ["VTC News – ngập đường Nguyễn Trãi sau mưa lớn 9/2024", "https://vtcnews.vn/ha-noi-ngap-lut-tac-duong-khap-noi-sau-tran-mua-lon-trong-dem-ar896209.html"],
+  ["Batdongsan – giá thuê Royal City", "https://batdongsan.com.vn/nha-dat-cho-thue-royal-city"],
+  ["Batdongsan – giá thuê Vinhomes D'Capitale", "https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-vinhomes-d-capitale"],
+  ["Nhavin – mặt bằng tầng tòa L1, L2 phân khu Bloom", "https://nhavin.vn/du-an/mat-bang-layout-toa-l1-l2-phan-khu-bloom-masterise-lumiere-hanoi-seasons-garden/"],
+  ["Jade Square – hướng, trục view Lumière Hanoi Seasons Garden", "https://jade-square.com.vn/mua-lumiere-hanoi-seasons-garden-nen-chon-can-nao/"],
+  ["Hanoi Seasons Garden – tổng thầu, phân khu The Bloom", "https://hanoiseasons.com.vn/phan-khu-the-bloom/"],
+  ["Địa ốc Việt – chính sách bán hàng, tiến độ thanh toán The Bloom", "https://diaocviet.org/chinh-sach-ban-hang-tien-do-thanh-toan-phan-khu-the-bloom-2026"],
+  ["Dân Việt – lãi suất vay mua nhà 12/2026", "https://danviet.vn/vay-mua-nha-thang-12-2026-ngan-hang-nao-dang-dua-ra-lai-suat-thap-nhat-d1480656.html"],
+  ["Dân trí – lãi suất thả nổi mua nhà 16–18%/năm", "https://dantri.com.vn/bat-dong-san/canh-bao-lai-suat-tha-noi-mua-nha-16-18nam-horea-kien-nghi-giam-lai-20261209080247625.htm"],
+  ["Nhân Dân – vị trí 233–235 Nguyễn Trãi, phường Khương Đình", "https://nhandan.vn/giai-ma-suc-hut-bat-dong-san-noi-do-giua-vong-sat-hach-cua-thi-truong-can-ho-ha-noi-post978376.html"]
+ ]
+};

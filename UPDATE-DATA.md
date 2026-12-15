@@ -1,4 +1,4 @@
-﻿# Quy trình cập nhật dữ liệu hằng ngày (dành cho Claude chạy tự động)
+# Quy trình cập nhật dữ liệu hằng ngày (dành cho Claude chạy tự động)
 
 Chạy mỗi sáng lúc 9:00 giờ Việt Nam. Chỉ sửa file `data/projects.js`, không sửa `index.html`.
 
@@ -137,3 +137,64 @@ Dữ liệu ở `data/projects-deep.js`. Sửa trong `tools/gen_deep.py` rồi c
 - **Lựa chọn thay thế**:
   - Mốc tiền lấy theo thứ tự: giá dòng ở dự án, rồi giá giữa của dòng ở cùng cụm, rồi ngân sách khách chọn.
   - Ưu tiên dự án cùng cụm, sau đó tới dự án cùng thành phố gần tầm tiền nhất.
+
+## Cập nhật 14/12/2026: hồ sơ riêng từng dự án (bắt đầu với Lumière Hanoi Seasons Garden)
+
+- **File hồ sơ**: `data/profile-cxl.js` (`window.DXT_PROFILE.cxl`). Dự án có hồ sơ riêng thì trang dùng hồ sơ, không dùng cách chấm chung. Các dự án khác chưa đổi.
+- **Luồng chọn**: chọn dự án trước. Dự án có hồ sơ chỉ hỏi đúng loại sản phẩm dự án có (HSG: chỉ căn hộ, không hỏi thấp tầng), rồi chọn tòa, rồi chọn loại căn của tòa đó, kèm diện tích.
+  - L1: Studio, 1BR, 1BR+, 2BR, 2BR+, 3BR+, Duplex / Penthouse (tầng trên cùng, rất ít căn).
+  - L2: 1BR, 1BR+, 2BR, 2BR+, 3BR+ (không có studio).
+  - Số căn mỗi sàn điển hình theo mặt bằng tầng CĐT: L1 23 căn, L2 26 căn.
+  - Tòa khách chọn ghi vào cột Loại SP trên Sheet, dạng "Cao tầng (chung cư) – tòa L2".
+- **Ký hiệu**: 1BR = 1 ngủ (1PN), 1BR+ = 1 ngủ + 1 đa năng (1PN+1). Form chung cũng đổi sang BR.
+- **Phiếu Ở**: bỏ tiêu chí đầu tư (dòng tiền và chịu lãi), thêm uy tín chủ đầu tư. Khả năng trả nợ vẫn hiện ở dòng "Tài chính".
+- **Pháp lý**: khách chọn tình trạng căn.
+  - Đã ký HĐMB: 90.
+  - Mới đặt cọc / ký quỹ: 65, kèm lời nhắc "cân nhắc, kiểm tra thêm năng lực CĐT".
+  - Chưa mua: 82.
+- **Chủ đầu tư**: Masterise 92 theo bộ tiêu chí của Nguyễn Tâm.
+- **Vị trí căn**: chọn mặt căn (hướng + view theo từng mặt tòa trên mặt bằng CĐT) và tầng.
+  - Mặt đường Nguyễn Trãi quay về Tây Bắc.
+  - Sân trong L1 quay về Đông Nam.
+- **Khi đã bàn giao**: sửa `lapnay`, `cd` trong hồ sơ theo nhóm cư dân thực tế.
+- **Cần xác nhận với CĐT và cập nhật hồ sơ khi có**:
+  - HĐMB đã ký đại trà chưa;
+  - tổng thầu (Coteccons theo trang dự án);
+  - chính sách vay, ân hạn hiện hành;
+  - số lượng, diện tích Duplex / Penthouse.
+### 14/12/2026 (bổ sung): HSG chấm theo thời điểm bàn giao
+- Pháp lý: Nguyễn Tâm tự chấm (86) theo hồ sơ dự án, bỏ ô "tình trạng căn" cho khách chọn. Chủ đầu tư pháp nhân CTCP Minh An (0110716251) theo trang chính thức Masterise.
+- Tiềm năng tăng giá: mục `tang` trong hồ sơ (86): giãn dân trong Vành đai 3 (QĐ 2512/QĐ-UBND), hạ tầng hoàn thiện khi bàn giao, hiếm dự án hạng sang mới. Ghi kịch bản tích cực / cơ sở / bất lợi, không cam kết mức tăng.
+- Vị trí căn: thêm căn góc hai mặt view (88–92), tầng 26–37 là 92, tầng 38+ là 95, tầng thấp ghi "lợi về giá".
+- Câu 4 đổi thành "Số tiền bạn đang có (vốn tự có)". Dự án có hồ sơ riêng tính dòng tiền theo chính sách CĐT trong `fin` (vay 70%, ân hạn tới bàn giao, trả góp 25 năm ở 8 / 10 / 13%).
+- Giá thuê: mục `rent` trong hồ sơ, so căn cùng phân khúc trong bán kính khoảng 5 km (Royal City, D'Capitale, The Matrix One).
+- Rủi ro (76): đánh giá tại lúc nhận nhà; vẫn giữ điểm cần kiểm tra ngập đoạn Nguyễn Trãi.
+- Lựa chọn thay thế: dự án Masterise khác cùng thành phố, cùng dòng, rẻ hơn.
+- Dự án chưa bàn giao (hồ sơ riêng có `handed: false`, hoặc lý do lapnay trong projects-q15.js bắt đầu bằng "Chưa bàn giao") không chấm "Tỷ lệ lấp đầy hiện tại"; form Ở còn 14 tiêu chí.
+- Chi phí sở hữu HSG (`cpsh`, 82): chấm theo góc nhìn khách Lumière, trọng tâm chỗ đỗ ô tô (3 hầm liên thông khoảng 227.539 m², Báo Đầu Tư 29/05/2026); số chỗ ô tô / căn chưa công bố.
+- Rủi ro HSG: phần chung trong `rr` (80); phần lãi suất `rrRate` chỉ hiện khi khách vay, hoặc trả thẳng nhưng tiền ít hơn giá căn (khi đó 76 và đưa phương án vay thêm). Trả thẳng đủ tiền: dòng tiền 85, không nói tới lãi.
+- HSG: tiện ích nội khu 86 và xây dựng, vận hành 84 (theo công bố CĐT: clubhouse khoảng 4.500 m² do Masterise Hospitality & Entertainment vận hành, bể bơi khoảng 4.000 m², Coteccons, hồ sơ bàn giao các dự án Masterise trước). Nhận định chung trong data/projects.js viết lại theo góc nhìn lúc bàn giao.
+- Mục rủi ro trong hồ sơ có thể là {loan, cash}: trang tự chọn câu theo cách thanh toán của khách. Việc cần làm của dự án chưa bàn giao hỏi CĐT về chỗ đỗ ô tô thay vì ban quản lý.
+
+### 15/12/2026: rà soát theo góc nhìn người mua có kinh nghiệm
+- Trọng số theo mục đích (`WT` trong index.html): đầu tư tăng giá (pháp lý ×2, tăng giá ×2, CĐT, giá vốn, thanh khoản ×1,5, cho thuê ròng ×0,5); mua cho thuê; mua để ở; tích lũy. Điểm tổng là trung bình có trọng số.
+- Bỏ trùng: số căn cùng loại mỗi sàn chỉ tính ở "khan hiếm dòng căn" (không trừ thêm ở công năng, thanh khoản).
+- Câu 4 chia nhỏ: dưới 1 tỷ, 1–2, 2–3, 3–5, 5–7, 7–10, 10–15, 15–30, trên 30 tỷ (mức cũ vẫn đọc được).
+- HSG: chính sách bán hàng theo Báo Hà Tĩnh 01/06/2026 (10% + 10% + 5% HĐMB, sau đó khoảng 5% mỗi quý; vay tới 70%, hỗ trợ lãi 0% tới bàn giao; miễn phí quản lý 24 tháng) trong `pay`; bảng phương án thanh toán trong báo cáo. Giá thuê theo triệu/m² (`rentM`). Ví dụ tăng giá Hà Nội: Vinhomes Metropolis khoảng 70 tr/m² (2016) → rao khoảng 170–235 tr/m² (2026). Pháp lý thêm thời hạn sở hữu, sổ hồng, phí chuyển nhượng (chưa công bố, cần hỏi CĐT).
+- Lựa chọn thay thế: ghi khoảng cách về trung tâm; dự án đã bàn giao ghi vốn tự có theo vay ngân hàng 50–70%; HSG có thêm nhóm "cùng khu vực nội đô, rẻ hơn".
+- Báo cáo: khung "Tóm tắt nhanh", câu dài thu vào "Đọc thêm", câu chữ đổi 1PN → 1BR; phiếu xem trước ghi rõ là điểm tạm.
+
+## 15/12/2026 (bổ sung) – rà mâu thuẫn giữa các lựa chọn
+- Thử tự động 864 tổ hợp HSG (3 dòng căn × 4 mục đích × 2 thời gian giữ × 9 mức vốn × 4 mức vay).
+- Tỷ lệ vay tính theo mức khách chọn (dưới 30% → 30%, 30–50% → 50%, trên 50% → 70%, không quá mức CĐT hỗ trợ). Trước đây luôn tính 70%.
+- Trả thẳng mà thiếu tiền: phiếu Ở (không có mục dòng tiền) giờ vẫn hiện phương án vay thêm hoặc căn rẻ hơn ở phần nhận định.
+- Cổng "Tài chính" của dự án có hồ sơ riêng tính theo vốn thật của khách thay vì chỉ theo mức vay.
+- Bỏ câu "trả lãi ít nhất 2 năm" với dự án đang ân hạn lãi tới bàn giao.
+- Dự án chưa bàn giao + giữ dưới 1 năm / 1–3 năm: nói rõ chưa ở, chưa cho thuê được, muốn bán phải chuyển nhượng HĐMB.
+- Cảnh báo khi chọn "Tích lũy dài hạn" mà giữ dưới 1 năm.
+- Rủi ro HSG không còn trỏ tới "mục dòng tiền" (phiếu Ở không có mục này).
+- Câu mục đích "mua cho thuê" của HSG viết lại theo dòng căn dễ cho thuê.
+- Thêm trường handover: "quý II/2029" vào profile-cxl.js.- Kết luận đầu báo cáo theo tài chính khách (điểm không đổi): thiếu vốn tự có ngay cả khi vay tối đa → "Dự án tốt, nhưng chưa vừa tài chính của bạn" + gợi ý căn rẻ hơn / dự án thay thế; trả thẳng nhưng thiếu tiền (vay thêm thì đủ) → giữ kết luận, thêm câu lưu ý cần vay thêm. Hai trường hợp này hiện màu cam.- Câu trọng số viết bằng lời thường ("tính gấp đôi", "tính gấp rưỡi", "chỉ tính một nửa"...) thay cho ký hiệu ×2, ×1,5, kèm ví dụ.
+- HSG thời hạn sở hữu: lâu dài (căn hộ để ở trong dự án nhà ở thương mại; đất ở sử dụng ổn định lâu dài theo Luật Đất đai 2024 Điều 171, Nghị định 102/2024). Chưa thấy văn bản riêng của dự án nêu thời hạn; khi ký HĐMB đối chiếu mục thời hạn.
+- Ô "Tài chính" của mọi dự án tính theo vốn khách: thiếu tiền trả thẳng / thiếu vốn tự có kể cả khi vay 70% không còn ghi "Đạt". Lời kết luận đổi 1PN → 1BR.
+- Thử lại: 864 tổ hợp HSG + 42 dự án × 4 tình huống, không lỗi.
