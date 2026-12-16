@@ -1,4 +1,4 @@
-/* Hồ sơ riêng Lumière Hanoi Seasons Garden (id "cxl"), cập nhật 14/12/2026.
+/* Hồ sơ riêng Lumière Hanoi Seasons Garden (id "cxl"), cập nhật 16/12/2026.
    Dự án có hồ sơ riêng thì trang web dùng hồ sơ này thay cho cách chấm chung:
    - chỉ hỏi loại sản phẩm dự án có (HSG chỉ có căn hộ), chọn tòa rồi chọn dòng căn của tòa đó;
    - hướng, view theo đúng mặt tòa trên mặt bằng chủ đầu tư;
@@ -7,8 +7,15 @@
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.cxl = {
  kinds: ["hi"],
- updated: "15/12/2026",
+ updated: "16/12/2026",
  handover: "quý II/2029",
+ /* mốc bàn giao theo phân khu (trang dự án, trang phân phối; chưa có văn bản chính thức của CĐT) */
+ handoverNote: "Tòa L1, L2 (phân khu The Bloom, đang bán) dự kiến bàn giao quý II/2029. Phân khu The Winter (2 tòa, chưa mở bán) dự kiến quý II/2030. Các phân khu còn lại chưa công bố mốc. Mốc nói \"2030\" ở một số trang là của The Winter, không phải L1, L2.",
+ /* giá từng dòng căn: tổng hợp bảng giá CĐT 12/2026 tòa L1, L2 (khoảng 590 căn), tỷ đồng.
+    tts = thanh toán sớm, ttc = tiến độ chuẩn, htls = vay hỗ trợ lãi suất. Trang chỉ hiện khoảng giá theo dòng, không hiện mã căn. */
+ priceDate: "12/2026",
+ handoverShort: "L1, L2 dự kiến; The Winter Q2/2030",
+ payNames: {tts: "thanh toán sớm", ttc: "tiến độ chuẩn", htls: "vay hỗ trợ lãi suất"},
  /* phương án thanh toán theo chính sách bán hàng đăng báo (Báo Hà Tĩnh 01/06/2026, dẫn website dự án) */
  pay: {
   steps: [[0.10, "Ký thỏa thuận đặt mua"], [0.10, "Khoảng 60 ngày sau"], [0.05, "Ký HĐMB (dự kiến 10/2026)"], [0.75, "Phần còn lại: các đợt khoảng 5% mỗi quý, đợt cuối khi nhận bàn giao (dự kiến quý II/2029)"]],
@@ -16,19 +23,20 @@ window.DXT_PROFILE.cxl = {
   src: "chính sách bán hàng đăng trên Báo Hà Tĩnh 01/06/2026, dẫn website dự án; bài không nêu số đợt và tỷ lệ đợt cuối, đối chiếu bản chính sách hiện hành"
  },
  zone: "Phân khu The Bloom: tòa L1 và L2 (một số tài liệu bán hàng gọi là The Petal, P1 và P2)",
- pm: [120, 180],
- pmNote: "giá rao / dự kiến khoảng 120–180 triệu/m² thông thủy theo tiến độ thanh toán chuẩn, tùy tầng, hướng; thanh toán sớm thấp hơn (trang phân phối, Market Times)",
+ pm: [132, 207],
+ pmNote: "đơn giá khoảng 132–207 triệu/m² thông thủy theo bảng giá CĐT 12/2026 (thanh toán sớm khoảng 132–165, tiến độ chuẩn khoảng 151–190, vay hỗ trợ lãi suất khoảng 165–207), tùy tầng, hướng",
+ pmTxt: "khoảng 132–207 tr/m²",
  /* L1, L2: số căn mỗi sàn điển hình theo mặt bằng tầng CĐT công bố (nhavin.vn đăng lại, đối chiếu mặt bằng tổng thể) */
  towers: {
   L1: {name: "Tòa L1", per: 23, lifts: 14, short: "46 tầng, có studio và căn lớn",
    info: "46 tầng: tầng 1–2 shophouse, tầng 3–4 tiện ích cư dân, căn hộ từ tầng 5 đến 46. Sàn điển hình khoảng 23 căn, 14 thang máy, 3 thang bộ. Tầng 23 là tầng lánh nạn, ít căn hơn.",
    units: {
     "Studio": {a: [27, 28.5], n: 1, k: "warn", t: "Studio", note: "Chỉ 1 căn mỗi sàn (trục 12), quay vào sân trong. Hợp người độc thân hoặc cho thuê; tệp mua lại hẹp vì người ở lâu dài thường cần phòng ngủ riêng."},
-    "1BR": {a: [46, 60], n: 5, k: "ok", note: "5 căn mỗi sàn (trục 05, 09, 11, 15, 19). Diện tích rộng hơn 1BR tòa L2."},
-    "1BR+": {a: [77, 85], n: 7, k: "ok", note: "7 căn mỗi sàn, là dòng nhiều nhất tòa L1. Bản 1BR+ ở L1 có 2 WC và phòng đa năng, diện tích 77–85 m², gần bằng một căn 2BR; dùng được như 2 phòng ngủ cho gia đình trẻ."},
-    "2BR": {a: [77, 88], n: 4, k: "ok", note: "4 căn mỗi sàn (trục 02, 03, 05A, 10), 2 WC. Nhóm khách ở thực đông nhất, dễ bán lại."},
-    "2BR+": {a: [100, 120], n: 3, k: "ok", note: "3 căn mỗi sàn (trục 01, 08A, 18A), có phòng đa năng làm phòng thứ 3 khi con lớn."},
-    "3BR+": {a: [131, 142], n: 3, k: "warn", note: "3 căn mỗi sàn (trục 06, 18, 23; căn 23 là căn góc bo cong). Hợp gia đình đa thế hệ; tổng tiền lớn nên tệp mua lại hẹp."},
+    "1BR": {a: [46, 60], n: 5, k: "ok", g: {tts: [7.6, 9.3], ttc: [8.8, 10.7], htls: [9.6, 11.7]}, note: "5 căn mỗi sàn (trục 05, 09, 11, 15, 19). Diện tích rộng hơn 1BR tòa L2."},
+    "1BR+": {a: [77, 85], n: 7, k: "ok", g: {tts: [11, 13.2], ttc: [12.7, 15.2], htls: [13.8, 16.5]}, note: "7 căn mỗi sàn, là dòng nhiều nhất tòa L1. Bản 1BR+ ở L1 có 2 WC và phòng đa năng, diện tích 77–85 m², gần bằng một căn 2BR; dùng được như 2 phòng ngủ cho gia đình trẻ."},
+    "2BR": {a: [77, 88], n: 4, k: "ok", g: {tts: [10.1, 12.5], ttc: [11.6, 14.4], htls: [12.6, 15.7]}, note: "4 căn mỗi sàn (trục 02, 03, 05A, 10), 2 WC. Nhóm khách ở thực đông nhất, dễ bán lại."},
+    "2BR+": {a: [100, 120], n: 3, k: "ok", g: {tts: [14.1, 18.5], ttc: [16.2, 21.3], htls: [17.6, 23.2]}, note: "3 căn mỗi sàn (trục 01, 08A, 18A), có phòng đa năng làm phòng thứ 3 khi con lớn."},
+    "3BR+": {a: [131, 142], n: 3, k: "warn", g: {tts: [19.1, 22], ttc: [21.9, 25.3], htls: [23.9, 27.5]}, note: "3 căn mỗi sàn (trục 06, 18, 23; căn 23 là căn góc bo cong). Hợp gia đình đa thế hệ; tổng tiền lớn nên tệp mua lại hẹp."},
     "Penthouse": {a: null, n: 0, k: "warn", t: "Duplex / Penthouse", note: "Chỉ ở các tầng trên cùng, số lượng rất ít; trang phân phối ghi khoảng 124–377 m². Chưa có bảng giá riêng, cần xác nhận với CĐT."}
    },
    faces: [
@@ -43,11 +51,11 @@ window.DXT_PROFILE.cxl = {
   L2: {name: "Tòa L2", per: 26, lifts: 15, short: "43 tầng, nhiều 1BR, không có studio",
    info: "43 tầng: tầng 1 shophouse, tầng 2–3 tiện ích cư dân, căn hộ từ tầng 4 đến 43. Sàn điển hình khoảng 26 căn, 15 thang máy, 3 thang bộ. Tầng 20 và 32 có gian lánh nạn, ít căn hơn. Không có studio.",
    units: {
-    "1BR": {a: [47, 52], n: 10, k: "ok", note: "10 căn mỗi sàn, là dòng nhiều nhất tòa L2. Tổng tiền thấp nhất dự án nên dễ tìm người mua, người thuê; (số căn cạnh tranh tính ở mục khan hiếm dòng căn)."},
-    "1BR+": {a: [67, 76], n: 2, k: "ok", note: "Chỉ 2 căn mỗi sàn (trục 11, 20), 2 WC và phòng đa năng. Hiếm hơn 1BR+ tòa L1 nhưng nhỏ hơn khoảng 10 m²."},
-    "2BR": {a: [75, 84], n: 9, k: "ok", note: "9 căn mỗi sàn, 2 WC. Nhóm khách ở thực đông nhất."},
-    "2BR+": {a: [97, 106], n: 4, k: "ok", note: "4 căn mỗi sàn (trục 01, 08, 15, 26), có phòng đa năng."},
-    "3BR+": {a: [126.7, 126.7], n: 1, k: "warn", note: "Chỉ 1 căn mỗi sàn (trục 15A), 126,7 m². Rất hiếm trong tòa; tổng tiền lớn nên tệp mua lại hẹp."}
+    "1BR": {a: [46, 57], n: 10, k: "ok", g: {tts: [6.3, 8.7], ttc: [7.3, 10.1], htls: [7.9, 10.9]}, note: "10 căn mỗi sàn, là dòng nhiều nhất tòa L2. Tổng tiền thấp nhất dự án nên dễ tìm người mua, người thuê; (số căn cạnh tranh tính ở mục khan hiếm dòng căn)."},
+    "1BR+": {a: [67, 83], n: 2, k: "ok", g: {tts: [9.5, 12.5], ttc: [10.9, 14.4], htls: [11.8, 15.7]}, note: "Chỉ 2 căn mỗi sàn (trục 11, 20), 2 WC và phòng đa năng. Hiếm hơn 1BR+ tòa L1 nhưng nhỏ hơn khoảng 10 m²."},
+    "2BR": {a: [74, 86], n: 9, k: "ok", g: {tts: [9.1, 13.6], ttc: [10.5, 15.7], htls: [11.4, 17.1]}, note: "9 căn mỗi sàn, 2 WC. Nhóm khách ở thực đông nhất."},
+    "2BR+": {a: [96.5, 112], n: 4, k: "ok", g: {tts: [13.1, 17.2], ttc: [15.1, 19.8], htls: [16.5, 21.5]}, note: "4 căn mỗi sàn (trục 01, 08, 15, 26), có phòng đa năng."},
+    "3BR+": {a: [126.7, 137], n: 1, k: "warn", g: {tts: [19.4, 21.6], ttc: [22.3, 24.9], htls: [24.3, 27.1]}, note: "Chỉ 1 căn mỗi sàn (trục 15A), 126,7 m². Rất hiếm trong tòa; tổng tiền lớn nên tệp mua lại hẹp."}
    },
    faces: [
     ["Mặt Đông Nam – trường học, mảng xanh trung tâm", 88, "Nhìn về trường học và mảng xanh giữa dự án; hướng mát. Gần trường thì tiện cho con nhưng giờ tan học đông. Dãy ngoài phía Đông Nam (trục 09, 10, 11, 12A, 15A)."],
@@ -102,7 +110,7 @@ window.DXT_PROFILE.cxl = {
  cpshFee: [18000, 22000],
  cpsh: [82, "Khách chọn dòng Lumière thường không đặt nặng phí quản lý; điều đáng quan tâm ở nội đô là chỗ đỗ ô tô. HSG có 3 tầng hầm liên thông khoảng 227.539 m² nối cả 10 tòa (Báo Đầu Tư 29/05/2026), tức khoảng 50 m² hầm cho mỗi căn nếu dự án khoảng 4.500 căn; nhiều chung cư nội đô cũ chỉ có 1–2 hầm, thiếu chỗ ô tô thường xuyên. Hầm liên thông cũng giúp xe ra vào không phải vòng ra phố Nguyễn Trãi. Chưa có số chỗ ô tô trên mỗi căn và chính sách chỗ đỗ cố định: hỏi CĐT tỷ lệ chỗ ô tô / căn, phí gửi tháng, có mua hoặc thuê dài hạn chỗ cố định được không, trạm sạc xe điện."],
  cpshNote: "Phí quản lý khoảng 18.000–22.000 đ/m²/tháng, mức thường gặp ở dự án Masterise (trang môi giới, chưa có biểu phí chính thức, chưa VAT), cùng quỹ bảo trì 2% nộp khi nhận nhà.",
- gia: [68, "Giá rao HSG khoảng 120–180 triệu/m², cao hơn trung bình căn hộ mới nội đô (khoảng 102 triệu/m², CBRE Q3/2026) và Royal City bán lại (khoảng 85–103 triệu/m², nhà hơn 10 năm tuổi). Nhưng so đúng phân khúc hạng sang nội đô thì hợp lý: Vinhomes Metropolis (Liễu Giai, đã bàn giao) đang rao 1PN khoảng 8,9–9,4 tỷ, 2PN khoảng 12,1–15,6 tỷ. Hà Nội gần như không còn dự án hạng sang mới, quy mô lớn trong Vành đai 3, nên mức giá này phản ánh độ hiếm. Lưu ý khi so: đơn giá HSG tính trên m² thông thủy; giá rao Royal City, Metropolis thường theo diện tích ghi trên tin rao (có thể là tim tường, lớn hơn thông thủy khoảng 5–10%), nên chênh thực tế nhỏ hơn con số trên một chút. Chiết khấu thanh toán sớm làm giá thực trả thấp hơn; CĐT chưa công bố mức, hỏi bảng tính từng phương án."],
+ gia: [66, "Theo bảng giá CĐT 12/2026 tòa L1, L2: khoảng 132–165 triệu/m² thông thủy nếu thanh toán sớm, khoảng 151–190 theo tiến độ chuẩn, khoảng 165–207 nếu vay hỗ trợ lãi suất. Mức này cao hơn trung bình căn hộ mới nội đô (khoảng 102 triệu/m², CBRE Q3/2026) và Royal City bán lại (khoảng 85–103 triệu/m², nhà hơn 10 năm tuổi). Nhưng so đúng phân khúc hạng sang nội đô thì hợp lý: Vinhomes Metropolis (Liễu Giai, đã bàn giao) đang rao 1PN khoảng 8,9–9,4 tỷ, 2PN khoảng 12,1–15,6 tỷ. Hà Nội gần như không còn dự án hạng sang mới, quy mô lớn trong Vành đai 3, nên mức giá này phản ánh độ hiếm. Lưu ý khi so: đơn giá HSG tính trên m² thông thủy; giá rao Royal City, Metropolis thường theo diện tích ghi trên tin rao (có thể là tim tường, lớn hơn thông thủy khoảng 5–10%), nên chênh thực tế nhỏ hơn con số trên một chút. Cùng một căn, giá thanh toán sớm thấp hơn giá tiến độ chuẩn khoảng 13% và thấp hơn giá vay hỗ trợ lãi suất khoảng 20%; chọn phương án theo dòng tiền thực tế của bạn."],
  tk: [72, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB qua CĐT (có phí, có thủ tục); khi mới là thỏa thuận đặt cọc / ký quỹ thì gần như không bán lại được chính thức. Trang rao bán lớn đã có tin chuyển nhượng HSG, một số ghi giá thấp hơn giá CĐT; đây là giá rao, chưa có số giao dịch thành công."],
  who: {
   small: "Người mua lại, người thuê dòng nhỏ (Studio, 1BR): nhà đầu tư cho thuê, người trẻ thu nhập cao làm việc trung tâm, giảng viên ĐHQG, bác sĩ, chuyên gia. Tổng tiền thấp nhất dự án nên tệp mua đông nhất, nhưng cạnh tranh với nhiều căn cùng loại, nhất là 1BR tòa L2 (10 căn mỗi sàn).",
@@ -128,7 +136,7 @@ window.DXT_PROFILE.cxl = {
  giugia: [82, "Đất nội đô hiếm, thương hiệu Masterise, dự án Masterise đã bàn giao ở TP.HCM giữ giá tốt qua chu kỳ. Rủi ro giữ giá nằm ở giá vào đã cao: mua đúng căn đẹp, giá tốt thì giữ giá tốt hơn căn mua đắt."],
  buy: [
   ["ok", "2BR và 1BR+ tòa L1 (77–88 m²): nhóm khách ở thực đông nhất, dễ bán lại nhất; 1BR+ L1 dùng như 2 phòng ngủ."],
-  ["ok", "1BR tòa L1 (46–60 m²) hoặc L2 (47–52 m²): tổng giá khoảng 5,5–10,8 tỷ, vay 70% thì vốn tự có khoảng 1,7–3,2 tỷ; mua để ở hoặc cho thuê chuyên gia."],
+  ["ok", "1BR tòa L1 (46–60 m²) hoặc L2 (46–57 m²): theo bảng giá 12/2026 khoảng 6,3–9,3 tỷ nếu thanh toán sớm, khoảng 7,9–11,7 tỷ nếu vay hỗ trợ lãi suất (vay 70% thì vốn tự có khoảng 2,4–3,5 tỷ); mua để ở hoặc cho thuê chuyên gia."],
   ["ok", "Căn quay sân trong hướng Đông Nam (L1) hoặc mặt Đông Nam (L2): mát, yên tĩnh, dễ bán lại."],
   ["warn", "1BR tòa L2: tổng tiền dễ mua nhưng 10 căn mỗi sàn, khi bán lại cạnh tranh nhiều."],
   ["warn", "3BR+ và căn lớn: hợp ở thực tài chính mạnh, không hợp mua để bán nhanh."],
@@ -140,7 +148,7 @@ window.DXT_PROFILE.cxl = {
   {loan: "Xin bản chính sách bán hàng hiện hành: tỷ lệ vay, thời hạn CĐT hỗ trợ lãi, lãi suất áp dụng sau ân hạn.", cash: "Xin bản chính sách bán hàng hiện hành: mức chiết khấu thanh toán sớm, tiến độ đóng tiền từng đợt."},
   "Hỏi CĐT cao độ sàn và giải pháp chống ngập 3 tầng hầm (đoạn Nguyễn Trãi gần ĐH KHXH&NV từng ngập khi mưa lớn).",
   "Hỏi CĐT phí chuyển nhượng HĐMB nếu bán lại trước bàn giao; khi ký HĐMB xem mục thời hạn sở hữu ghi \"lâu dài\".",
-  "Thời gian chờ nhận nhà khoảng 2,5 năm (L1, L2 dự kiến quý II/2029).",
+  "Thời gian chờ nhận nhà khoảng 2,5 năm: L1, L2 (The Bloom) dự kiến quý II/2029; phân khu The Winter dự kiến quý II/2030. Mốc 2030 ở một số trang là của The Winter, không phải L1, L2. Khi ký HĐMB đọc kỹ điều khoản ngày bàn giao và mức phạt chậm bàn giao.",
   "So giá căn cùng dòng giữa các phương án thanh toán và với căn chuyển nhượng đang rao trong dự án."
  ],
  pick: "Đẹp nhất là căn góc hai mặt view từ tầng trung trở lên; tầng càng cao càng nhìn rộng ra thành phố. Căn quay sân trong hướng Đông Nam (L1) hoặc mặt Đông Nam (L2) mát, yên tĩnh. Tầng thấp lợi về giá. Tránh căn sát phòng rác, sát lõi thang, căn tầng thấp mặt đường. Xem mặt bằng tầng để biết căn nhìn thẳng sang tòa bên kia sân ở khoảng cách bao xa.",

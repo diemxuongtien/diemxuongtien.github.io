@@ -76,7 +76,7 @@ const Q={
 ],
 "laptl": [
 70,
-"Chưa bàn giao (dự kiến 2029–2030), nhưng nằm giữa khu nội đô đông dân, nhu cầu ở thực sẵn có."
+"Chưa bàn giao (L1, L2 dự kiến quý II/2029; phân khu The Winter quý II/2030), nhưng nằm giữa khu nội đô đông dân, nhu cầu ở thực sẵn có."
 ],
 "cdt": [
 85,
