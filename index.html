@@ -1232,7 +1232,7 @@ function renderReport(p){
   /* D: ô số tiền ở tab "Tiền và thanh toán" */
   let mtiles="";
   if(pr&&pr.pay&&pr.pay.plans&&d&&d.p){ const R0=profPlans(pr,d).rec;
-    mtiles=R0.L?tile("👛 Vốn tự có cần",`${nf(R0.own)} tỷ`,`${pct(R0.own/R0.P)} giá căn, ${esc(R0.pl.name.replace(/\s*\(.*\)/,"").replace(/, tự vay.*/,"").toLowerCase())}`)+tile("🏦 Khoản vay",`${nf(R0.L)} tỷ`,`${pct(R0.L/R0.P)} giá căn, vay ít nhất`)
+    mtiles=R0.L?tile("👛 Vốn tự có cần",`${nf(R0.own)} tỷ`,`${pct(R0.own/R0.P)} giá căn, ${esc(R0.pl.name.replace(/\s*\(.*\)/,"").replace(/, tự vay.*/,"").toLowerCase())}`)+tile("🏦 Khoản vay",`${nf(R0.L)} tỷ`,`${pct(R0.L/R0.P)} giá căn, ${R0.ok?"vay ít nhất":"vay tối đa"}`)
       +tile("📆 Trả góp mỗi tháng",`${Math.round(R0.mo)} tr`,`từ sau thời gian ưu đãi, lãi ${pr.pay.after||10}%`)+tile("💼 Thu nhập nên có",`${Math.round(R0.mo*2)} tr`,"mỗi tháng trở lên")
       :tile("💰 Tổng tiền căn",`${nf(R0.P)} tỷ`,esc(R0.pl.name.replace(/\s*\(.*\)/,"")))+tile("🗓️ Cách trả",R0.k==="tts"?"Trong 60 ngày":"Rải 2,5 năm",R0.k==="tts"?"chiết khấu 13% giá gốc":"theo tiến độ tới bàn giao")+tile("🏦 Tiền lãi","0 đ","vì không vay"); }
   else if(d&&d.p){ const Pm=mid(d.p), sh=isShort(d);
