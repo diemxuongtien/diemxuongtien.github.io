@@ -33,10 +33,28 @@ window.DXT_PROFILE.cxl = {
   /* lịch cũ dùng khi trang chưa hỗ trợ plans */
   steps: [[0.25, "Ký HĐMB: 20% giá bán và cọc 5%"], [0.10, "Chậm nhất 20/01/2027"], [0.40, "8 đợt 5% mỗi quý, 20/04/2027 – 20/01/2029"], [0.25, "Nhận bàn giao (dự kiến quý II/2029), cộng 2% kinh phí bảo trì"]],
   perks: ["Miễn phí quản lý 24 tháng (48 tháng nếu là cư dân Masterise hoặc bố mẹ, vợ chồng, con của cư dân Masterise)", "Miễn phí sử dụng clubhouse 24 tháng (48 tháng với cư dân Masterise)", "Cọc 5% được CĐT trả lãi 9%/năm tới khi nhận sổ"],
+  /* mốc tháng của từng đợt, tính từ lúc ký HĐMB (dự kiến 01/2027); bàn giao dự kiến quý II/2029, khoảng tháng 29. Dùng để tính lãi khi khách tự vay */
+  mo: {ttc: [0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 29], tts: [0, 0, 1, 2], v70: [0, 0, 1, 1], v50: [0, 0, 1, 29]},
+  hand: 29,
+  /* giả định cho bài toán dòng tiền: lãi khách tự vay ngân hàng bình quân (%/năm), lãi sau thời gian CĐT hỗ trợ, số năm trả góp còn lại */
+  self: [9, 12], after: 10, yrs: 23,
   src: "Chính sách thanh toán và tiến độ thanh toán dự kiến, phân khu The Bloom (tòa L1, L2), áp dụng 01/08/2026 – 30/09/2026 hoặc tới khi có chính sách thay thế. Lịch đóng tiền chỉ có hiệu lực khi dự án đủ điều kiện ký HĐMB; tiến độ cụ thể ghi trong HĐMB. Hỏi bản chính sách đang áp dụng khi đặt chỗ"
  },
+ /* dự án lân cận cùng phân khúc (cao cấp, hạng sang) quanh khu Cao Xà Lá, cho tab Lựa chọn khác.
+    km: đường chim bay từ khu Cao Xà Lá (OpenStreetMap, 16/12/2026). m: giá rao tr/m², p2: giá rao 2PN tỷ, r2: thuê 2PN tr/tháng (null = chưa đủ tin rao).
+    Giá rao thứ cấp, diện tích theo tin rao (thường là tim tường); HSG tính m² thông thủy. */
+ nearby: [
+  {n: "Vinhomes Royal City", at: "72A Nguyễn Trãi", km: 0.9, st: "Đã bàn giao từ 2013", m: [100, 120], p2: [9, 12], r2: [17, 22], tip: "Đối diện bên kia Nguyễn Trãi. Khu đô thị cao cấp có sẵn trung tâm thương mại ngầm, trường Vinschool, cộng đồng đông đủ; nhà hơn 10 năm tuổi, thiết kế cũ hơn."},
+  {n: "King Palace", at: "108 Nguyễn Trãi", km: 0.8, st: "Tòa A đã bàn giao; tòa B đang xây, dự kiến xong quý IV/2027", m: [92, 109], p2: [8.5, 10], r2: null, tip: "2 tòa 36 tầng, khoảng 410 căn, CĐT Hoa Anh Đào. Quy mô nhỏ, ít tiện ích nội khu; tòa B chưa công bố giá."},
+  {n: "Imperia Garden", at: "203 Nguyễn Huy Tưởng", km: 0.8, st: "Đã bàn giao", m: [86, 114], p2: [6, 8.5], r2: [15, 16], tip: "Cùng khu Thanh Xuân, căn 2PN diện tích nhỏ hơn (khoảng 70–86 m²) nên tổng tiền thấp hơn; tiện ích nội khu ở mức khá."},
+  {n: "Vinhomes D'Capitale", at: "119 Trần Duy Hưng", km: 2, st: "Đã bàn giao từ 2019", m: [100, 143], p2: [5.5, 9], r2: [17, 23], tip: "Cạnh Vành đai 3, gần Big C Thăng Long. 2PN thiết kế nhỏ (khoảng 53–72 m²), mật độ cư dân cao; dễ cho thuê."},
+  {n: "Lancaster Luminaire", at: "1152 Láng, Đống Đa", km: 3.7, st: "Đã bàn giao", m: [99, 178], p2: null, r2: null, tip: "Hạng sang, một tòa khoảng 300 căn; ít tin rao 2PN nên chưa có khoảng giá riêng."}
+ ],
+ nearbyNote: "Giá là giá rao thứ cấp trên Batdongsan và báo chí (7–12/2026), đơn giá theo diện tích ghi trên tin rao (thường là tim tường, lớn hơn thông thủy khoảng 5–10%); HSG tính theo m² thông thủy và là giá CĐT. Khoảng cách đo đường chim bay từ khu Cao Xà Lá. Hỏi giá giao dịch thật trước khi so.",
  zone: "Phân khu The Bloom: tòa L1 và L2 (một số tài liệu bán hàng gọi là The Petal, P1 và P2)",
  pm: [132, 207],
+ /* đơn giá dùng khi so với dự án lân cận: thanh toán sớm thấp nhất – tiến độ chuẩn cao nhất (không tính giá vay hỗ trợ) */
+ pmCmp: [132, 190],
  pmNote: "đơn giá khoảng 132–207 triệu/m² thông thủy theo bảng giá CĐT 12/2026 (thanh toán sớm khoảng 132–165, tiến độ chuẩn khoảng 151–190, vay hỗ trợ lãi suất khoảng 165–207), tùy tầng, hướng",
  pmTxt: "khoảng 132–207 tr/m²",
  /* L1, L2: số căn mỗi sàn điển hình theo mặt bằng tầng CĐT công bố (nhavin.vn đăng lại, đối chiếu mặt bằng tổng thể) */
@@ -94,8 +112,10 @@ window.DXT_PROFILE.cxl = {
   [["Chuyển nhượng dự án", "31/03/2026"], ["Khởi công", "khoảng 20/04/2026"], ["Tiến độ 5/2026", "xong móng, 3 tầng hầm phần lớn các tòa"], ["Tổng thầu", "Coteccons (theo trang dự án)"]]],
  xd: [84, "Tổng thầu Coteccons theo trang dự án và trang phân phối (một số trang nhắc thêm Delta, Ecoba; cần xác nhận với CĐT). Coteccons là tổng thầu hàng đầu Việt Nam, đã thi công nhiều dự án cao tầng lớn. Masterise có hồ sơ bàn giao đúng hẹn và cấp sổ đúng cam kết ở các dự án trước (Lumière Riverside, Masteri Centre Point, Lumière Evergreen). Chuẩn bàn giao theo trang phân phối: kính Low-E, thiết bị vệ sinh Kohler, bếp Bosch. Vận hành: hệ Masterise, clubhouse do Masterise Hospitality & Entertainment vận hành. Tiến độ: móng, 3 tầng hầm xong từ 5/2026; L1, L2 dự kiến bàn giao quý II/2029.",
   [["Tổng thầu", "Coteccons, cần xác nhận"], ["Tiến độ 5/2026", "xong cốt 0.00, móng, 3 hầm phần lớn các tòa"], ["Bàn giao L1, L2", "dự kiến quý II/2029"]]],
- vitri: [85, "233–235 Nguyễn Trãi, phường Khương Đình (Thanh Xuân cũ). Sát ga Thượng Đình tuyến metro 2A Cát Linh – Hà Đông, khoảng 1–1,5 km tới Ngã Tư Sở và Vành đai 2 trên cao, khoảng 1,5–2 km tới Vành đai 3 trên cao (Khuất Duy Tiến). Google Maps (08/12/2026): khoảng 10,9 km, 31 phút lái xe tới Hồ Gươm. Nguyễn Trãi hay tắc giờ cao điểm; metro là phương án thay thế tốt.",
-  [["Ga metro 2A Thượng Đình", "sát dự án"], ["Ngã Tư Sở", "khoảng 1–1,5 km"], ["Hồ Gươm", "khoảng 10,9 km, 31 phút lái xe"]]],
+ vitri: [85, "233–235 Nguyễn Trãi, phường Khương Đình (Thanh Xuân cũ). Sát ga Thượng Đình tuyến metro 2A Cát Linh – Hà Đông, khoảng 1–1,5 km tới Ngã Tư Sở và Vành đai 2 trên cao, khoảng 1,5–2 km tới Vành đai 3 trên cao (Khuất Duy Tiến). Cách Hồ Gươm khoảng 6 km đường chim bay, cách quảng trường Ba Đình khoảng 5,5 km: dự án nằm trong nội đô, giữa Vành đai 2 và Vành đai 3. Lái xe tới Hồ Gươm khoảng 8 km theo tuyến ngắn nhất, khoảng 20–30 phút tùy giờ; Google Maps (08/12/2026) gợi ý tuyến tránh tắc khoảng 10,9 km, 31 phút. Nguyễn Trãi hay tắc giờ cao điểm; metro 2A sát dự án là phương án thay thế tốt.",
+  [["Ga metro 2A Thượng Đình", "sát dự án"], ["Ngã Tư Sở (Vành đai 2)", "khoảng 1,5 km"], ["Hồ Gươm", "khoảng 6 km đường chim bay, 8–11 km đường đi"]]],
+ /* ô "Về trung tâm" ở đầu báo cáo: đo đường chim bay (OpenStreetMap, 16/12/2026) */
+ center: {v: "Nội đô", s: "cách Hồ Gươm khoảng 6 km, Ngã Tư Sở 1,5 km"},
  /* hạ tầng và tiện ích quanh dự án: [loại, tên, km, "run" | "build:năm" | "plan", ghi chú]. Khoảng cách đo trên bản đồ, cần đi thử giờ cao điểm */
  infra: [
   ["Metro", "Ga Thượng Đình, tuyến 2A Cát Linh – Hà Đông", 0.3, "run", "đang chạy; đi bộ vài phút"],
@@ -123,7 +143,7 @@ window.DXT_PROFILE.cxl = {
  cpshFee: [18000, 22000],
  cpsh: [82, "Khách chọn dòng Lumière thường không đặt nặng phí quản lý; điều đáng quan tâm ở nội đô là chỗ đỗ ô tô. HSG có 3 tầng hầm liên thông khoảng 227.539 m² nối cả 10 tòa (Báo Đầu Tư 29/05/2026), tức khoảng 50 m² hầm cho mỗi căn nếu dự án khoảng 4.500 căn; nhiều chung cư nội đô cũ chỉ có 1–2 hầm, thiếu chỗ ô tô thường xuyên. Hầm liên thông cũng giúp xe ra vào không phải vòng ra phố Nguyễn Trãi. Chưa có số chỗ ô tô trên mỗi căn và chính sách chỗ đỗ cố định: hỏi CĐT tỷ lệ chỗ ô tô / căn, phí gửi tháng, có mua hoặc thuê dài hạn chỗ cố định được không, trạm sạc xe điện."],
  cpshNote: "Phí quản lý khoảng 18.000–22.000 đ/m²/tháng, mức thường gặp ở dự án Masterise (trang môi giới, chưa có biểu phí chính thức, chưa VAT), cùng quỹ bảo trì 2% nộp khi nhận nhà.",
- gia: [66, "Theo bảng giá CĐT 12/2026 tòa L1, L2: khoảng 132–165 triệu/m² thông thủy nếu thanh toán sớm, khoảng 151–190 theo tiến độ chuẩn, khoảng 165–207 nếu vay hỗ trợ lãi suất. Mức này cao hơn trung bình căn hộ mới nội đô (khoảng 102 triệu/m², CBRE Q3/2026) và Royal City bán lại (khoảng 85–103 triệu/m², nhà hơn 10 năm tuổi). Nhưng so đúng phân khúc hạng sang nội đô thì hợp lý: Vinhomes Metropolis (Liễu Giai, đã bàn giao) đang rao 1PN khoảng 8,9–9,4 tỷ, 2PN khoảng 12,1–15,6 tỷ. Hà Nội gần như không còn dự án hạng sang mới, quy mô lớn trong Vành đai 3, nên mức giá này phản ánh độ hiếm. Lưu ý khi so: đơn giá HSG tính trên m² thông thủy; giá rao Royal City, Metropolis thường theo diện tích ghi trên tin rao (có thể là tim tường, lớn hơn thông thủy khoảng 5–10%), nên chênh thực tế nhỏ hơn con số trên một chút. Cùng một căn, giá thanh toán sớm thấp hơn giá tiến độ chuẩn khoảng 13% và thấp hơn giá vay hỗ trợ lãi suất khoảng 20%; chọn phương án theo dòng tiền thực tế của bạn."],
+ gia: [66, "Theo bảng giá CĐT 12/2026 tòa L1, L2: khoảng 132–165 triệu/m² thông thủy nếu thanh toán sớm, khoảng 151–190 theo tiến độ chuẩn, khoảng 165–207 nếu vay hỗ trợ lãi suất. Mức này cao hơn trung bình căn hộ mới nội đô (khoảng 102 triệu/m², CBRE Q3/2026) và Royal City bán lại (giá rao 2026 khoảng 100–120 triệu/m², nhà hơn 10 năm tuổi). Nhưng so đúng phân khúc hạng sang nội đô thì hợp lý: Vinhomes Metropolis (Liễu Giai, đã bàn giao) đang rao 1PN khoảng 8,9–9,4 tỷ, 2PN khoảng 12,1–15,6 tỷ. Hà Nội gần như không còn dự án hạng sang mới, quy mô lớn trong Vành đai 3, nên mức giá này phản ánh độ hiếm. Lưu ý khi so: đơn giá HSG tính trên m² thông thủy; giá rao Royal City, Metropolis thường theo diện tích ghi trên tin rao (có thể là tim tường, lớn hơn thông thủy khoảng 5–10%), nên chênh thực tế nhỏ hơn con số trên một chút. Cùng một căn, giá thanh toán sớm thấp hơn giá tiến độ chuẩn khoảng 13% và thấp hơn giá vay hỗ trợ lãi suất khoảng 20%; chọn phương án theo dòng tiền thực tế của bạn."],
  tk: [72, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB qua CĐT (có phí, có thủ tục); khi mới là thỏa thuận đặt cọc / ký quỹ thì gần như không bán lại được chính thức. Trang rao bán lớn đã có tin chuyển nhượng HSG, một số ghi giá thấp hơn giá CĐT; đây là giá rao, chưa có số giao dịch thành công."],
  who: {
   small: "Người mua lại, người thuê dòng nhỏ (Studio, 1BR): nhà đầu tư cho thuê, người trẻ thu nhập cao làm việc trung tâm, giảng viên ĐHQG, bác sĩ, chuyên gia. Tổng tiền thấp nhất dự án nên tệp mua đông nhất, nhưng cạnh tranh với nhiều căn cùng loại, nhất là 1BR tòa L2 (10 căn mỗi sàn).",
