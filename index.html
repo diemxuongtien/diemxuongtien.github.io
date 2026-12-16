@@ -587,14 +587,17 @@ function wTxt(keys,nm,goal){
   return `Điểm tổng không cộng đều các tiêu chí: tiêu chí nào quan trọng hơn với mục đích ${goal?`"${esc(goal.toLowerCase())}"`:"đầu tư tăng giá (chưa chọn mục đích nên tính tạm theo mục đích này)"} thì được tính nặng hơn. ${parts.join("; ").replace(/^./,s=>s.toUpperCase())}; các tiêu chí còn lại tính bình thường.${ex?` Ví dụ: ${esc(nm(ex).toLowerCase())} tính gấp đôi nghĩa là điểm của mục này được đếm như hai tiêu chí.`:""}`;
 }/* tỷ lệ vay dùng để tính: theo mức khách chọn (lấy cận trên), không quá mức CĐT hỗ trợ; trả thẳng mà thiếu tiền thì tính phương án vay tối đa */
 const LOANMAX = {"Dưới 30%":0.3,"30–50%":0.5,"Trên 50%":0.7};
-const profLR = (pr,short) => { const c=contact||{}; return short?pr.fin.loan:c.loan==="Không vay"?0:Math.min(LOANMAX[c.loan]||pr.fin.loan,pr.fin.loan); };
+const profLR = (pr,short) => { const c=contact||{}; if(short) return pr.fin.loan; if(c.loan==="Không vay") return 0;
+  const w=Math.min(LOANMAX[c.loan]||pr.fin.loan,pr.fin.loan), pk=pr.fin.packs;
+  /* CĐT chỉ có các gói vay cố định (vd 50%, 70%): lấy gói nhỏ nhất không thấp hơn mức khách chọn */
+  return pk?(pk.find(x=>x>=w-1e-9)||pk[pk.length-1]):w; };
 const pct = x => Math.round(x*100)+"%";
 const isShort = d => { const c=contact||{}, o=BUDMAX[c.budget]; return !!(c.loan==="Không vay"&&o&&d&&d.p&&o<d.p[0]); };
 function profFin(p,pr,label,d){
   const F=pr.fin, c=contact||{}, own0=BUDMAX[c.budget], short=isShort(d);
   /* trả thẳng mà tiền ít hơn giá căn: đưa phương án vay thêm theo chính sách CĐT (khi đó mới nói tới lãi) */
   const own=own0, cash=c.loan==="Không vay"&&!short, lr=profLR(pr,short), t=towerOf(p), tn=t?pr.towers[t].name:"cả 2 tòa";
-  if(c.loan==="Không vay"&&!short) return [85,`Mua không vay: ${label} ${tn} khoảng ${rg(d.p)} tỷ, số tiền bạn có (${c.budget.toLowerCase()}) đủ trả thẳng theo tiến độ tới bàn giao, không chịu lãi. Hỏi CĐT chiết khấu thanh toán sớm, thường giảm giá thực trả đáng kể.`];
+  if(c.loan==="Không vay"&&!short) return [85,`Mua không vay: ${label} ${tn} khoảng ${rg(d.p)} tỷ, số tiền bạn có (${c.budget.toLowerCase()}) đủ trả thẳng theo tiến độ tới bàn giao, không chịu lãi. ${d.g&&d.g.tts?`Nếu có sẵn khoảng 95% giá bán trong 60 ngày thì chọn thanh toán sớm: khoảng ${rg(d.g.tts)} tỷ (chiết khấu 13% trên giá gốc).`:"Hỏi CĐT chiết khấu thanh toán sớm, thường giảm giá thực trả đáng kể."}`];
   const eq=d.p.map(x=>x*(1-lr)), L0=d.p.map(x=>x*lr), Lm=mid(L0);
   let why=(short?`Bạn muốn trả thẳng nhưng số tiền đang có (${c.budget.toLowerCase()}) thấp hơn giá ${label} (từ khoảng ${nf(d.p[0])} tỷ). Hai hướng: chọn căn rẻ hơn (bên dưới và mục Lựa chọn thay thế), hoặc vay thêm để mua đúng căn mục tiêu. `:"")
     +`${short?"Phương án vay thêm theo":"Theo"} chính sách CĐT: ${label} ${tn} khoảng ${rg(d.p)} tỷ, vốn tự có khoảng ${rg(eq)} tỷ (${pct(1-lr)}), vay khoảng ${rg(L0)} tỷ (${pct(lr)}${short?", mức tối đa CĐT hỗ trợ":`, theo mức vay bạn chọn; CĐT hỗ trợ tới ${pct(F.loan)}`}), lãi 0% tới bàn giao (dự kiến quý II/2029). Sau bàn giao trả góp ${F.years} năm cho khoản vay khoảng ${nf(Lm)} tỷ: ${F.rates.map(r=>`lãi ${r}%/năm khoảng ${Math.round(payM(Lm,r,F.years))} triệu/tháng`).join("; ")}. Nên có thu nhập ổn định khoảng ${Math.round(payM(Lm,10,F.years)*2)} triệu/tháng trở lên (trả góp không quá một nửa thu nhập ở lãi 10%).`;
@@ -1132,7 +1135,19 @@ function renderReport(p){
   const nearH=near.length?`<p class="small" style="margin:10px 0 4px"><b>Cùng khu vực nội đô, rẻ hơn</b> (cùng nhóm nội đô, hoặc cách trung tâm không xa hơn ${esc(p.name.replace(/\s*\(.*\)/,""))}):</p><table class="ualt">${altHead}${altRows(near)}</table>`:"";
   /* phương án thanh toán theo chính sách CĐT (dự án có hồ sơ riêng) */
   let payH="";
-  if(pr&&pr.pay&&d&&d.p){ const Pm=mid(d.p), loanSel=c.loan&&c.loan!=="Không vay", shortP=isShort(d), lrP=profLR(pr,shortP);
+  if(pr&&pr.pay&&pr.pay.plans&&d&&d.p){ const PL=pr.pay.plans, loanSel=c.loan&&c.loan!=="Không vay", shortP=isShort(d), lrP=profLR(pr,shortP), withLoan=loanSel||shortP;
+    const pk=withLoan?(Object.keys(PL).find(k=>PL[k].loan&&Math.abs(PL[k].loan-lrP)<1e-9)||Object.keys(PL).find(k=>PL[k].loan)):"ttc", plan=PL[pk];
+    const priceOf=pl=>d.g&&d.g[pl.price]?d.g[pl.price]:d.p, Pm=mid(priceOf(plan)), ns=plan.steps.length;
+    const segs=plan.steps.map(([r,s,b])=>({r,s,o:b?0:r,b:b?r:0}));
+    const who=x=>!withLoan?`${Math.round(x.r*100)}% · khoảng ${nf(Pm*x.r)} tỷ`:x.b>1e-9?`Ngân hàng giải ngân ${Math.round(x.r*100)}% · khoảng ${nf(Pm*x.r)} tỷ`:`Bạn đóng ${Math.round(x.r*100)}% · khoảng ${nf(Pm*x.r)} tỷ`;
+    const ownT=segs.reduce((a,x)=>a+x.o,0);
+    /* so sánh các phương án cùng dòng căn */
+    const cmp=Object.keys(PL).map(k=>{const pl=PL[k], pp=priceOf(pl); return `<tr${k===pk?' style="font-weight:700"':""}><td>${esc(pl.name)}${k===pk?" ✓":""}</td><td>khoảng ${rg(pp)} tỷ</td><td>${pl.loan?`khoảng ${rg(pp.map(v=>v*(1-pl.loan)))} tỷ`:"100%"}</td></tr>`}).join("");
+    payH=`<div class="u"><h4>🗓️ Lịch đóng tiền ${esc(L)}: ${esc(plan.name)} (giá khoảng ${nf(Pm)} tỷ)</h4>${withLoan?`<p class="small" style="margin:0 0 4px"><span class="lg own"></span> bạn tự đóng (khoảng ${nf(Pm*ownT)} tỷ) <span class="lg bank"></span> ngân hàng giải ngân (khoảng ${nf(Pm*(1-ownT))} tỷ)</p>`:""}<div class="tl${withLoan?" ln":""}"><div class="tlbar" aria-hidden="true">${segs.map((x,i)=>withLoan?(x.o>1e-9?`<i style="flex:${x.o}"></i>`:"")+(x.b>1e-9?`<i class="bank" style="flex:${x.b}"></i>`:""):`<i style="flex:${x.r}"${i===ns-1?' class="last"':""}></i>`).join("")}</div><ol class="tlst">${segs.map((x,i)=>`<li${i===ns-1?' class="last"':""}><span><b>${who(x)}</b><br><small>${esc(x.s)}</small></span></li>`).join("")}</ol></div>`
+      +`<p class="small" style="margin:4px 0 0">${esc(plan.note)}${withLoan&&loanSel&&LOANMAX[c.loan]&&LOANMAX[c.loan]<lrP?` Bạn chọn vay ${esc(c.loan.toLowerCase())}, nhưng CĐT chỉ hỗ trợ lãi cho gói vay 50% hoặc 70% nên tính theo gói ${pct(lrP)}.`:""}${shortP?" Số tiền bạn có chưa đủ trả thẳng nên tính theo gói vay 70%.":""}${!withLoan?" Có sẵn khoảng 95% giá bán thì chọn thanh toán sớm, rẻ hơn giá gốc 13%.":""}</p>`
+      +`<table class="ualt" style="margin-top:6px"><tr><th>Phương án (${esc(L)})</th><th>Giá</th><th>Vốn tự có</th></tr>${cmp}</table>`
+      +`<p class="small" style="margin:4px 0 0">${pr.pay.perks.map(esc).join(". ")}. Nguồn: ${esc(pr.pay.src)}.</p></div>`; }
+  else if(pr&&pr.pay&&d&&d.p){ const Pm=mid(d.p), loanSel=c.loan&&c.loan!=="Không vay", shortP=isShort(d), lrP=profLR(pr,shortP);
     const ns=pr.pay.steps.length, withLoan=loanSel||shortP, own=withLoan?1-lrP:1;
     /* tách từng đợt thành phần bạn tự đóng và phần ngân hàng giải ngân (vốn tự có đóng trước, ngân hàng giải ngân sau) */
     let cum=0; const segs=pr.pay.steps.map(([r,s])=>{ const o=Math.max(0,Math.min(r,own-cum)); cum+=r; return {r,s,o,b:r-o}; });
