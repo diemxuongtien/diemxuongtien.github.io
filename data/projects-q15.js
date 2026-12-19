@@ -120,7 +120,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -301,7 +301,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -360,7 +360,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1242,7 +1242,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1301,7 +1301,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1427,7 +1427,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1490,7 +1490,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1549,7 +1549,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1608,7 +1608,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1982,7 +1982,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -2230,7 +2230,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -2289,7 +2289,7 @@ const Q={
 ],
 "kd": [
 35,
-"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },

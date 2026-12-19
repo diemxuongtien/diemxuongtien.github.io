@@ -515,13 +515,13 @@ const QC = {
  xd:{n:["Xây dựng và vận hành chung cư","Chất lượng xây dựng và quản lý"],d:["Vật liệu, bàn giao, chống thấm, cách âm, PCCC, quản lý, bảo trì, quỹ bảo trì, tốc độ xuống cấp.","Kết cấu, móng, chống thấm, hoàn thiện, hệ thống kỹ thuật; với đất nền kiểm tra hạ tầng và khả năng xây dựng hợp pháp."]},
  cd:{n:"Cộng đồng cư dân",d:"An ninh, nếp sống, tiếng ồn, môi trường, mức độ gắn kết; khảo sát thực tế, không suy đoán theo thu nhập."},
  lapnay:{n:"Tỷ lệ lấp đầy hiện tại",d:"Tỷ lệ có người ở thực / mặt bằng hoạt động; khảo sát nhiều khung giờ; phân biệt căn đã bán và căn có người ở."},
- laptl:{n:"Khả năng lấp đầy tương lai",d:"Tiến độ bàn giao, dân số, việc làm, tiện ích vận hành, tốc độ dịch chuyển dân cư; đánh giá theo kịch bản."},
+ laptl:{n:"Khả năng lấp đầy tương lai",d:"Tiến độ bàn giao, dân số, việc làm, tiện ích vận hành, tốc độ dịch chuyển dân cư."},
  gia:{n:"Giá vốn so với khu vực",m:"gia",d:"So giá giao dịch tài sản tương đương về vị trí, pháp lý, diện tích, thời điểm; tính chiết khấu, thuế phí, nội thất, chi phí vốn."},
  cpsh:{n:"Chi phí sở hữu lâu dài",d:"Phí quản lý, gửi xe, bảo trì, sửa chữa, thuế, nội thất, chi phí cơ hội; ước tính tổng chi phí theo thời gian nắm giữ."},
  tk:{n:"Thanh khoản thực tế",m:"tk",note:"điểm tạm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công",d:"Số giao dịch thành công; thời gian bán; mức giảm để bán; nguồn cung rao; tệp khách mua lại. Không dùng số tin rao thay giao dịch."},
  rr:{n:"Rủi ro còn lại",d:"Môi trường, thiên tai, tranh chấp, tiến độ, tập trung tài sản; chấm cao khi rủi ro thấp hoặc có biện pháp kiểm soát."},
  chuky:{n:"Chu kỳ và thời điểm mua",d:"Sức mua, giao dịch, hàng cắt lỗ được hấp thụ, sức ép bán, chính sách mở bán, lợi thế đàm phán; không mặc định thị trường giảm là đáy."},
- tang:{n:"Tiềm năng tăng giá",m:"tang",d:"Động lực dân số, việc làm, thu nhập, hạ tầng, nhu cầu thật; kỳ vọng đã vào giá chưa; kịch bản tăng/đi ngang/giảm."},
+ tang:{n:"Tiềm năng tăng giá",m:"tang",d:"Động lực dân số, việc làm, thu nhập, hạ tầng, nhu cầu thật; kỳ vọng đã vào giá chưa; khả năng tăng, đi ngang hay giảm."},
  khanda:{n:"Khan hiếm dự án / nguồn cung thay thế",m:"khan",d:"Quỹ đất và số dự án tương đương; nguồn cung dự kiến 1–5 năm; khan hiếm phải đi kèm nhu cầu thật."},
  khancan:{n:["Khan hiếm và sức cầu dòng căn","Khan hiếm và sức cầu dòng sản phẩm"],d:["Số căn theo loại, tòa, layout, view; tỷ trọng nguồn cung; nhu cầu ở/thuê/mua lại theo tổng tiền.","Số lượng shop, liền kề, song lập, đơn lập, lô góc, mặt tiền; quỹ đất thay thế; nhu cầu thật theo tổng tiền."]},
  thue:{n:"Dòng tiền cho thuê ròng",d:"Giá thuê thực tế, tỷ lệ trống, chi phí quản lý, sửa chữa, thuế; lợi suất ròng trên tổng giá vốn; thử trống 6–12 tháng."},
@@ -1295,6 +1295,9 @@ function renderReport(p){
     const nm=r=>r.pl.name, own=PP.O, CDTV=PP.rows.find(r=>r.k==="v50")||PP.rows.find(r=>r.k==="v70"), cdtN=CDTV?CDTV.pl.name.replace(/\s*\(.*\)/,"").toLowerCase():"gói vay của CĐT", cashN=pr.pay.cashName||"tiến độ chuẩn";
     const why=own&&!R0.ok?`Số tiền bạn có (từ khoảng ${nf(own)} tỷ) chưa đủ vốn tự có cho dòng này kể cả khi vay tối đa 70% (cần khoảng ${nf(R0.own)} tỷ). Xem căn nhỏ hơn hoặc dự án khác ở tab Lựa chọn khác.`
       :!own?`Chưa có số tiền bạn đang có nên tạm tính theo ${R0.L?cdtN:cashN}.`
+      /* khách chọn vay nhưng tiền đủ trả thẳng: đề xuất trả thẳng (thanh toán sớm hoặc tiến độ), nêu khoản chênh nếu vẫn vay */
+      :!R0.L&&c.loan&&c.loan!=="Không vay"?(()=>{const T=PP.rows.find(r=>r.k==="tts"), V=CDTV, dif=T&&V&&V.tot&&T.tot?V.tot[0]-T.tot[0]:0;
+        return `Bạn chọn vay ${c.loan.toLowerCase()}, nhưng số tiền bạn có (từ khoảng ${nf(own)} tỷ) đủ trả thẳng căn này, nên đề xuất không vay: ${T&&!pr.pay.noCK?`thanh toán sớm là rẻ nhất (${pr.pay.ttsCK||"chiết khấu 13% trên giá gốc"})`:"trả thẳng"}${pr.pay.plans.ttc?`, hoặc trả theo ${(pr.pay.plans.ttc.name||"tiến độ chuẩn").replace(/\s*\(.*\)/,"").toLowerCase()} tới bàn giao nếu muốn giữ tiền trong tay lâu hơn`:""}.${dif>0.05?` Nếu vẫn chọn ${cdtN}, tổng chi cao hơn thanh toán sớm khoảng ${nf(dif)} tỷ; chỉ nên vay khi bạn cần giữ tiền mặt cho việc khác.`:""}`;})()
       :!R0.L?`Bạn có từ khoảng ${nf(own)} tỷ, đủ trả thẳng nên không cần vay${R0.k==="tts"&&!pr.pay.noCK?`; thanh toán sớm rẻ nhất vì được ${pr.pay.ttsCK||"chiết khấu 13% trên giá gốc"}`:""}.`
       :`Phương án vay ít nhất với số tiền bạn có (từ khoảng ${nf(own)} tỷ): vay khoảng ${nf(R0.L)} tỷ (${pct(R0.L/Pm)} giá căn).`;
     /* bảng dòng tiền: mỗi phương án một hàng */
