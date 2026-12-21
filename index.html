@@ -1100,8 +1100,30 @@ function kindsOf(p){
   return k.size?[...k]:["hi","lo"];
 }
 const kindOk = p => !skind||kindsOf(p).includes(skind);
+/* "ocp 1", "ocp1", "ocean park1" -> "ocean park 1" */
+const normQ = q => norm(q).replace(/\bocp ?(\d)\b/g,"ocean park $1").replace(/\bocp\b/g,"ocean park").replace(/\bocean ?park ?(\d)\b/g,"ocean park $1");
+/* dự án con nằm trong đại đô thị x (vd Masteri Waterfront trong Vinhomes Ocean Park 1) */
+const childOf = (c,x) => c.id!==x.id&&(c.parent===x.id||norm(c.place).startsWith(norm(x.name)+" "));
+/* tìm thẳng phân khu / tòa có hồ sơ riêng (vd "san hô" -> Phân khu San Hô của Vinhomes Ocean Park 1) */
+function towerHay(t,k){
+  const nm=norm(t.name), base=nm.replace(/^(phan khu|toa|the) /,"").replace(/ \(.*$/,""), inner=((t.name.match(/\(([^)]*)\)/)||[])[1]||"");
+  return {part:[nm,base,base.replace(/^the /,""),...inner.split(/,/).map(x=>norm(x).replace(/^the /,"")).filter(x=>x.length>=2)],key:norm(k)};
+}
+function suggestTowers(n){
+  const out=[];
+  for(const p of P){ const pr=PROF[p.id]; if(!pr||!pr.towers) continue;
+    for(const [k,t] of Object.entries(pr.towers)){
+      if(skind&&(skind==="lo")!==!!t.lo) continue;
+      const h=towerHay(t,k); let s=0;
+      if(h.key===n) s=95;
+      for(const x of h.part){ if(x===n) s=Math.max(s,96); else if(n.length>=3&&x.includes(n)) s=Math.max(s,70+n.length); else if(x.length>=4&&n.includes(x)) s=Math.max(s,60+x.length); }
+      if(s) out.push({p,t:k,s});
+    }
+  }
+  return out.sort((a,b)=>b.s-a.s);
+}
 function suggest(q,all){
-  const n = norm(q); if(n.length<2) return [];
+  const n = normQ(q); if(n.length<2) return [];
   const words=n.split(" ");
   const scored=P.map(p=>{
     const hay=[norm(p.name),norm(p.place),...p.alias];
@@ -1116,7 +1138,15 @@ function suggest(q,all){
   }).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   /* bỏ kết quả khớp yếu (chỉ trùng 1 chữ) khi đã có dự án khớp rõ, kể cả khi dự án khớp rõ thuộc loại sản phẩm khác đang bị lọc */
   const top=scored.length?scored[0][1]:0;
-  return scored.filter(x=>x[1]>=top*0.5&&(all||kindOk(x[0]))).map(x=>x[0]);
+  /* tìm đúng tên phân khu / tòa (vd "san hô", "zurich") thì bỏ các dự án chỉ trùng vài chữ */
+  const twTop=(suggestTowers(n)[0]||{}).s||0;
+  const keep=scored.filter(x=>x[1]>=top*0.5&&!(twTop>=60&&x[1]<50)).map(x=>x[0]);
+  /* tìm một đại đô thị thì hiện luôn mọi dự án nằm trong nó (mọi chủ đầu tư, cao tầng và thấp tầng), xếp ngay dưới */
+  const res=[];
+  for(const p of keep){ if(res.includes(p)) continue; if(keep.some(x=>childOf(p,x))&&!res.some(x=>childOf(p,x))) continue;
+    res.push(p); P.filter(c=>childOf(c,p)&&!res.includes(c)).sort((a,b)=>norm(b.name).includes(norm(p.name))-norm(a.name).includes(norm(p.name))).forEach(c=>res.push(c)); }
+  for(const p of keep) if(!res.includes(p)) res.push(p);
+  return res.filter(p=>all||kindOk(p));
 }
 const find = q => { const r=suggest(q); return r.length===1?r[0]:null; };
 
@@ -1586,11 +1616,13 @@ function startOver(){
 /* ===== gợi ý dự án khi khách gõ ===== */
 function hideSug(){ $("sug").classList.add("hide"); $("sug").innerHTML=""; }
 function showSug(q,forceOther){
-  const list=suggest(q).slice(0,8), qq=q.trim(), hid=skind?suggest(q,true).filter(p=>!kindOk(p)):[];
+  const list=suggest(q).slice(0,12), qq=q.trim(), hid=skind?suggest(q,true).filter(p=>!kindOk(p)):[], tws=normQ(q).length>=2?suggestTowers(normQ(q)).slice(0,6):[];
   if(!qq){ hideSug(); return; }
+  const dev=p=>{ const pr=PROF[p.id], n=norm(p.name); return pr&&pr.devWord?pr.devWord.replace(/^của /,""):/^(masteri|lumiere)/.test(n)?"Masterise Homes":/^vinhomes|^can ho vinhomes/.test(n)?"Vinhomes":""; };
+  const twHtml=tws.map(({p,t})=>{ const x=PROF[p.id].towers[t]; return `<button type="button" role="option" data-id="${p.id}" data-tw="${esc(t)}"><b>${esc(x.name)}</b><small>${x.lo?"thấp tầng":"cao tầng"} trong ${esc(nm0(p))}${dev(p)?", CĐT "+esc(dev(p)):""}${x.short?" - "+esc(x.short):""}</small></button>`; }).join("");
   const KN={hi:"cao tầng",lo:"thấp tầng"}, kt=p=>{const ks=kindsOf(p), par=p.parent&&P.find(x=>x.id===p.parent);
     return (ks.length>1?"cao tầng và thấp tầng":ks.map(k=>KN[k]).join(""))+(par?`, trong ${nm0(par)}`:"")+(p.subs?` - cao tầng xem ở ${p.subs.map(([,id])=>nm0(P.find(x=>x.id===id)||{name:id})).join(", ")}`:"");};
-  $("sug").innerHTML=(list.length?`<div class="sh">Chọn đúng dự án bạn muốn xem</div>`+list.map(p=>`<button type="button" role="option" data-id="${p.id}"><b>${esc(p.name)}</b><small>${esc(p.place)}, ${esc(kt(p))}</small></button>`).join(""):`<div class="sh">Chưa có dự án ${esc(KN[skind]||"")} khớp với "${esc(qq)}"</div>`)
+  $("sug").innerHTML=(twHtml?`<div class="sh">Phân khu, tòa khớp với "${esc(qq)}"</div>`+twHtml:"")+(list.length?`<div class="sh">${twHtml?"Hoặc chọn cả dự án":"Chọn đúng dự án bạn muốn xem"}</div>`+list.map(p=>`<button type="button" role="option" data-id="${p.id}"><b>${esc(p.name)}</b><small>${esc(p.place)}, ${esc(kt(p))}${dev(p)?", CĐT "+esc(dev(p)):""}</small></button>`).join(""):twHtml?"":`<div class="sh">Chưa có dự án ${esc(KN[skind]||"")} khớp với "${esc(qq)}"</div>`)
     +(hid.length?`<button type="button" class="other" data-k=""><b>${hid.length} dự án khớp nhưng không phải ${esc(KN[skind])}: ${esc(hid.slice(0,3).map(nm0).join(", "))}</b><small>Bấm để tìm trong tất cả loại sản phẩm</small></button>`:"")
     +((forceOther||!list.length||qq.length>=3)?`<button type="button" class="other" data-q="${esc(qq)}"><b>Không thấy dự án của bạn? Gửi yêu cầu phân tích "${esc(qq)}"</b><small>${esc(CONFIG.ADVISOR)} phân tích riêng và gửi bạn trong 24 giờ</small></button>`:"");
   $("sug").classList.remove("hide");
@@ -1600,6 +1632,7 @@ $("q").addEventListener("keydown",e=>{ if(e.key==="Escape") hideSug(); });
 $("sug").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.k!==undefined){ setKind(b.dataset.k); return; }
+  if(b.dataset.id&&b.dataset.tw){ const p=P.find(x=>x.id===b.dataset.id); pickTower(p,b.dataset.tw); return; }
   if(b.dataset.id){ const p=P.find(x=>x.id===b.dataset.id); $("q").value=p.name; select(p.name,p); }
   else select(b.dataset.q,null);
 });
@@ -1663,7 +1696,18 @@ function switchPart(id,fk){
   setKind(fk||""); $("q").value=q.name; select(q.name,q,true,fk||""); hideSug();
   $("q1lg").closest("fieldset").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("kindNote").addEventListener("click",e=>{ const b=e.target.closest("[data-part]"); if(b) switchPart(b.dataset.part,b.dataset.fk||""); });
+$("kindNote").addEventListener("click",e=>{ if(e.target.closest("[data-twshow]")){ $("subTower").classList.remove("hide"); const x=$("twFixed"); if(x) x.remove(); return; } const b=e.target.closest("[data-part]"); if(b) switchPart(b.dataset.part,b.dataset.fk||""); });
+/* khách tìm thẳng một phân khu / tòa: mở phiếu dự án, chọn sẵn phân khu đó, ẩn câu chọn phân khu (vẫn đổi được) */
+function pickTower(p,t){
+  const pr=PROF[p.id], x=pr.towers[t], fk=skind&&(skind==="lo")!==!!x.lo?"":skind;
+  $("q").value=`${nm0(x)} - ${nm0(p)}`; select(`${x.name} - ${p.name}`,p,false,fk);
+  const r=document.querySelector(`#tower input[name="tower"][value="${CSS.escape(t)}"]`);
+  if(!r){ ddSync(); return; }
+  r.checked=true; $("tower").dispatchEvent(new Event("change",{bubbles:true})); ddSync();
+  $("subTower").classList.add("hide");
+  $("kindNote").insertAdjacentHTML("afterbegin",`<span id="twFixed" style="display:block;margin-bottom:6px">Đang xem: <b>${esc(x.name)}</b> (${x.lo?"thấp tầng":"cao tầng"}). <button type="button" class="ulink" data-twshow="1">Đổi ${esc(pr.twWord||(x.lo?"phân khu":"tòa"))}</button></span>`);
+  $("kindNote").classList.remove("hide");
+}
 $("goal").innerHTML=optHtml("goal",GOAL,"radio"); $("hold").innerHTML=optHtml("hold",HOLD,"radio"); $("budget").innerHTML=optHtml("budget",BUDGET,"radio"); $("loan").innerHTML=optHtml("loan",LOAN,"radio");
 const checked=name=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i=>i.value);
 /* "Chưa xác định" bỏ chọn mọi lựa chọn khác; chọn loại cụ thể thì bỏ "Chưa xác định" */
