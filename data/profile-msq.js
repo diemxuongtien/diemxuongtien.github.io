@@ -94,7 +94,7 @@ window.DXT_PROFILE.msq = {
  ],
  nearbyNote: "Giá là giá rao thứ cấp trên Batdongsan, Homedy (10–12/2026), đơn giá theo diện tích ghi trên tin rao (thường là tim tường); MSQ tính m² thông thủy và là giá quỹ căn chuyển nhượng HĐMB. Khoảng cách ước trên bản đồ, đường chim bay, cần kiểm tra. Hỏi giá giao dịch thật trước khi so.",
  nbRead: "Đơn giá Sky Tower B so với mặt bằng rao bán của các dự án đã bàn giao ở trên (bình quân khoảng {avg} tr/m²): từ {lo} (thanh toán sớm) đến {hi} (giá vay). Các dự án này gần trung tâm hơn, đã đông dân, cho thuê được ngay; MSQ là hàng mới chuẩn Masteri nhưng xa hơn và phải chờ tới bàn giao.",
- zone: "Masteri Sky Quarter có 4 phân khu: 2 tòa cao tầng Sky Tower B (22 tầng, khối tháp HH4-3) và Sky Tower A (16 tầng), 2 khu thấp tầng River Quarter và Park Quarter (căn hộ 5 tầng MultiLex: Simplex, Duplex, Triplex, shop). Hiện CĐT chỉ còn bán Sky Tower B, tính theo chính sách và bảng giá 12/2026. Sky Tower A, River Quarter, Park Quarter CĐT đã bán hết: chọn phân khu đó để xem giá mua lại chuyển nhượng HĐMB theo tin rao",
+ zone: "Masteri Sky Quarter có 4 phân khu. Cao tầng: Sky Tower B (22 tầng) và Sky Tower A (16 tầng). Thấp tầng: River Quarter và Park Quarter (MultiLex 5 tầng: Simplex, Duplex, Triplex, shop). CĐT chỉ còn bán Sky Tower B, theo bảng giá 12/2026. Tower A, River Quarter, Park Quarter đã bán hết: chọn để xem giá chuyển nhượng theo tin rao",
  pm: [69, 96],
  pmCmp: [69, 96],
  pmNote: "đơn giá khoảng 69–96 triệu/m² thông thủy theo bảng giá quỹ căn Sky Tower B 12/2026 (thanh toán sớm khoảng 69–83, giá vay khoảng 79–96), tùy tầng, hướng",
@@ -103,7 +103,7 @@ window.DXT_PROFILE.msq = {
  /* Sky Tower B: mặt bằng theo bảng phân tích layout (tầng 3 – 21). Sàn điển hình tầng 10–17: 12 căn */
  towers: {
   B: {name: "Sky Tower B", per: 12, tot: 212, short: "22 tầng, tòa duy nhất CĐT còn bán (chính sách 12/2026)",
-   info: "22 tầng (khối tháp HH4-3). Căn hộ từ tầng 3; tầng 4–19 khoảng 12 căn mỗi sàn; tầng 18–19 có căn duplex; tầng 20–21 chỉ vài căn 3BR lớn. Theo bảng phân tích layout và quỹ căn 12/2026: ước khoảng 218 căn cả tòa (2BR khoảng 72, 2BR+ 61, 1BR+ 42, 3BR 29, Studio 12, duplex vài căn). Trang phân phối ghi 4 thang máy (khoảng 3 căn mỗi thang mỗi sàn), cần xác nhận với CĐT.",
+   info: "22 tầng (khối HH4-3), căn hộ từ tầng 3. Tầng 4–19: khoảng 12 căn mỗi sàn. Tầng 18–19 có duplex, tầng 20–21 chỉ vài căn 3BR lớn. Cả tòa khoảng 218 căn: 2BR 72, 2BR+ 61, 1BR+ 42, 3BR 29, Studio 12, duplex vài căn. 4 thang máy, khoảng 3 căn mỗi thang mỗi sàn (cần xác nhận với CĐT).",
    units: {
     "Studio": {a: [28.7, 28.7], n: 1, tot: 10, k: "warn", t: "Studio", g: {tts: [2.3, 2.4], htls: [2.7, 2.7]}, note: "Chỉ từ tầng 10 trở lên (trục 08), 28,7 m², hướng Đông Bắc. Hợp người độc thân hoặc cho thuê; tệp mua lại hẹp. Bảng hàng Salepro 21/12/2026: còn 1/10 căn (tầng 10, giá niêm yết khoảng 2,66 tỷ)."},
     "1BR+": {a: [46.7, 51.9], n: 2, tot: 39, k: "warn", g: {tts: [3.3, 4.2], htls: [3.8, 4.8]}, note: "Trục 05 (46,7 m², Đông Bắc, view Adventure Park, ga metro số 4 quy hoạch) và trục 11 (51,7–51,9 m², Tây Nam, view công viên và sông Spring Park; rộng hơn khoảng 5 m², phòng +1 rộng dùng đa năng). Tầng 4–9 có thêm trục 08. Tổng tiền thấp, dễ mua, dễ cho thuê. Bảng hàng Salepro 21/12/2026: còn khoảng 26/39 căn, giá niêm yết khoảng 3,85–4,86 tỷ; dòng bán chậm nhất tòa."},
