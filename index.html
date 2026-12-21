@@ -473,6 +473,9 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-mls.js"></script>
 <script src="data/profile-op1c.js"></script>
 <script src="data/profile-op1.js"></script>
+<script src="data/profile-sen.js"></script>
+<script src="data/cpsh-ref.js"></script>
+<script src="data/alias-short.js"></script>
 <script>
 {
 /* ===== CẤU HÌNH: điền trước khi gửi link cho khách ===== */
@@ -789,8 +792,8 @@ function profScore(p,pr,k,label,us){
     case "gia": if(!P) return [pr.gia[0],pr.gia[1]];
       return [pr.gia[0]+(d.rs&&pr.rsAdj?pr.rsAdj:0),`Giá rao ${label} ${tn} khoảng ${rg(d.p)} tỷ (${d.ref.replace(/^khoảng, /,"")}). ${d.rs?`Tin rao chuyển nhượng cùng dòng: ${d.rsTxt}. ${pr.rsRead||""} `:""}${pr.gia[1]}${sizeOf(label)==="big"&&pr.giaBig?" "+pr.giaBig:""}`,
         [[`${label} ${tn}`,`khoảng ${rg(d.p)} tỷ`]].concat(d.rs?[[`${label} chuyển nhượng (rao)`,`khoảng ${rg(d.rs)} tỷ`]]:[],pr.giaMets||[["Đơn giá HSG",pr.pmTxt||"khoảng 120–180 tr/m²"],["Căn hộ mới nội đô HN","khoảng 102 tr/m²"],["Royal City bán lại","khoảng 100–120 tr/m²"]])];
-    case "cpsh": { const f=pr.cpshFee, A=d&&d.a;
-      return [pr.cpsh[0],pr.cpsh[1]+" "+(A?`${label} khoảng ${rg(A)} m²: phí quản lý khoảng ${nf(A[0]*f[0]/1e6)}–${nf(A[1]*f[1]/1e6)} triệu/tháng. `:"")+pr.cpshNote]; }
+    case "cpsh": { const tw=(contact||{}).tower, f=(tw&&pr.towers&&pr.towers[tw]&&pr.towers[tw].cpshFee)||pr.cpshFee, A=d&&d.a;
+      return [pr.cpsh[0],pr.cpsh[1]+" "+(A&&f?`${label} khoảng ${rg(A)} m²: phí quản lý khoảng ${nf(A[0]*f[0]/1e6)===nf(A[1]*f[1]/1e6)?nf(A[0]*f[0]/1e6):nf(A[0]*f[0]/1e6)+"–"+nf(A[1]*f[1]/1e6)} triệu/tháng. `:"")+pr.cpshNote+(pr.cpshNear?" Phí quản lý tham khảo các dự án trong cùng khu đô thị (chưa VAT): "+pr.cpshNear.filter(x=>x[0]!==nm0(p)).map(x=>`${x[0]} ${x[1]}`).join("; ")+".":"")]; }
     case "rr": { const c=contact||{}, own=BUDMAX[c.budget], cash=c.loan==="Không vay";
       if(cash&&!(own&&P&&own<d.p[0])) return pr.rr;
       return [pr.rr[0]-4,pr.rr[1]+" "+(cash?`Số tiền bạn có chưa đủ trả thẳng ${label}, nên nếu vay thêm để mua căn này: `:"")+pr.rrRate]; }
@@ -977,6 +980,20 @@ function unitScores(p,label,kd){
   }
   return {g,d,S};
 }
+/* dòng chưa có tin cho thuê thật: kèm vài ví dụ giá thuê thật của căn hộ lân cận cùng phân khúc, chỉ để tham khảo (không chấm điểm).
+   Lấy từ pr.rentNear[dòng] (ví dụ ghi tay từ tin rao) hoặc tự lấy từ phân khu khác cùng dự án có tin cho thuê đúng dòng. */
+function rentNearTxt(p,label){
+  const pr=profOf(p); if(!pr) return "";
+  let ex=pr.rentNear&&pr.rentNear[label];
+  if(!ex){ const t=(contact||{}).tower||"";
+    const gm=x=>{const g=x&&x.g&&Object.values(x.g)[0]; return g?(g[0]+g[1])/2:null;}, me=t&&pr.towers[t]?gm(pr.towers[t].units[label]):null;
+    /* ưu tiên phân khu có giá bán cùng dòng gần nhất (cùng phân khúc) */
+    const xs=Object.entries(pr.towers||{}).filter(([k,x])=>k!==t&&x.units&&x.units[label]&&x.units[label].r)
+      .sort((a,b)=>me==null?0:Math.abs((gm(a[1].units[label])||0)-me)-Math.abs((gm(b[1].units[label])||0)-me)).slice(0,3);
+    if(xs.length) ex=xs.map(([,x])=>`${nm0(x)} ${rg(x.units[label].r)} triệu/tháng${x.units[label].rn?` (${x.units[label].rn} tin)`:""}`).join("; ")+` (${pr.rentNote||"Batdongsan"})`; }
+  const lo=Object.values(pr.towers||{}).some(x=>x.units&&x.units[label]&&x.lo);
+  return ex?` Giá thuê thật ${lo?"nhà cùng loại ở phân khu lân cận":"căn hộ lân cận cùng phân khúc"}, chỉ để tham khảo, không tính vào điểm: ${ex}.`:"";
+}
 function scoresOf(p,ul){
   const sel=selection(), c=contact||{}, form=goalForm(c.goal), kd=kindOf(p,sel), i=kd==="hi"?0:1;
   const man=p.q15||{}, S={}, NA={}, pr=profOf(p);
@@ -987,7 +1004,7 @@ function scoresOf(p,ul){
   for(const k of keys){
     /* hồ sơ riêng mà chưa có tin cho thuê đúng dòng căn: ghi rõ chưa có dữ liệu, không chấm (không tính vào điểm tổng) */
     if(pr&&k==="thue"&&!(us.d&&us.d.r)&&FEWRENT(label)){ S[k]=[25,`Dòng ${label} giá trị cao nên rất ít người thuê: người đủ tiền thuê căn này thường mua luôn, hoặc ở biệt thự nếu thích rộng; chỉ số ít người thích căn rộng mà ở trên cao. Batdongsan (xem ${pr.updated}) không có tin cho thuê dòng ${label} ở ${p.name.replace(/\s*\(.*\)/,"")}${pr.handed===false?" và các dự án so sánh":""}: có thể để trống lâu, không nên mua dòng này để cho thuê.`]; continue; }
-    if(k==="thue"&&!(us.d&&us.d.r)){ NA[k]=`Chưa có tin cho thuê dòng ${label} ở ${p.name.replace(/\s*\(.*\)/,"")}${pr&&pr.handed===false?" (chưa bàn giao) và ở các dự án so sánh":""} trên Batdongsan${pr?` (xem ${pr.updated})`:""}. Trang không tự ước giá thuê theo công thức nên mục này chưa tính vào điểm. Nếu mua để cho thuê, liên hệ ${CONFIG.ADVISOR} để được báo giá thuê thật của đúng loại căn này trước khi quyết.`; continue; }
+    if(k==="thue"&&!(us.d&&us.d.r)){ NA[k]=`Chưa có tin cho thuê dòng ${label} ở ${p.name.replace(/\s*\(.*\)/,"")}${pr&&pr.handed===false?" (chưa bàn giao) và ở các dự án so sánh":""} trên Batdongsan${pr?` (xem ${pr.updated})`:""}. Trang không tự ước giá thuê theo công thức nên mục này chưa tính vào điểm. Nếu mua để cho thuê, liên hệ ${CONFIG.ADVISOR} để được báo giá thuê thật của đúng loại căn này trước khi quyết.`+rentNearTxt(p,label); continue; }
     const m=QC[k].m, ps=pr&&profScore(p,pr,k,label,us);
     if(ps){ S[k]=ps; continue; }
     if(us.S[k]){ S[k]=us.S[k]; continue; }
@@ -1114,6 +1131,8 @@ function suggestTowers(n){
   for(const p of P){ const pr=PROF[p.id]; if(!pr||!pr.towers) continue;
     for(const [k,t] of Object.entries(pr.towers)){
       if(skind&&(skind==="lo")!==!!t.lo) continue;
+      /* chỉ gợi ý thẳng phân khu; tòa (Senique I, Sky Tower B, L1…) chọn ở phiếu sau khi chọn dự án */
+      if(!(pr.twWord==="phân khu"||/^Phân khu/.test(t.name))) continue;
       const h=towerHay(t,k); let s=0;
       if(h.key===n) s=95;
       for(const x of h.part){ if(x===n) s=Math.max(s,96); else if(n.length>=3&&x.includes(n)) s=Math.max(s,70+n.length); else if(x.length>=4&&n.includes(x)) s=Math.max(s,60+x.length); }
@@ -1190,6 +1209,7 @@ const HO={
  mga:[0,"Chưa bàn giao, dự kiến khoảng quý III/2027 (cần xác nhận)"],
  mgc:[0,"Chưa bàn giao, khởi công khoảng 3/2026; CĐT chưa công bố ngày bàn giao"],
  mls:[0,"Chưa bàn giao; tòa L1 dự kiến nhận nhà cuối 2026 theo tin rao, CĐT chưa công bố ngày bàn giao"],
+ sen:[0,"Chưa bàn giao; 3 tòa đã cất nóc 5/2026, trang phân phối ghi tòa I dự kiến bàn giao quý 2/2027, CĐT chưa công bố ngày bàn giao chính thức"],
  mpp:[0,"Chưa bàn giao, dự kiến khoảng quý I/2028 (cần xác nhận)"],
  tgc:[2,"Nhà phố SOHO đã bàn giao từ đầu 2024; các tòa căn hộ bàn giao theo từng tòa, hỏi tòa cụ thể"],
  mwf:[1,"Đã bàn giao 2023–2024"],
