@@ -469,6 +469,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/projects-deep.js"></script>
 <script src="data/profile-cxl.js"></script>
 <script src="data/profile-msq.js"></script>
+<script src="data/profile-mwf.js"></script>
 <script>
 {
 /* ===== CẤU HÌNH: điền trước khi gửi link cho khách ===== */
@@ -666,7 +667,7 @@ const isShort = d => { const c=contact||{}, o=BUDMAX[c.budget]; return !!(c.loan
 function profFin(p,pr,label,d){
   const F=pr.fin, c=contact||{}, own0=BUDMAX[c.budget], short=isShort(d);
   /* trả thẳng mà tiền ít hơn giá căn: đưa phương án vay thêm theo chính sách CĐT (khi đó mới nói tới lãi) */
-  const own=own0, cash=c.loan==="Không vay"&&!short, lr=profLR(pr,short), t=towerOf(p), tn=t?pr.towers[t].name:"cả "+Object.keys(pr.towers).length+" tòa";
+  const own=own0, cash=c.loan==="Không vay"&&!short, lr=profLR(pr,short), t=towerOf(p), tn=t?pr.towers[t].name:"cả "+Object.keys(pr.towers).length+" "+(pr.twWord||"tòa");
   /* tòa chỉ còn hàng chuyển nhượng: giá trọn gói trả cho bên bán, vay ngân hàng tự thu xếp (không có lãi 0% của CĐT) */
   if(pr.resale){
     if(cash) return [82,`${pr.buyWord||"Mua chuyển nhượng"} không vay: ${label} ${tn} giá rao khoảng ${rg(d.p)} tỷ, số tiền bạn có (${c.budget.toLowerCase()}) đủ trả thẳng, không chịu lãi. Cần có ${(pr.pay&&pr.pay.ttsNeed)||"đủ tiền trong khoảng 1 tháng"}. ${pr.resale}`];
@@ -740,7 +741,7 @@ const is2 = l => /^2(BR|PN)$/.test(l||"");
 const two2 = (pr,t) => "2PN thường số lượng nhiều trong tòa nên khi thị trường đi xuống phải cạnh tranh giá với nhiều căn cùng loại; chỉ nên mua 2PN đẹp, giữ giá như căn lớn"+(((t&&pr.towers[t].nice2)||pr.nice2)?": "+((t&&pr.towers[t].nice2)||pr.nice2):" (tầng, hướng, view, thiết kế tốt nhất của dự án).");
 /* điểm theo hồ sơ riêng; trả null thì dùng cách chấm chung */
 function profScore(p,pr,k,label,us){
-  const t=towerOf(p), tn=t?pr.towers[t].name:"cả "+Object.keys(pr.towers).length+" tòa", have=profUnits(pr,t)[label]||[], d=us.d, P=d&&d.p?mid(d.p):null;
+  const t=towerOf(p), tn=t?pr.towers[t].name:"cả "+Object.keys(pr.towers).length+" "+(pr.twWord||"tòa"), have=profUnits(pr,t)[label]||[], d=us.d, P=d&&d.p?mid(d.p):null;
   const unitTxt=have.map(([tk,x])=>`${pr.towers[tk].name}: ${x.a?"khoảng "+rg(x.a)+" m² thông thủy, ":""}${x.n?x.n+"/"+pr.towers[tk].per+" căn mỗi sàn điển hình. ":""}${x.note}`).join(" ");
   switch(k){
     case "phap": return pr.phap;
@@ -1182,7 +1183,7 @@ function renderCard(p){
   const mix=((p.u||{}).mix||[]).map(id=>P.find(x=>x.id===id)).filter(Boolean);
   const nm=k=>{const n=QC[k].n;return Array.isArray(n)?n[i]:n}, ds=k=>{const d=QC[k].d;return Array.isArray(d)?d[i]:d};
   const pr=profOf(p), tw=towerOf(p);
-  const tbar=pr?`<div class="ubar"><span class="small">Tòa:</span>${[...(profMain(pr).length>1?["all"]:[]),...Object.keys(pr.towers).filter(k=>pr.towers[k].units[label])].map(k=>`<button type="button" class="uchip${(k==="all"?!tw:tw===k)?" on":""}" data-tower="${k}">${k==="all"?"Cả "+profMain(pr).length+" tòa":esc(pr.towers[k].name)}</button>`).join("")}</div>${tw?`<details class="more small"><summary>Thông tin ${esc(pr.towers[tw].name)}</summary>${ptl(pr.towers[tw].info)}</details>`:`<p class="small" style="margin:0">Tòa chưa có dòng ${esc(label)} thì không hiện nút chọn.</p>`}`:"";
+  const tbar=pr?`<div class="ubar"><span class="small">${pr.twWord?"Phân khu":"Tòa"}:</span>${[...(profMain(pr).length>1?["all"]:[]),...Object.keys(pr.towers).filter(k=>pr.towers[k].units[label])].map(k=>`<button type="button" class="uchip${(k==="all"?!tw:tw===k)?" on":""}" data-tower="${k}">${k==="all"?"Cả "+profMain(pr).length+" "+(pr.twWord||"tòa"):esc(pr.towers[k].name)}</button>`).join("")}</div>${tw?`<details class="more small"><summary>Thông tin ${esc(pr.towers[tw].name)}</summary>${ptl(pr.towers[tw].info)}</details>`:`<p class="small" style="margin:0">Tòa chưa có dòng ${esc(label)} thì không hiện nút chọn.</p>`}`:"";
   const ubar=tbar+`<div class="ubar"><span class="small">${def?`Chưa chọn dòng căn, đang chấm tạm theo <b>${esc(label)}</b>:`:units.length>1?"Mỗi dòng có điểm riêng, bấm để xem:":"Đang chấm dòng:"}</span>${units.map(x=>{const s=scoresOf(p,x);return `<button type="button" class="uchip${x===label?" on":""}" data-unit="${esc(x)}">${esc(x)}: ${s.t} điểm</button>`}).join("")}</div>`
    +(n?`<ul class="pts small"><li><b>Điểm tổng dòng ${esc(label)}: ${t}/100</b> (${keys.length} tiêu chí)</li>${tu!==null?`<li>${uk.length} tiêu chí đổi theo căn: <b>${tu}/100</b></li>`:""}<li>Các tiêu chí còn lại chấm chung cả dự án.</li></ul>`:"")
    +((kd==="hi"&&!hasHi)||(kd==="lo"&&!hasLo)?`<p class="small umix">${esc(p.name)} ${kd==="hi"?"chủ yếu là thấp tầng, chưa có số liệu chung cư riêng.":"chưa có số liệu thấp tầng."}${mix.length?` Chung cư trong khu nằm ở phân khu: ${mix.map(q=>`<button type="button" class="ulink" data-goto="${q.id}">${esc(q.name)}</button>`).join(", ")}.`:""}${ud&&ud.proxy?" Lưu ý: "+esc(ud.ref)+".":" Các tiêu chí theo dòng đang chấm chung cả dự án."}</p>`
@@ -1229,10 +1230,12 @@ function renderReport(p){
   const L=sc.label, d=sc.ud, V=finalV(p,sc), rate=V.lr.k, bl=buyLine(p,L);
   /* kết luận theo dòng căn đang xem; nhận định chung dự án để ở dòng dưới */
   /* dự án tốt nhưng khách chưa đủ vốn tự có ngay cả khi vay tối đa: giữ điểm, đổi lời kết luận */
-  const ownB=BUDMAX[c.budget], maxLR=pr&&pr.fin?pr.fin.loan:0.7, needEq=d&&d.p?d.p[0]*(1-maxLR):null;
-  const unfit=!!(ownB&&ownB<1e8&&needEq&&needEq>ownB*1.05);
+  /* hồ sơ có bảng phương án: dùng đúng phép tính của tab "Tiền và thanh toán" (số tiền thấp nhất của mức khách chọn, giá giữa dòng, vay tối đa) để kết luận và mục tài chính không vênh nhau */
+  const ownB=BUDMAX[c.budget], maxLR=pr&&pr.fin?pr.fin.loan:0.7, PPc=pr&&pr.pay&&pr.pay.plans&&d&&d.p?profPlans(pr,d):null;
+  const needEq=PPc?Math.min(...PPc.rows.map(r=>r.own)):d&&d.p?d.p[0]*(1-maxLR):null;
+  const unfit=PPc?!!(PPc.O&&!PPc.rec.ok):!!(ownB&&ownB<1e8&&needEq&&needEq>ownB*1.05);
   $("cbig").textContent = brTxt(unfit
-    ? `CHƯA VỪA TÀI CHÍNH - dòng ${L}: cần vốn tự có từ khoảng ${nf(needEq)} tỷ ngay cả khi vay tối đa ${Math.round(maxLR*100)}%, bạn có ${c.budget.toLowerCase()}. Xem căn rẻ hơn và dự án thay thế ở tab "Có căn hời hơn?".`
+    ? `CHƯA VỪA TÀI CHÍNH - dòng ${L}: cần vốn tự có ${PPc?"khoảng":"từ khoảng"} ${nf(needEq)} tỷ ngay cả khi vay tối đa ${Math.round(maxLR*100)}%, bạn có ${c.budget.toLowerCase()}. Xem căn rẻ hơn và dự án thay thế ở tab "Có căn hời hơn?".`
     : `${V.label} - ${sc.def?"tạm chấm theo ":""}dòng ${L}: `+(V.why.length?V.why.join(". ")+".":V.k==="no"?`điểm ${t}/100, dưới ngưỡng cân nhắc (${VTH.cons}).`:`điểm ${t}/100${rate==="ok"?", dòng nên mua ở dự án này":""}${V.k==="sel"?"; chọn căn đẹp trong dòng":V.k==="cons"?`, dưới ngưỡng nên mua (${VTH.sel})`:""}.`));
   $("cbig").style.color = unfit?"var(--brown)":V.color;
   $("cbig").classList.toggle("long",$("cbig").textContent.length>90);
@@ -1387,7 +1390,7 @@ function renderReport(p){
     payH=`<div class="u"><h4>🗓️ Lịch đóng tiền ${esc(L)}: ${esc(nm(R0))} (giá khoảng ${nf(Pm)} tỷ)</h4><p class="small" style="margin:0 0 4px">${esc(why)}</p>${withLoan?`<p class="small" style="margin:0 0 4px"><span class="lgd own"></span> bạn tự đóng (khoảng ${nf(R0.own)} tỷ) <span class="lgd bank"></span> ngân hàng giải ngân (khoảng ${nf(R0.L)} tỷ)</p>`:""}<div class="tl${withLoan?" ln":""}"><div class="tlbar" aria-hidden="true">${segs.map((x,i)=>withLoan?(x.o>1e-9?`<i style="flex:${x.o}"></i>`:"")+(x.b>1e-9?`<i class="bank" style="flex:${x.b}"></i>`:""):`<i style="flex:${x.r}"${i===ns-1?' class="last"':""}></i>`).join("")}</div><ol class="tlst">${segs.map((x,i)=>`<li${i===ns-1?' class="last"':""}><span><b>${who(x)}</b><br><small>${esc(x.s)}</small></span></li>`).join("")}</ol></div>`
       +`<p class="small" style="margin:4px 0 0">${R0.self&&pr.pay.selfTxt?esc(pr.pay.selfTxt):""}${R0.self&&!pr.pay.selfTxt?`Bạn tự vay ngân hàng (hoặc thế chấp tài sản khác) phần còn thiếu, giải ngân ở các đợt sau khi đã đóng hết vốn tự có, nên số tiền vay và số tháng chịu lãi ít nhất. Trước khi chọn, hỏi CĐT có cho thế chấp HĐMB khi không dùng gói vay hỗ trợ không, và xin ngân hàng duyệt trước khoản vay. `:""}${esc(R0.pl.note||"")}</p></div>`
       +`<div class="u"><h4>💸 Bài toán dòng tiền từng phương án (${esc(L)}, tỷ đồng)</h4><div class="scroll"><table class="ualt stack cf"><thead><tr><th>Phương án</th><th>Giá căn</th><th>Vốn tự có</th><th>Vay</th><th>Lãi tới bàn giao</th><th>Lãi 24 tháng sau bàn giao</th><th>Tổng chi (giá + lãi)</th><th>Trả góp/tháng sau đó</th></tr></thead><tbody>${cmp}</tbody></table></div>`
-      +`<p class="small" style="margin:6px 0 0">${ch?`<b>Tổng chi thấp nhất: ${esc(nm(ch))}</b>${saveV>0.05?`, thấp hơn ${esc(cdtN)} khoảng ${nf(saveV)} tỷ`:""}. `:""}Giá căn là giá giữa của dòng ${esc(L)} ${esc(towerOf(p)?pr.towers[towerOf(p)].name:"cả "+Object.keys(pr.towers).length+" tòa")}. ${pr.pay.foot?esc(pr.pay.foot.split("{H}").join(PP.H).split("{SR}").join(PP.SR.join("–")).split("{YR}").join(PP.YR).split("{AR}").join(PP.AR)):`Gói vay CĐT: lãi 0% tới bàn giao, 24 tháng sau bàn giao lãi trần 7,5%/năm (chỉ trả lãi, chưa trả gốc). Tự vay: lãi bình quân ${PP.SR.join("–")}%/năm tính từ lúc giải ngân, bàn giao dự kiến khoảng tháng ${PP.H} sau khi ký HĐMB. Trả góp sau đó: gốc + lãi ${PP.YR} năm, lãi ${PP.AR}%/năm. Chưa gồm VAT, 2% kinh phí bảo trì, lãi 9%/năm CĐT trả trên khoản cọc 5% và tiền lãi bạn mất đi khi rút tiết kiệm. Đóng sớm hơn lịch tiến độ chuẩn được chiết khấu 9%/năm.`}</p>`
+      +`<p class="small" style="margin:6px 0 0">${ch?`<b>Tổng chi thấp nhất: ${esc(nm(ch))}</b>${saveV>0.05?`, thấp hơn ${esc(cdtN)} khoảng ${nf(saveV)} tỷ`:""}. `:""}Giá căn là giá giữa của dòng ${esc(L)} ${esc(towerOf(p)?pr.towers[towerOf(p)].name:"cả "+Object.keys(pr.towers).length+" "+(pr.twWord||"tòa"))}. ${pr.pay.foot?esc(pr.pay.foot.split("{H}").join(PP.H).split("{SR}").join(PP.SR.join("–")).split("{YR}").join(PP.YR).split("{AR}").join(PP.AR)):`Gói vay CĐT: lãi 0% tới bàn giao, 24 tháng sau bàn giao lãi trần 7,5%/năm (chỉ trả lãi, chưa trả gốc). Tự vay: lãi bình quân ${PP.SR.join("–")}%/năm tính từ lúc giải ngân, bàn giao dự kiến khoảng tháng ${PP.H} sau khi ký HĐMB. Trả góp sau đó: gốc + lãi ${PP.YR} năm, lãi ${PP.AR}%/năm. Chưa gồm VAT, 2% kinh phí bảo trì, lãi 9%/năm CĐT trả trên khoản cọc 5% và tiền lãi bạn mất đi khi rút tiết kiệm. Đóng sớm hơn lịch tiến độ chuẩn được chiết khấu 9%/năm.`}</p>`
       +`<p class="small" style="margin:4px 0 0">${pr.pay.perks.map(esc).join(". ")}. Nguồn: ${esc(pr.pay.src)}.</p></div>`; }
   else if(!noFit&&pr&&pr.pay&&d&&d.p){ const Pm=mid(d.p), loanSel=c.loan&&c.loan!=="Không vay", shortP=isShort(d), lrP=profLR(pr,shortP);
     const ns=pr.pay.steps.length, withLoan=loanSel||shortP, own=withLoan?1-lrP:1;
