@@ -37,6 +37,7 @@ a{color:inherit}
 .brandbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand svg{width:34px;height:34px;flex:none}
+.brand .tplogo{width:40px;height:40px;flex:none;border-radius:9px;background:#13242e;padding:2px}
 .brand b{display:block;font-weight:800;font-size:18px;line-height:1.1;letter-spacing:-.01em}
 .brand small{display:block;font-size:12.5px;opacity:.8;line-height:1.2}
 .zbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--zalo);color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
@@ -189,6 +190,20 @@ form label.lb,form .lb{font-weight:600;font-size:15px}
 .opt input:checked+span{background:var(--go);border-color:var(--go);color:#fff}
 .sub{margin-top:8px;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--sea) 35%,transparent)}
 .sub .lb{font-size:14px;margin-bottom:6px;display:block}
+.dd>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px;font-weight:600}
+.dd>summary::-webkit-details-marker{display:none}
+.pts{margin:4px 0 0;padding-left:18px}.pts li{margin-bottom:4px}
+ul.lead.pts{text-align:left;max-width:640px;margin-inline:auto;padding-left:20px}
+.rel{font-size:13.5px;color:var(--mute);margin:6px 0 0}.rel .ulink{font-weight:600}
+details.crit.flash{outline:3px solid var(--go);outline-offset:2px;border-radius:8px}
+.bdg.crit{cursor:pointer;background:color-mix(in srgb,var(--go) 12%,transparent);border-color:var(--go);color:var(--ink)}
+.dd>summary::after{content:"▾";margin-left:auto;opacity:.65;transition:transform .15s}
+.dd[open]>summary{border-color:var(--go)}
+.dd[open]>summary::after{transform:rotate(180deg)}
+.dd>summary.ph{color:var(--mute);font-weight:500}
+.dd .opts{flex-direction:column;flex-wrap:nowrap;gap:2px;margin-top:4px;padding:6px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--go) 45%,var(--line));border-radius:10px;max-height:320px;overflow:auto}
+.dd .opt span{display:flex;width:100%;min-height:40px;border-color:transparent}
+.dd .opt:hover span{border-color:var(--go)}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute);margin:6px 0 12px}
 .consent input{width:20px;height:20px;margin-top:2px;flex:none}
 .err{color:var(--bad);font-size:14px;min-height:20px}
@@ -293,6 +308,7 @@ details.crit .cb .full{grid-column:1/-1}
 <div class="brandbar">
  <div class="wrap">
   <a class="brand" href="./">
+   <img class="tplogo" src="logo-tp.png" alt="Thành Phát" width="40" height="40">
    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="7"/><circle cx="32" cy="32" r="20" fill="none" stroke="#ff3b3b" stroke-width="7" stroke-dasharray="94 126" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg>
    <span><b>Điểm Xuống Tiền</b><small>by Nguyễn Tâm Thành Phát</small></span>
   </a>
@@ -304,7 +320,11 @@ details.crit .cb .full{grid-column:1/-1}
  <div class="wrap grid">
   <div class="intro">
    <h1>Dự án này có đáng xuống tiền? Chấm điểm trên thang 100</h1>
-   <p class="lead">Nhập tên dự án. Bạn nhận phiếu chấm theo đúng mục đích (ở, đầu tư, tích lũy): điểm 0–100 cho giá vốn, khan hiếm, thanh khoản thực tế, tiềm năng tăng giá, dòng căn, pháp lý và chủ đầu tư, dòng tiền khi lãi suất cao, cùng danh sách tiêu chí cần khảo sát tại chỗ. Mỗi điểm kèm lý do và con số, cuối cùng là kết luận có nên mua hay không.</p>
+   <ul class="lead pts">
+    <li>Nhập tên dự án, nhận phiếu chấm theo đúng mục đích: ở, đầu tư hay tích lũy.</li>
+    <li>Điểm 0–100 cho giá vốn, khan hiếm, thanh khoản, tăng giá, dòng căn, pháp lý, chủ đầu tư, dòng tiền.</li>
+    <li>Mỗi điểm kèm lý do và con số; cuối cùng là kết luận nên mua hay cân nhắc.</li>
+   </ul>
    <div class="kpick" id="kpick" role="radiogroup" aria-label="Loại sản phẩm"><span class="small">Bạn tìm:</span> <button type="button" data-k="" class="on" aria-pressed="true">Tất cả</button><button type="button" data-k="hi" aria-pressed="false">Cao tầng (căn hộ)</button><button type="button" data-k="lo" aria-pressed="false">Thấp tầng (liền kề, biệt thự)</button></div>
    <form class="search" id="sform">
     <input type="text" id="q" placeholder="Gõ tên dự án, ví dụ: ocean, cao xa la, ha long…" autocomplete="off" aria-label="Tên dự án" aria-controls="sug" aria-autocomplete="list">
@@ -333,16 +353,16 @@ details.crit .cb .full{grid-column:1/-1}
      </div>
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px">
       <legend class="lb" style="padding:0;margin-bottom:6px"><span id="q1lg">1. Bạn quan tâm loại sản phẩm nào?</span> <span class="req">*</span></legend>
-      <p class="small hide" id="kindNote" style="margin:0 0 6px"></p>
-      <div class="sub hide" id="subTower"><span class="lb" id="towerLabel">Chọn tòa</span><div class="opts" id="tower"></div></div>
-      <div class="sub hide" id="subHigh"><span class="lb" id="uhLabel">Căn hộ chung cư (chọn được nhiều)</span><div class="opts" id="unitHigh"></div></div>
-      <div class="sub hide" id="subLow"><span class="lb">Thấp tầng (chọn được nhiều)</span><div class="opts" id="unitLow"></div></div>
+      <div class="small hide" id="kindNote" style="margin:0 0 6px"></div>
+      <div class="sub hide" id="subTower"><span class="lb" id="towerLabel">Chọn tòa</span><details class="dd"><summary data-ph="Bấm để chọn"></summary><div class="opts" id="tower"></div></details></div>
+      <div class="sub hide" id="subHigh"><span class="lb" id="uhLabel">Căn hộ chung cư (chọn được nhiều)</span><details class="dd"><summary data-ph="Bấm để chọn loại căn (chọn được nhiều)"></summary><div class="opts" id="unitHigh"></div></details></div>
+      <div class="sub hide" id="subLow"><span class="lb">Thấp tầng (chọn được nhiều)</span><details class="dd"><summary data-ph="Bấm để chọn loại thấp tầng (chọn được nhiều)"></summary><div class="opts" id="unitLow"></div></details></div>
       <div class="opts" id="kind" style="margin-top:6px"></div>
      </fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">2. Mục đích chính <span class="req">*</span></legend><div class="opts" id="goal"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">3. Dự định nắm giữ <span class="req">*</span></legend><div class="opts" id="hold"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">4. Số tiền bạn đang có (vốn tự có) <span class="req">*</span></legend><div class="opts" id="budget"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">5. Dự kiến vay ngân hàng <span class="req">*</span></legend><div class="opts" id="loan"></div></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">2. Mục đích chính <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn mục đích"></summary><div class="opts" id="goal"></div></details></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">3. Dự định nắm giữ <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn thời gian nắm giữ"></summary><div class="opts" id="hold"></div></details></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">4. Số tiền bạn đang có (vốn tự có) <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn số tiền"></summary><div class="opts" id="budget"></div></details></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">5. Dự kiến vay ngân hàng <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn mức vay"></summary><div class="opts" id="loan"></div></details></fieldset>
      <label class="consent"><input type="checkbox" id="ok"> <span>Tôi đồng ý cho Nguyễn Tâm Thành Phát lưu và dùng thông tin trên để liên hệ tư vấn bất động sản, theo Nghị định 13/2023/NĐ-CP. Tôi có thể yêu cầu xóa bất kỳ lúc nào.</span></label>
      <div class="err" id="err" role="alert"></div>
      <button class="btn alt" type="submit" style="width:100%">Xem kết quả</button>
@@ -371,7 +391,7 @@ details.crit .cb .full{grid-column:1/-1}
     <div class="tabs" role="tablist" id="rtabs" aria-label="Các phần của báo cáo">
      <button type="button" role="tab" id="tb0" aria-controls="tp0" aria-selected="true">📋 Tổng quan</button>
      <button type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="false">💰 Tiền và thanh toán</button>
-     <button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false">🔁 Lựa chọn khác</button>
+     <button type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false">🔍 Có căn hời hơn?</button>
      <button type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false">✅ Việc cần làm</button>
     </div>
     <div id="focus" class="focus hide">
@@ -379,7 +399,7 @@ details.crit .cb .full{grid-column:1/-1}
       <div id="f0"></div>
       <div id="cfit" class="note hide"></div>
       <div id="f0b"></div>
-      <details class="u more2"><summary>Nhận định chung về dự án</summary><p id="ctext" style="margin:6px 0 0"></p></details>
+      <details class="u more2"><summary>Nhận định chung về dự án</summary><div id="ctext" style="margin:6px 0 0"></div></details>
       <div class="u"><h4 id="rbuyh">Dòng sản phẩm nên mua</h4><ul class="buy" id="rbuy"></ul></div>
      </div>
      <div class="tp" id="tp1" role="tabpanel" aria-labelledby="tb1" hidden><div id="f1"></div></div>
@@ -408,6 +428,7 @@ details.crit .cb .full{grid-column:1/-1}
      <div class="cta" style="margin-top:8px"><a class="btn zl" id="hzalo" target="_blank" rel="noopener">Mở Zalo Nguyễn Tâm</a><button class="btn ghost" type="button" id="hcopy">Sao chép lại nội dung</button></div>
     </div>
    </div>
+   <div id="critslot" style="margin-top:18px"></div>
    <details class="panel src" style="margin-top:18px"><summary><b id="rsrch">Nguồn số liệu</b></summary><ul id="rsrc"></ul></details>
    <p class="note alert" style="margin-top:18px"><b>Lưu ý:</b> Phần lớn giá trong bảng là giá rao hoặc giá dự kiến, không phải giá giao dịch. Trước khi đặt cọc, hãy đối chiếu bảng giá, chính sách và pháp lý chính thức của chủ đầu tư.</p>
   </div>
@@ -548,6 +569,9 @@ const $ = id => document.getElementById(id);
 const brTxt = s => String(s||"").replace(/\b(\d)PN\+1\b/g,"$1BR+").replace(/\b(\d)PN\b/g,"$1BR");
 /* câu dài: hiện 2 câu đầu, phần còn lại thu vào "Đọc thêm" */
 const splitWhy = s => { s=String(s||""); if(s.length<=280) return [s,""]; const parts=s.split(/(?<=[.;])\s+(?=[A-ZĐÀ-Ỹ(0-9])/u); let a="", i=0; while(i<parts.length&&(a.length<140||i<1)&&(a+parts[i]).length<330){ a+=(a?" ":"")+parts[i]; i++; } return i>=parts.length?[s,""]:[a,parts.slice(i).join(" ")]; };
+/* đoạn văn dài thành gạch đầu dòng cho dễ đọc lướt: mỗi câu một dòng; f = hàm escape (mặc định esc) */
+const sents = s => String(s||"").split(/(?<=[.!?])\s+(?=\p{Lu}|[0-9(“"])/u).map(x=>x.trim()).filter(Boolean);
+const ptl = (s,f,extra) => { f=f||esc; const a=sents(s); return a.length<2?`<p>${f(s)}${extra||""}</p>`:`<ul class="pts">${a.map(x=>`<li>${f(x)}</li>`).join("")}${extra?`<li>${extra}</li>`:""}</ul>`; };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 /* ===== Chấm theo phiếu 15 tiêu chí, trọng số bằng nhau (cách 2) =====
@@ -740,7 +764,10 @@ function profScore(p,pr,k,label,us){
       /* khan hiếm theo tỷ trọng dòng trong tòa; sức cầu: dòng vừa (1PN+, 2PN) đông người mua nhất, căn lớn đa phần người mua để ở nên ít người bán và giữ giá */
       const s=parts.reduce((a,[,n,per])=>a+n/per,0)/parts.length, sz=sizeOf(label), big=sz==="big";
       let v=s<=0.05?85:s<=0.15?75:s<=0.3?62:52; if(big) v=Math.max(v,82);
-      return [Math.min(v,90),`${parts.map(([tk,n,per,ut,tt])=>`${pr.towers[tk].name} có ${n}/${per} căn ${label} mỗi sàn điển hình (khoảng ${Math.round(n/per*100)}%)${ut&&tt?`, ước khoảng ${ut}/${tt} căn cả tòa`:""}`).join("; ")}. ${s>0.3?"Dòng nhiều nhất tòa: dễ mua, nhưng khi bán lại cạnh tranh với nhiều căn cùng loại.":s<=0.05?"Rất hiếm trong tòa, ít hàng cạnh tranh khi bán lại.":"Tỷ trọng vừa phải."}${is2(label)?" "+two2(pr,t):sz!=="big"?" Dòng tổng tiền thấp (Studio, 1PN, 1PN+) nhiều người mua để đầu tư, nên khi thị trường đi xuống cắt lỗ thường dồn vào các dòng này.":""}${big?" Căn lớn ít trong tòa; căn lớn, căn đẹp đa phần do người mua để ở nên ít bán cắt lỗ khi thị trường đi xuống, dòng này giữ giá tốt hơn căn nhỏ (Studio, 1PN, 1PN+, 2PN nhiều người mua đầu tư, dễ bị bán cắt lỗ). Tệp mua lại hẹp hơn nhưng nguồn bán cũng ít.":""}`];
+      /* bảng hàng: CĐT còn nhiều căn cùng dòng thì cạnh tranh giá khi bán lại; còn ít thì khan hiếm thật */
+      const sg=lineSig(p,label); if(sg&&sg.many) v=Math.min(v,60); else if(sg&&sg.few) v=Math.min(90,v+5); if(sg&&sg.cutMany) v=Math.min(v,55);
+      const sgT=(sg&&sg.left!=null?`Bảng hàng CĐT: còn khoảng ${sg.left}${sg.tot?"/"+sg.tot:""} căn ${label} chưa bán, ${sg.many?`hàng nhiều (từ ${SUP_MANY} căn) nên kết luận tối đa là Cân nhắc.`:sg.few?"còn ít nên ít hàng cạnh tranh.":"mức vừa."} `:"")+(sg&&sg.cut!=null?`Tin cắt lỗ dòng này: khoảng ${sg.cut} tin${sg.cutMany?` (từ ${CUT_MANY} tin là nhiều, kết luận tối đa Cân nhắc)`:""}. `:"");
+      return [Math.min(v,90),sgT+`${parts.map(([tk,n,per,ut,tt])=>`${pr.towers[tk].name} có ${n}/${per} căn ${label} mỗi sàn điển hình (khoảng ${Math.round(n/per*100)}%)${ut&&tt?`, ước khoảng ${ut}/${tt} căn cả tòa`:""}`).join("; ")}. ${s>0.3?"Dòng nhiều nhất tòa: dễ mua, nhưng khi bán lại cạnh tranh với nhiều căn cùng loại.":s<=0.05?"Rất hiếm trong tòa, ít hàng cạnh tranh khi bán lại.":"Tỷ trọng vừa phải."}${is2(label)?" "+two2(pr,t):sz!=="big"?" Dòng tổng tiền thấp (Studio, 1PN, 1PN+) nhiều người mua để đầu tư, nên khi thị trường đi xuống cắt lỗ thường dồn vào các dòng này.":""}${big?" Căn lớn ít trong tòa; căn lớn, căn đẹp đa phần do người mua để ở nên ít bán cắt lỗ khi thị trường đi xuống, dòng này giữ giá tốt hơn căn nhỏ (Studio, 1PN, 1PN+, 2PN nhiều người mua đầu tư, dễ bị bán cắt lỗ). Tệp mua lại hẹp hơn nhưng nguồn bán cũng ít.":""}`];
     }
     case "gia": if(!P) return [pr.gia[0],pr.gia[1]];
       return [pr.gia[0]+(d.rs&&pr.rsAdj?pr.rsAdj:0),`Giá rao ${label} ${tn} khoảng ${rg(d.p)} tỷ (${d.ref.replace(/^khoảng, /,"")}). ${d.rs?`Tin rao chuyển nhượng cùng dòng: ${d.rsTxt}. ${pr.rsRead||""} `:""}${pr.gia[1]}${sizeOf(label)==="big"&&pr.giaBig?" "+pr.giaBig:""}`,
@@ -967,9 +994,44 @@ function scoresOf(p,ul){
   return {form,kd,i,keys,S,t,n:got.length,label,ud:us.d,ug:us.g,def:uf.def,units:uf.list,tu,uk};
 }
 const total = p => scoresOf(p).t;
-const verdict = t => t>=75?"Nên mua":t>=65?"Nên mua chọn lọc":t>=50?"Cân nhắc: chọn đúng căn":"Cân nhắc kỹ: ưu tiên vốn tự có";
-const colorOf = t => t>=75?"var(--ok)":t>=65?"var(--brown)":t>=50?"var(--warn)":"var(--bad)";
-const vColor = t => t>=65?"var(--ok)":"var(--warn)";
+/* ngưỡng kết luận: từ 75 Nên mua; 65–74 Nên mua chọn lọc; 55–64 Cân nhắc; dưới 55 Chưa nên mua */
+const VTH = {buy:75,sel:65,cons:55};
+const verdict = t => t>=VTH.buy?"Nên mua":t>=VTH.sel?"Nên mua chọn lọc":t>=VTH.cons?"Cân nhắc":"Chưa nên mua";
+const colorOf = t => t>=VTH.sel?"var(--ok)":t>=VTH.cons?"var(--brown)":t>=40?"var(--warn)":"var(--bad)";
+const vColor = t => t>=VTH.sel?"var(--ok)":t>=VTH.cons?"var(--brown)":"var(--bad)";
+/* tín hiệu dòng căn: hàng CĐT còn nhiều hay ít (bảng hàng Salepro ghi trong note: "còn khoảng X/Y căn"), số tin cắt lỗ (x.cut, Batdongsan) */
+const SUP_MANY = 25, SUP_FEW = 15, CUT_MANY = 3;
+function lineSig(p,label){
+  const pr=profOf(p); if(!pr) return null;
+  let left=null, tot=0, cut=null;
+  (profUnits(pr,towerOf(p))[label]||[]).forEach(([,x])=>{
+    const seg=String(x.note||"").split("Salepro")[1]||"", m=seg.match(/còn (?:khoảng )?(\d+)/), l=x.left!=null?x.left:m?+m[1]:/bán hết/.test(seg)?0:null;
+    if(l!=null){ left=(left||0)+l; tot+=x.tot||0; }
+    if(x.cut!=null) cut=(cut||0)+x.cut;
+  });
+  return {left,tot,cut,many:left!=null&&left>=SUP_MANY,few:left!=null&&left<=SUP_FEW,cutMany:cut!=null&&cut>=CUT_MANY};
+}
+/* xếp hạng dòng căn: theo nhận định dòng nên mua, rồi hạ xuống "cần cân nhắc" khi hàng CĐT còn nhiều hoặc nhiều tin cắt lỗ */
+function lineRate(p,label){
+  const d=unitData(p,label).d, b=profBuy(p,label), s=lineSig(p,label), why=[];
+  let k=(b&&b[0])||(d&&d.k)||null;
+  if(s&&s.many) why.push(`chủ đầu tư còn khoảng ${s.left} căn ${label} chưa bán, hàng nhiều nên khi thị trường đi xuống dễ phải cạnh tranh giá (xem mục Khan hiếm dòng căn)`);
+  if(s&&s.cutMany) why.push(`đang có khoảng ${s.cut} tin rao cắt lỗ dòng ${label}`);
+  if(k==="ok"&&why.length) k="warn";
+  const bl=buyLine(p,label), txt=bl?brTxt(bl).split(/(?<=\.)\s|;\s/)[0].replace(/\.$/,""):"";
+  return {k,why,s,txt};
+}
+/* kết luận cuối: điểm theo ngưỡng, rồi giới hạn theo dòng căn và tài chính, để nhãn và lý do không mâu thuẫn nhau */
+const VLAB = {buy:"Nên mua",sel:"Nên mua chọn lọc",cons:"Cân nhắc",no:"Chưa nên mua"}, VCOL = {buy:"var(--ok)",sel:"var(--ok)",cons:"var(--brown)",no:"var(--bad)"};
+function finalV(p,sc){
+  sc=sc||scoresOf(p); const t=sc.t, L=sc.label, lr=lineRate(p,L), d=sc.ud, why=[];
+  let k=t>=VTH.buy?"buy":t>=VTH.sel?"sel":t>=VTH.cons?"cons":"no";
+  const cap=(to,txt)=>{ if(txt) why.push(txt); if(k==="buy"||k==="sel"||(to==="no"&&k==="cons")) k=to; };
+  if(lr.k==="bad") cap("no",lr.txt||"dòng không ưu tiên ở dự án này");
+  else if(lr.k==="warn") cap("cons",lr.why.length?lr.why.join("; ")+(is2(L)?"; chỉ nên chọn căn 2BR đẹp (tầng, hướng, view tốt nhất)":""):(lr.txt||"dòng cần cân nhắc ở dự án này"));
+  if(isShort(d)) cap("cons",`số tiền bạn có (${String((contact||{}).budget||"").toLowerCase()}) chưa đủ trả thẳng, dòng này từ khoảng ${nf((d.cp||d.p)[0])} tỷ; muốn mua cần vay thêm, xem phương án bên dưới`);
+  return {k,label:VLAB[k],color:VCOL[k],why,lr,t};
+}
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ===== nguồn truy cập: ?src=tiktok hoặc tự nhận biết trình duyệt trong app ===== */
@@ -1098,7 +1160,7 @@ function renderCard(p){
   const sel=selection();
   const nsrc=(p.src||[]).length+(DATA.marketSrc||[]).length;
   const s0=scoresOf(p), lab0=s0.label+(s0.tu!==null?` (điểm riêng dòng ${s0.tu})`:"");
-  $("dialrow").innerHTML = dial(t)+`<div><div class="small">${esc(p.place)}</div><h2 style="margin:2px 0 4px">${esc(p.name)}</h2><div class="verdict" style="color:${vColor(t)}">${esc(verdict(t))} <small style="font-weight:600">· dòng ${esc(lab0)}</small></div>${contact?"":`<p class="small" style="margin:2px 0 4px">Điểm tạm theo phiếu đầu tư. Điểm của bạn đổi theo mục đích mua, số tiền đang có và mức vay ở bước tiếp theo.</p>`}<span class="tag">Đối chiếu ${nsrc} nguồn số liệu</span><span class="tag">Cập nhật ${esc((profOf(p)||{}).updated||UPD)}</span></div>`;
+  $("dialrow").innerHTML = dial(t)+`<div><div class="small">${esc(p.place)}</div><h2 style="margin:2px 0 4px">${esc(p.name)}</h2><div class="verdict" style="color:${finalV(p,s0).color}">${esc(finalV(p,s0).label)} <small style="font-weight:600">· dòng ${esc(lab0)}</small></div>${contact?"":`<p class="small" style="margin:2px 0 4px">Điểm tạm theo phiếu đầu tư. Điểm của bạn đổi theo mục đích mua, số tiền đang có và mức vay ở bước tiếp theo.</p>`}<span class="tag">Đối chiếu ${nsrc} nguồn số liệu</span><span class="tag">Cập nhật ${esc((profOf(p)||{}).updated||UPD)}</span></div>`;
   /* phiếu theo mục đích khách chọn (chưa chọn thì dùng phiếu Đầu tư) và loại hình; 15 tiêu chí chia đều */
   const c=contact||{}, {form,kd,i,keys,S,n,label,ud,units,def,tu,uk}=scoresOf(p);
   /* chọn dòng căn đang chấm (mỗi dòng một thẻ điểm) và báo khi dự án không có / chưa có số liệu dòng đó */
@@ -1113,6 +1175,11 @@ function renderCard(p){
      :!ud?`<p class="small umix">Chưa có số liệu riêng cho dòng ${esc(label)} ở dự án này; các tiêu chí theo dòng đang chấm chung cả dự án.</p>`:ud.proxy?`<p class="small umix">Lưu ý: ${esc(ud.ref)}.</p>`:"");
   const noKind=(kd==="hi"&&!hasHi)||(kd==="lo"&&!hasLo);
   const opts=(o,v,ph)=>`<option value="">${ph}</option>`+Object.keys(o).map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+  /* liên kết tiêu chí: mỗi mục chỉ ra các mục liên quan (kèm điểm), bấm để mở; không lặp lại nội dung */
+  const REL={khancan:["giugia","tk","cong"],giugia:["khancan","tang","chuky"],gia:["von","giugia","tang"],von:["gia","rr","thue"],vitri:["ngoai","qh","tang"],tang:["qh","ngoai","chuky"],
+    tk:["khancan","cd","gia"],cong:["vtcan","khancan"],vtcan:["cong","giugia"],noi:["cpsh","cd"],ngoai:["vitri","noi"],xd:["cdt","phap","laptl"],cd:["lapnay","tk"],lapnay:["laptl","cd","thue"],
+    laptl:["lapnay","xd","tang"],cpsh:["noi","von"],chuky:["tang","giugia","rr"],phap:["cdt","xd"],cdt:["phap","xd","rr"],qh:["tang","vitri"],rr:["von","khancan","phap"],thue:["von","lapnay"],kd:["thue","lapnay"],khanda:["khancan","tang"]};
+  const rel=k=>{ const r=(REL[k]||[]).filter(x=>keys.includes(x)&&S[x]); return r.length?`<p class="rel">Liên quan: ${r.map(x=>`<button type="button" class="ulink" data-jump="${x}">${esc(nm(x))} · ${S[x][0]}</button>`).join(" · ")}</p>`:""; };
   const rows=keys.map(k=>{
     const sc=S[k], tip=pr&&k==="vtcan"?`<div class="vtsel"><select data-vt="view" aria-label="Mặt căn">${opts(profFaces(p,pr),vtSel.view,"Chọn mặt căn (hướng, view)")}</select><select data-vt="pos" aria-label="Tầng">${opts(pr.floors,vtSel.pos,"Chọn tầng")}</select></div>`
       :k==="vtcan"?`<div class="vtsel"><select data-vt="dir" aria-label="Hướng căn">${opts(VT_DIR,vtSel.dir,"Chọn hướng")}</select><select data-vt="pos" aria-label="${kd==="hi"?"Tầng":"Vị trí lô"}">${opts(kd==="hi"?VT_FLOOR:VT_LOT,vtSel.pos,kd==="hi"?"Chọn tầng":"Chọn vị trí lô")}</select><select data-vt="view" aria-label="View">${opts(viewsOf(p),vtSel.view,"Chọn view")}</select></div>`:"";
@@ -1124,12 +1191,13 @@ function renderCard(p){
     const note=k==="tk"&&!pr?` <i style="font-style:normal">Điểm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công.</i>`:"";
     const more=x4&&x4.length?`<details class="more"><summary>${k==="cdt"?"Xem hồ sơ chủ đầu tư":k==="tang"||k==="qh"||k==="ngoai"?"Xem hạ tầng, tiện ích quanh dự án":"Xem chi tiết"}</summary><div class="mgrid">${x4.map(([h,t])=>`<p><b>${esc(h)}:</b> ${String(t).includes('<span class="st')?t:esc(t)}</p>`).join("")}</div></details>`:"";
     const [w1,w2]=splitWhy(why);
-    return `<details class="row crit"${k==="vtcan"&&tip?" open":""}>${sm(v,`<div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>`)}<div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${tip}<p>${ab(w1)}${note}</p>${w2?`<details class="more"><summary>Đọc thêm</summary><p>${ab(w2)}</p></details>`:""}${mm.length?"":more}</div>${mm.length&&more?`<div class="full">${more}</div>`:""}</div></details>`}).join("");
+    return `<details class="row crit" id="cr-${k}"${k==="vtcan"&&tip?" open":""}>${sm(v,`<div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>`)}<div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${tip}${ptl(w1,ab,note)}${w2?`<details class="more"><summary>Đọc thêm</summary>${ptl(w2,ab)}</details>`:""}${rel(k)}${mm.length?"":more}</div>${mm.length&&more?`<div class="full">${more}</div>`:""}</div></details>`}).join("");
   const tl=kd==="hi"?"cao tầng":"thấp tầng";
   const fin=finStatus(p,pr,c,ud,label);
   $("rows").innerHTML = ubar+`<div class="small"><div class="gates"><span>${pr?esc(pr.gate):"Pháp lý: Đạt ở cấp dự án (chủ đầu tư lớn), vẫn kiểm tra hồ sơ căn"}</span><span>Tài chính: ${esc(fin)}</span></div>`
-   +`<details class="how" style="margin-top:6px"><summary>Cách tính điểm (phiếu mua ${esc(form.toLowerCase())}, ${keys.length} tiêu chí)</summary><p style="margin:6px 0 0">Phiếu mua ${esc(form.toLowerCase())} – ${tl}, dòng ${esc(label)}, bộ tiêu chí Nguyễn Tâm: ${keys.length} tiêu chí, mỗi tiêu chí 100 điểm. ${wTxt(keys,nm,c.goal)} Điểm tổng ${t}/100 tính trên ${n}/${keys.length} tiêu chí đã chấm; tiêu chí chưa có căn cứ để trống, không chấm 0. Pháp lý hoặc tài chính không đạt thì dừng giao dịch dù điểm cao.</p><p style="margin:6px 0 0">Điểm chấm theo thang cố định từ Google Maps, giá rao bán và cho thuê, biểu phí từ trang môi giới, báo chí và lịch sử các dự án trước của chủ đầu tư. Giá là giá rao, chưa phải giá giao dịch; không cam kết tăng giá hay lợi suất. ${esc(CONFIG.ADVISOR)} sẽ kiểm tra căn cụ thể khi tư vấn cho bạn.</p></details></div>`
+   +`<details class="how" style="margin-top:6px"><summary>Cách tính điểm (phiếu mua ${esc(form.toLowerCase())}, ${keys.length} tiêu chí)</summary><p style="margin:6px 0 0">Phiếu mua ${esc(form.toLowerCase())} – ${tl}, dòng ${esc(label)}, bộ tiêu chí Nguyễn Tâm: ${keys.length} tiêu chí, mỗi tiêu chí 100 điểm. ${wTxt(keys,nm,c.goal)} Điểm tổng ${t}/100 tính trên ${n}/${keys.length} tiêu chí đã chấm; tiêu chí chưa có căn cứ để trống, không chấm 0. Pháp lý hoặc tài chính không đạt thì dừng giao dịch dù điểm cao.</p><p style="margin:6px 0 0"><b>Ngưỡng kết luận:</b> từ ${VTH.buy} điểm là Nên mua; ${VTH.sel}–${VTH.buy-1} Nên mua chọn lọc; ${VTH.cons}–${VTH.sel-1} Cân nhắc; dưới ${VTH.cons} Chưa nên mua. Kết luận tối đa là Cân nhắc khi: dòng căn còn từ ${SUP_MANY} căn CĐT chưa bán, có từ ${CUT_MANY} tin rao cắt lỗ, dòng được xếp "cần cân nhắc", hoặc bạn không vay nhưng số tiền chưa đủ trả thẳng.</p><p style="margin:6px 0 0">Điểm chấm theo thang cố định từ Google Maps, giá rao bán và cho thuê, biểu phí từ trang môi giới, báo chí và lịch sử các dự án trước của chủ đầu tư. Giá là giá rao, chưa phải giá giao dịch; không cam kết tăng giá hay lợi suất. ${esc(CONFIG.ADVISOR)} sẽ kiểm tra căn cụ thể khi tư vấn cho bạn.</p></details></div>`
    +`<div class="critbar"><span class="small">Bấm vào từng tiêu chí để xem lý do và con số.</span><button type="button" id="critall">Mở tất cả</button></div><div>${rows}</div>`;
+  $("rows").querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ const x=$("cr-"+b.dataset.jump); if(!x) return; x.open=true; x.scrollIntoView({behavior:"smooth",block:"center"}); x.classList.add("flash"); setTimeout(()=>x.classList.remove("flash"),1600); });
   $("critall").onclick=()=>{ const ds=[...$("rows").querySelectorAll("details.crit")], open=ds.some(x=>!x.open); ds.forEach(x=>x.open=open); $("critall").textContent=open?"Thu gọn":"Mở tất cả"; };
   const again=()=>{ renderCard(p); if(!$("card").classList.contains("locked")) renderReport(p); };
   $("rows").querySelectorAll("[data-vt]").forEach(s=>s.onchange=()=>{vtSel[s.dataset.vt]=s.value; again();});
@@ -1146,23 +1214,23 @@ function renderReport(p){
   $("ctitle").textContent = `Kết luận cho ${p.name} · ${t}/100`;
   const c=contact||{}, sel=selection(), lab={ok:"Dòng nên mua",warn:"Cần cân nhắc",bad:"Không ưu tiên"}, pr=profOf(p);
   const pill=k=>`<span class="pill p-${k}">${lab[k]}</span>`;
-  const L=sc.label, d=sc.ud, rate=(profBuy(p,L)||[])[0]||(d&&d.k), bl=buyLine(p,L);
+  const L=sc.label, d=sc.ud, V=finalV(p,sc), rate=V.lr.k, bl=buyLine(p,L);
   /* kết luận theo dòng căn đang xem; nhận định chung dự án để ở dòng dưới */
   /* dự án tốt nhưng khách chưa đủ vốn tự có ngay cả khi vay tối đa: giữ điểm, đổi lời kết luận */
   const ownB=BUDMAX[c.budget], maxLR=pr&&pr.fin?pr.fin.loan:0.7, needEq=d&&d.p?d.p[0]*(1-maxLR):null;
   const unfit=!!(ownB&&ownB<1e8&&needEq&&needEq>ownB*1.05);
   $("cbig").textContent = brTxt(unfit
-    ? `Dự án tốt (${verdict(t).toLowerCase()}), nhưng chưa vừa tài chính của bạn: dòng ${L} cần vốn tự có từ khoảng ${nf(needEq)} tỷ ngay cả khi vay tối đa ${Math.round(maxLR*100)}%, bạn có ${c.budget.toLowerCase()}. Xem căn rẻ hơn và dự án thay thế bên dưới.`
-    : `${verdict(t)} · ${sc.def?"tạm chấm theo ":""}dòng ${L}${rate?": "+lab[rate].toLowerCase():""}.`
-      +(isShort(d)?` Lưu ý: số tiền bạn có (${c.budget.toLowerCase()}) chưa đủ trả thẳng dòng này (từ khoảng ${nf(d.p[0])} tỷ); muốn mua cần vay thêm, xem phương án bên dưới.`:""));
-  $("cbig").style.color = unfit||isShort(d)?"var(--warn)":vColor(t);
+    ? `Chưa vừa tài chính · dòng ${L}: cần vốn tự có từ khoảng ${nf(needEq)} tỷ ngay cả khi vay tối đa ${Math.round(maxLR*100)}%, bạn có ${c.budget.toLowerCase()}. Xem căn rẻ hơn và dự án thay thế ở tab "Có căn hời hơn?".`
+    : `${V.label} · ${sc.def?"tạm chấm theo ":""}dòng ${L}: `+(V.why.length?V.why.join(". ")+".":V.k==="no"?`điểm ${t}/100, dưới ngưỡng cân nhắc (${VTH.cons}).`:`điểm ${t}/100${rate==="ok"?", dòng nên mua ở dự án này":""}${V.k==="sel"?"; chọn căn đẹp trong dòng":V.k==="cons"?`, dưới ngưỡng nên mua (${VTH.sel})`:""}.`));
+  $("cbig").style.color = unfit?"var(--brown)":V.color;
   $("cbig").classList.toggle("long",$("cbig").textContent.length>90);
   /* A: vòng điểm, nhãn trạng thái, 3 ô số */
   $("hdial").innerHTML=dial(t);
   const finT=finStatus(p,pr,c,d,L), lvl=s=>/^Đạt/.test(s)?"ok":/^Chưa/.test(s)?"bad":"warn";
   const riskN=(pr?pr.risk:p.risk.filter(x=>relevant(x,sel))).length;
   $("hbadges").innerHTML=`<span class="bdg ok">⚖️ ${pr?esc(pr.phapBadge||"Pháp lý: hồ sơ dự án đủ"):"Pháp lý đạt cấp dự án"}</span><span class="bdg ${lvl(finT)}">💳 ${esc(finT.replace(/:.*$/,""))}</span>`
-    +(riskN?`<button type="button" class="bdg warn" data-tab="3">⚠️ ${riskN} rủi ro cần kiểm tra</button>`:"");
+    +(riskN?`<button type="button" class="bdg warn" data-tab="3">⚠️ ${riskN} rủi ro cần kiểm tra</button>`:"")
+    +`<button type="button" class="bdg crit" data-crit="1">📊 Xem ${sc.n} tiêu chí chấm điểm ↓</button>`;
   const km=hgOf(p), status=pr?(pr.handed===false?["Nhận nhà",pr.handover?esc(pr.handover.replace(/^quý (IV|I{1,3})\//,(m,r)=>"Q"+{I:1,II:2,III:3,IV:4}[r]+"/")):"Chưa bàn giao",esc(pr.handoverShort||"dự kiến, chưa bàn giao")]:["Tình trạng","Đã bàn giao",""])
     :/^Chưa bàn giao/.test(((p.q15||{}).lapnay||[])[1]||"")?["Tình trạng","Chưa bàn giao",""]:["Tình trạng","Đã bàn giao",wantRent()?"có thể vào ở, cho thuê":"có thể vào ở ngay"];
   const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
@@ -1171,7 +1239,7 @@ function renderReport(p){
     +(pr&&pr.center?tile("📍 Về trung tâm",esc(pr.center.v),esc(pr.center.s)):tile("📍 Về trung tâm",km?`${nf(km.km)} km`:"–",km?`khoảng ${km.min} phút đi xe`:""))
     +(d&&d.r&&wantRent()?tile("🏠 Giá thuê rao",`${rg(d.r)} tr`,"mỗi tháng"+(d.est?", ước tính":"")):"");
   const adv=p.big.replace(/^[^:]+:\s*/,"");
-  $("ctext").textContent = brTxt(`Nhận định chung về dự án: ${p.text} Gợi ý chọn dòng: ${adv.charAt(0).toLowerCase()+adv.slice(1)}`);
+  $("ctext").innerHTML = ptl(brTxt(`${p.text} Gợi ý chọn dòng: ${adv.charAt(0).toLowerCase()+adv.slice(1)}`));
   /* 1. nhận định theo mục đích, thời gian giữ, vốn vay của khách, dùng điểm của dòng đang xem */
   const fit=[], liq=(sc.S.tk||p.s.tk)[0], tang=(sc.S.tang||p.s.tang)[0];
   if(c.goal&&p.fit[c.goal]) fit.push(`<p style="margin:0 0 6px"><b>Mục đích "${esc(c.goal.toLowerCase())}":</b> ${esc(p.fit[c.goal])}</p>`);
@@ -1187,7 +1255,7 @@ function renderReport(p){
   /* dự án có hồ sơ riêng: dòng tiền tính theo chính sách CĐT, dùng cả khi phiếu (ví dụ phiếu Ở) không có mục dòng tiền */
   const vv=pr&&d&&d.p?profFin(p,pr,L,d):sc.S.von;
   const ffit=[];
-  if(pr&&d&&d.p&&isShort(d)){ const [a1,a2]=splitWhy(vv[1]); ffit.push(`<p class="red" style="margin:0">⚠️ ${esc(a1)}</p>${a2?`<details class="more"><summary>Xem phương án vay thêm và cách tính</summary><p>${esc(a2)}</p></details>`:""}`); }
+  if(pr&&d&&d.p&&isShort(d)){ const [a1,a2]=splitWhy(vv[1]); ffit.push(`<p class="red" style="margin:0">⚠️ ${esc(a1)}</p>${a2?`<details class="more"><summary>Xem phương án vay thêm và cách tính</summary>${ptl(a2)}</details>`:""}`); }
   else if(pr&&vv&&c.loan&&c.loan!=="Không vay") ffit.push(`<p class="${vv[0]>=60?"":"red"}" style="margin:0">${vv[0]>=60?"":"⚠️ "}Bạn dự kiến vay ${esc(c.loan.toLowerCase())}. ${esc(vv[1])}</p>`);
   else if(c.loan==="Không vay") ffit.push(`<p class="green" style="margin:0 0 6px">✓ Không vay: không chịu áp lực lãi suất, bạn chủ động được thời điểm bán.</p>`);
   else if(c.loan==="Dưới 30%") ffit.push(`<p class="green" style="margin:0 0 6px">✓ Vay dưới 30%: áp lực lãi suất thấp. ${vv?esc(vv[1]):""}</p>`);
@@ -1322,7 +1390,7 @@ function renderReport(p){
   const top3=sorted.slice(0,3).map(k=>`${nmq(k)} (${sc.S[k][0]})`), chk3=(pr?pr.risk.map(x=>typeof x==="string"?x:(c.loan==="Không vay"?x.cash:x.loan)):p.risk.filter(x=>relevant(x,sel))).slice(0,3);
   const sumH=`<div class="u sumbox"><h4>Tóm tắt nhanh</h4><p style="margin:0"><b>3 điểm mạnh</b></p><div class="chips">${top3.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div><p style="margin:0"><b>3 việc phải kiểm tra trước</b></p><ul class="ilist warn">${chk3.map(x=>`<li>${esc(brTxt(x))}</li>`).join("")}</ul></div>`;
   const check=[pr?"Xem HĐMB hoặc thỏa thuận đặt cọc / ký quỹ, thư bảo lãnh ngân hàng, văn bản đủ điều kiện bán nhà hình thành trong tương lai của Sở Xây dựng.":"Xem sổ hồng hoặc hợp đồng mua bán bản gốc, tình trạng thế chấp của căn.",pr&&pr.handed===false?"Hỏi CĐT số chỗ ô tô trên mỗi căn, phí gửi xe dự kiến, có chỗ đỗ cố định không.":hi?"Hỏi ban quản lý phí dịch vụ, phí gửi xe thực tế của tòa.":"Kiểm tra cao độ lô, lịch sử ngập của tuyến đường, quy định xây dựng của phân khu.",
-    "Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.",sc.S.von&&LOANR[c.loan]?"Xin bảng tính khoản vay của ngân hàng, thử lãi suất 16% trong 2 năm.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.","Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở."];
+    "Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.","Tính lại khả năng tài chính: tiền mặt sẵn có, số phải đóng từng đợt, thu nhập mỗi tháng sau chi tiêu; giữ dự phòng ít nhất 6 tháng trả góp.",c.loan&&c.loan!=="Không vay"?"Hỏi 2–3 ngân hàng điều kiện vay: hạn mức, lãi ưu đãi bao lâu, lãi thả nổi sau ưu đãi, ân hạn gốc, phí trả trước hạn; xin thẩm định thu nhập trước khi cọc và thử lãi 16% trong 2 năm.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.","Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở.",`Liên hệ ${CONFIG.ADVISOR} để nhận bảng hàng mới nhất, chính sách bán hàng đang áp dụng và danh sách căn còn trống đúng nhu cầu của bạn.`];
   /* D: ô số tiền ở tab "Tiền và thanh toán" */
   let mtiles="";
   if(noFit) mtiles=tile("👛 Vốn tự có tối thiểu",`${nf(noFit.minO)} tỷ`,`dòng ${esc(L)}, kể cả vay tối đa 70%`)+tile("💼 Bạn đang có",`${nf(noFit.own)} tỷ`,"theo mức bạn chọn")+tile("➖ Còn thiếu",`${nf(noFit.minO-noFit.own)} tỷ`,noFit.fits.length?`có ${noFit.fits.length} dòng căn vừa tầm`:"xem dự án khác");
@@ -1339,9 +1407,9 @@ function renderReport(p){
           +(pr?tile("💼 Thu nhập nên có",`${Math.round(mo*2)} tr`,"mỗi tháng trở lên"):""); } } }
   $("f0").innerHTML = sumH+`<h3 style="margin:0">Căn bạn đang xem: ${esc(L)} tại ${esc(p.name.replace(/\s*\(.*\)/,""))} · ${t}/100${sc.tu!==null?` <small>(điểm riêng dòng ${sc.tu}/100)</small>`:""}</h3>`
    +(sc.units.length>1?`<div class="ubar">${sc.units.map(x=>{const s=scoresOf(p,x);return `<button type="button" class="uchip${x===L?" on":""}" data-unit="${esc(x)}">${esc(x)} · ${s.t}${s.tu!==null?" / dòng "+s.tu:""}</button>`}).join("")}</div>`:"")
-   +(rate?`<p style="margin:0">${pill(rate)}${esc(bl||RATE[rate][1]+".")}</p>`:"");
-  $("f0b").innerHTML = `<div class="u"><h4>👥 ${wantRent()?"Ai mua lại, ai thuê":"Ai mua lại khi bạn cần bán"}</h4><p style="margin:0">${who}</p></div>`
-   +`<div class="u"><h4>🧭 Chọn căn nào trong dòng ${esc(L)}</h4><p style="margin:0">${esc(pickTip)} ${pr?"Chọn mặt căn và tầng":"Chọn hướng, tầng, view"} ở thẻ điểm phía trên để chấm vị trí căn.</p></div>`;
+   +(rate?`<p style="margin:0">${pill(rate)}${esc(brTxt((V.lr.why.length?V.lr.why.join("; ")+". ":"")+(bl||RATE[rate][1]+".")))}</p>`:"");
+  $("f0b").innerHTML = `<div class="u"><h4>👥 ${wantRent()?"Ai mua lại, ai thuê":"Ai mua lại khi bạn cần bán"}</h4>${ptl(who,x=>x)}</div>`
+   +`<div class="u"><h4>🧭 Chọn căn nào trong dòng ${esc(L)}</h4>${ptl(`${pickTip} ${pr?"Chọn mặt căn và tầng":"Chọn hướng, tầng, view"} ở mục Vị trí căn trong phần tiêu chí để chấm.`)}</div>`;
   $("f1").innerHTML = (mtiles?`<div class="tiles" style="margin:0">${mtiles}</div>`:"")
    +(noFit?payH:"")
    +(ffit.length&&!noFit&&!(pr&&pr.pay&&pr.pay.plans&&d&&d.p&&!isShort(d))?(mtiles&&c.loan!=="Không vay"&&!(d&&d.p&&isShort(d))?`<details class="u more2"><summary>Cách tính các con số trên, mức lãi 8–13% và nguồn</summary><div style="margin-top:6px">${ffit.join("")}</div></details>`:`<div class="note">${ffit.join("")}</div>`):"")
@@ -1351,6 +1419,7 @@ function renderReport(p){
   $("f3").innerHTML = `<div class="u"><h4>📝 Việc cần làm trước khi đặt cọc</h4><ul class="ilist todo">${check.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   $("focus").classList.add("tabbed");
   document.querySelectorAll("#rtabs [role=tab]").forEach((b,i)=>b.onclick=()=>showTab(i));
+  $("concl").querySelectorAll("[data-crit]").forEach(b=>b.onclick=()=>$("card").scrollIntoView({behavior:"smooth",block:"start"}));
   $("concl").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ showTab(+b.dataset.tab); $("rtabs").scrollIntoView({behavior:"smooth",block:"start"}); });
   showTab(curTab);
   $("focus").classList.remove("hide");
@@ -1388,8 +1457,8 @@ function gotoProject(id,isBack){
     $("altback").onclick=()=>gotoProject(backTo.id,true); }
   else { n.hidden=true; n.innerHTML=""; }
   current=q; curTab=0; vtSel={dir:"",pos:"",view:""}; activeTower=""; phSel=""; $("gtitle").textContent=`Bạn đã chọn: ${q.name}`;
-  renderCard(q); if(!$("card").classList.contains("locked")) renderReport(q);
-  $("card").scrollIntoView({behavior:"smooth",block:"start"});
+  renderCard(q); const lk=$("card").classList.contains("locked"); if(!lk) renderReport(q);
+  $(lk?"card":"report").scrollIntoView({behavior:"smooth",block:"start"});
 }
 /* loại hình dùng cho phiếu: theo lựa chọn của khách; chưa chọn thì đoán theo sản phẩm của dự án */
 function kindOf(p,sel){
@@ -1446,6 +1515,7 @@ function select(q,direct,quiet,fk){
 }
 
 function relock(){
+  const g=document.querySelector("header.top .wrap.grid"); if($("card").parentNode!==g) g.appendChild($("card"));
   $("card").classList.add("locked"); $("gate").classList.remove("hide"); $("gdone").classList.add("hide"); $("report").classList.add("hide");
 }
 
@@ -1457,7 +1527,7 @@ function unlock(){
     $("gagain").addEventListener("click",startOver);
     return;
   }
-  $("card").classList.remove("locked"); $("gate").classList.add("hide"); renderCard(current); renderReport(current);
+  $("card").classList.remove("locked"); $("gate").classList.add("hide"); $("critslot").appendChild($("card")); renderCard(current); renderReport(current);
 }
 
 /* làm lại từ đầu: giữ họ tên, email, SĐT; bỏ hết lựa chọn cũ */
@@ -1526,12 +1596,20 @@ function buildQ1(p,fk){
     $("kindNote").innerHTML=`Phiếu này chấm liền kề, biệt thự, shophouse của ${esc(nm0(p))}. Căn hộ trong ${esc(nm0(p))} là dự án <b>${esc(nm0(hiSub))}</b>, chấm ở phiếu riêng: <button type="button" class="ulink" data-part="${esc(hiSub.id)}" data-fk="hi">Xem căn hộ cao tầng${tn(t=>!t.lo)?" ("+esc(tn(t=>!t.lo))+")":""}</button>${tn(t=>t.lo)?` · <button type="button" class="ulink" data-part="${esc(hiSub.id)}" data-fk="lo">Xem căn hộ thấp tầng (${esc(tn(t=>t.lo))})</button>`:""}`; }
   if(pr){
     const other=!tAll?` <button type="button" class="ulink" data-part="${esc(p.id)}" data-fk="">Xem tất cả phân khu</button>`:"";
-    $("kindNote").innerHTML=(par?`${esc(nm0(p))} là khu căn hộ của Masterise trong đại đô thị ${esc(nm0(par))}. ${esc(pr.zone)}.${other} <button type="button" class="ulink" data-part="${esc(par.id)}" data-fk="lo">Muốn xem liền kề, biệt thự ${esc(nm0(par))}? Chuyển sang phiếu thấp tầng Vinhomes</button>`
-      :`${esc(nm0(p))} chỉ bán căn hộ chung cư (không có thấp tầng). ${esc(pr.zone)}. Chọn tòa, rồi chọn loại căn của tòa đó.${other}`);
+    $("kindNote").innerHTML=(par?ptl(`${nm0(p)} là khu căn hộ của Masterise trong đại đô thị ${nm0(par)}. ${pr.zone}.`)+`<span>${other} <button type="button" class="ulink" data-part="${esc(par.id)}" data-fk="lo">Muốn xem liền kề, biệt thự ${esc(nm0(par))}? Chuyển sang phiếu thấp tầng Vinhomes</button></span>`
+      :ptl(`${nm0(p)} chỉ bán căn hộ chung cư (không có thấp tầng). ${pr.zone}. Chọn tòa, rồi chọn loại căn của tòa đó.`)+(other?`<span>${other}</span>`:""));
     $("tower").innerHTML=[...tf.map(k=>[k,pr.towers[k].name,pr.towers[k].short]),...(tAll?[["",hasLo?"Chưa chọn phân khu":"Chưa chọn tòa",""]]:[])].map(([v,n,s])=>`<label class="opt"><input type="radio" name="tower" value="${esc(v)}"${tf.length===1&&v===tf[0]?" checked":""}><span>${esc(n)}${s?`<small style="margin-left:5px;opacity:.75">· ${esc(s)}</small>`:""}</span></label>`).join("");
   } else $("tower").innerHTML="";
   qTw=pr&&!tAll?tf:null; drawUnits(p,pr&&tf.length===1?tf[0]:"");
+  ddSync();
 }
+/* menu thả xuống: dòng tóm tắt hiện lựa chọn đã chọn, chọn 1 (radio) xong thì tự đóng */
+function ddSync(){
+  document.querySelectorAll("#lform details.dd").forEach(d=>{ const s=d.querySelector("summary"), on=[...d.querySelectorAll("input:checked")].map(i=>{const sp=i.nextElementSibling; return sp?(sp.childNodes[0]||{}).textContent||sp.textContent:i.value;});
+    s.textContent=on.length?on.join(", "):s.dataset.ph; s.classList.toggle("ph",!on.length); });
+}
+document.querySelectorAll("#lform details.dd").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) document.querySelectorAll("#lform details.dd[open]").forEach(x=>{ if(x!==d) x.open=false; }); }));
+document.addEventListener("click",e=>{ if(!e.target.closest("#lform details.dd")) document.querySelectorAll("#lform details.dd[open]").forEach(x=>x.open=false); });
 $("tower").addEventListener("change",()=>{ if(chosen&&current) drawUnits(current,radio("tower")); });
 /* đổi giữa đại đô thị (thấp tầng) và khu cao tầng của nó, giữ các câu trả lời khác của khách */
 /* fk: loại sản phẩm muốn xem ở phiếu mới ("hi", "lo", "" = tất cả); đồng bộ luôn nút lọc ở thanh trên cùng */
@@ -1549,6 +1627,7 @@ $("lform").addEventListener("change",e=>{
   if(t.name==="kind") document.querySelectorAll('input[name="uh"],input[name="ul"]').forEach(i=>i.checked=false);
   else if(t.name==="uh"||t.name==="ul") document.querySelectorAll('input[name="kind"]').forEach(i=>i.checked=false);
 });
+$("lform").addEventListener("change",e=>{ ddSync(); const d=e.target.closest("details.dd"); if(d&&e.target.type==="radio") d.open=false; });
 const radio=name=>checked(name)[0]||"";
 buildQ1(null);
 /* điền sẵn liên hệ đã nhập lần trước, các lựa chọn để trống */
@@ -1566,7 +1645,7 @@ $("lform").addEventListener("submit",e=>{
   /* loại sản phẩm suy ra từ loại căn khách chọn (căn hộ / thấp tầng), không hỏi riêng */
   const pr=current?profOf(current):null, hold=radio("hold"),
     kind=pr?[KIND[0]]:checked("kind").length?[KIND[2]]:[checked("uh").length?KIND[0]:"",checked("ul").length?KIND[1]:""].filter(Boolean);
-  const need=(id,msg)=>{ $(id).scrollIntoView({behavior:"smooth",block:"center"}); err.textContent=msg; };
+  const need=(id,msg)=>{ const dd=$(id).closest("details.dd"); if(dd) dd.open=true; $(id).scrollIntoView({behavior:"smooth",block:"center"}); err.textContent=msg; };
   if(!kind.length) return need("q1lg","Câu 1: vui lòng chọn loại căn (hoặc \"Chưa xác định loại căn\").");
   if(pr&&!checked("tower").length) return need("tower",$("towerLabel").textContent==="Chọn phân khu"?"Câu 1: vui lòng chọn phân khu.":"Câu 1: vui lòng chọn tòa (hoặc \"Chưa chọn tòa\").");
   if(kind.includes(KIND[0])&&!checked("uh").length) return need("unitHigh","Câu 1: vui lòng chọn ít nhất một loại căn hộ.");
@@ -1582,7 +1661,8 @@ $("lform").addEventListener("submit",e=>{
   activeTower=""; activeUnit="";
   saved={name,email,phone:contact.phone}; store.set("bds_lead",saved);
   /* Sheet chưa có cột "nắm giữ": ghép vào cột Mục đích */
-  send("lead",leadPayload({goal:[contact.goal,hold?"giữ "+hold.toLowerCase():""].filter(Boolean).join(" · ")}));
+  /* dự án chưa có trong dữ liệu: gửi loại "request" để Nguyễn Tâm nhận báo (Zalo, email) và phân tích riêng */
+  send(current?"lead":"request",leadPayload({goal:[contact.goal,hold?"giữ "+hold.toLowerCase():""].filter(Boolean).join(" · "),request:current?"":unknownQ}));
   unlock();
   if(current) $("report").scrollIntoView({behavior:"smooth",block:"start"});
 });
