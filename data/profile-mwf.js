@@ -103,11 +103,11 @@ window.DXT_PROFILE.mwf = {
    units: {
     "Studio": {a: [25.4, 35.1], k: "warn", g: {cn: [1.85, 2.3]}, note: "Tin rao 12/2026 (cả dự án, 9 tin): khoảng 1,85–2,3 tỷ, phần lớn ở M2 và Hawaii. Diện tích theo factsheet CĐT."},
     "1BR+": {a: [41.2, 48.2], k: "warn", g: {cn: [2.75, 3.4]}, note: "Tin rao 12/2026 (cả dự án, 15 tin): phần lớn khoảng 2,8–3,05 tỷ; M3 có tin 2,82 tỷ view Malibu."},
-    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 31 tin): phần lớn khoảng 3,6–3,9 tỷ; M2 view hồ Ngọc Trai rao cao hơn. 1 tin ghi cắt lỗ (cả dự án)."},
+    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 2, note: "Tin rao 12/2026 (cả dự án, 31 tin): phần lớn khoảng 3,6–3,9 tỷ; M2 view hồ Ngọc Trai rao cao hơn. 2 tin ghi cắt lỗ (cả dự án), một tin ghi mua 5 tỷ nay bán 3,75 tỷ."},
     "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 27 tin): phần lớn khoảng 3,7–4,45 tỷ. 1 tin ghi cắt lỗ (cả dự án)."},
-    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 5.6]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 14 tin): phần lớn khoảng 4,6–5,4 tỷ. 1 tin ghi cắt lỗ (cả dự án)."},
-    "3BR+": {a: [97, 106.8], k: "ok", t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
-    "Duplex": {a: [129.6, 153.3], k: "warn", t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026; rất ít căn, tệp mua hẹp."}
+    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, khoảng 20 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc, H2 view hồ khoảng 7,35–8 tỷ. 1 tin ghi cắt lỗ (cả dự án)."},
+    "3BR+": {a: [97, 106.8], k: "ok", kh: [78, "3PN đặc biệt (căn góc lớn 97–107 m²) chỉ có ở một số trục mỗi tòa, ít hơn hẳn 3PN thường; Batdongsan 12/2026 không có tin rao bán hay cho thuê dòng này. Ít hàng cạnh tranh nhưng tệp mua cũng hẹp.", "ít căn, 0 tin rao 12/2026"], t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
+    "Duplex": {a: [129.6, 153.3], k: "warn", kh: [86, "Duplex rất ít căn trong cả dự án (một trang tổng hợp trên Batdongsan ghi 8 căn, chưa xác nhận với CĐT); 12/2026 không có tin rao bán hay cho thuê duplex. Căn 129–140 m² đang rao là căn đập thông, không phải duplex. Rất hiếm, nhưng tổng tiền lớn nên tệp mua hẹp.", "khoảng 8 căn (chưa xác nhận), 0 tin rao 12/2026"], t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026; rất ít căn, tệp mua hẹp."}
    },
    faces: [
     ["Mặt hồ Ngọc Trai, VinUni", 88, "Theo tin rao: view hồ, thoáng, giá rao cao hơn mặt trong."],
@@ -123,9 +123,9 @@ window.DXT_PROFILE.mwf = {
     "1BR+": {a: [41.2, 48.2], k: "warn", g: {cn: [2.75, 3.4]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 15 tin): phần lớn khoảng 2,8–3,05 tỷ. 1 tin H1 ghi cắt lỗ, 2,74 tỷ."},
     "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, note: "Tin rao 12/2026 (cả dự án, 31 tin): phần lớn khoảng 3,6–3,9 tỷ; H2 rao cao hơn mặt bằng."},
     "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, note: "Tin rao 12/2026 (cả dự án, 27 tin): phần lớn khoảng 3,7–4,45 tỷ."},
-    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 5.6]}, note: "Tin rao 12/2026 (cả dự án, 14 tin): phần lớn khoảng 4,6–5,4 tỷ; H1 tầng trung view công viên rao khoảng 5,8 tỷ."},
-    "3BR+": {a: [97, 106.8], k: "ok", t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
-    "Duplex": {a: [129.6, 153.3], k: "warn", t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026."}
+    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, note: "Tin rao 12/2026 (cả dự án, khoảng 20 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc H2 view hồ khoảng 7,35–8 tỷ, H1 tầng trung view công viên khoảng 5,8 tỷ."},
+    "3BR+": {a: [97, 106.8], k: "ok", kh: [78, "3PN đặc biệt (căn góc lớn 97–107 m²) chỉ có ở một số trục mỗi tòa, ít hơn hẳn 3PN thường; Batdongsan 12/2026 không có tin rao bán hay cho thuê dòng này. Ít hàng cạnh tranh nhưng tệp mua cũng hẹp.", "ít căn, 0 tin rao 12/2026"], t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
+    "Duplex": {a: [129.6, 153.3], k: "warn", kh: [86, "Duplex rất ít căn trong cả dự án (một trang tổng hợp trên Batdongsan ghi 8 căn, chưa xác nhận với CĐT); 12/2026 không có tin rao bán hay cho thuê duplex. Căn 129–140 m² đang rao là căn đập thông, không phải duplex. Rất hiếm, nhưng tổng tiền lớn nên tệp mua hẹp.", "khoảng 8 căn (chưa xác nhận), 0 tin rao 12/2026"], t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026."}
    },
    faces: [
     ["Mặt hồ Lagoon, hồ trung tâm", 88, "Theo tin rao: view hồ, thoáng."],
@@ -184,6 +184,10 @@ window.DXT_PROFILE.mwf = {
   mid: "Người mua lại 1PN+, 2PN: gia đình trẻ, người từ nội đô chuyển sang cần không gian xanh, tiện ích đủ.",
   big: "Người mua lại 2PN+, 3PN: gia đình có con, nhiều thế hệ, mua để ở lâu dài."
  },
+ whoU: {
+  "3BR+": "Người mua lại 3PN đặc biệt (căn góc lớn): gia đình đông người, nhiều thế hệ, tài chính khá, mua để ở lâu dài. Ít người bán, nhưng cũng ít người đủ tiền mua.",
+  "Duplex": "Người mua lại Duplex: gia đình tài chính mạnh muốn không gian như nhà riêng trong khu căn hộ, chủ doanh nghiệp. Tệp rất hẹp: dự án gần như không có tin mua bán duplex nên bán lại có thể lâu. Người thuê: rất ít, người đủ tiền thường mua luôn hoặc ở biệt thự liền kề trong Ocean Park nếu thích rộng."
+ },
  khanTxt: [58, "Dự án lớn (3.837 căn, 6 tòa), khoảng 96 tin rao bán 12/2026: nguồn hàng bán lại nhiều, khi thị trường xuống phải cạnh tranh giá với nhiều căn cùng loại."],
  bigHold: [6, "Căn lớn (3PN, 3PN đặc biệt, căn góc) giữ giá tốt hơn: ít căn trong tòa, đa phần người mua để ở nên ít người bán."],
  nice2: "2PN view hồ (Ngọc Trai, Lagoon) hoặc công viên, tầng trung trở lên; tránh 2PN nhìn tòa đối diện hoặc sát cao tốc",
@@ -191,13 +195,13 @@ window.DXT_PROFILE.mwf = {
  vonNote: "Mua lại căn đã bàn giao: không có chính sách vay của CĐT; ngân hàng thường cho vay tới khoảng 70% giá định giá, thế chấp chính căn hộ.",
  tang: [62, "Nhìn 3–5 năm tới. (1) Hạ tầng: cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027) rút ngắn đường vào trung tâm. (2) Ocean Park 2, 3 hình thành, OP1 thành lõi tiện ích phía Đông. (3) Giá đã tăng khoảng 15–25% từ mở bán nên dư địa còn lại vừa phải.",
   [["Giá rao so với mở bán", "cao hơn khoảng 15–25%"], ["Cầu Ngọc Hồi", "mục tiêu 7/2027"], ["Cầu Trần Hưng Đạo", "dự kiến 2027"]]],
- rent: {"Studio": [7, 8], "1BR+": [7.5, 9.5], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [15, 18]},
+ rent: {"Studio": [7, 8], "1BR+": [7.5, 9.5], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [15, 22]},
  rentRef: {
   "Studio": "giá rao cho thuê Studio Masteri Waterfront 12/2026 (khoảng 6 tin, đủ đồ)",
   "1BR+": "giá rao cho thuê 1PN+ Masteri Waterfront 12/2026 (khoảng 24 tin, phần lớn 7,8–8,5 triệu)",
   "2BR": "giá rao cho thuê 2PN Masteri Waterfront 12/2026 (khoảng 35 tin, phần lớn 10–12 triệu)",
   "2BR+": "giá rao cho thuê 2PN, 2PN+ Masteri Waterfront 12/2026 (2PN+ ước cao hơn 2PN khoảng 1 triệu)",
-  "3BR": "giá rao cho thuê 3PN Masteri Waterfront 12/2026 (khoảng 9 tin, phần lớn 15–16,5 triệu)"
+  "3BR": "giá rao cho thuê 3PN Masteri Waterfront 12/2026 (khoảng 15 tin, phần lớn 15–18 triệu; căn góc H1, H3 đủ đồ 22–25 triệu)"
  },
  rentNote: "giá rao cho thuê đúng loại căn tại Masteri Waterfront (Batdongsan 12/2026)",
  rr: [86, "Đã bàn giao nên không có rủi ro tiến độ, chất lượng nhìn được tận nơi. Rủi ro chính khi mua lại: giấy tờ của bên bán (sổ, HĐMB, khoản vay đang thế chấp), nội thất và hiện trạng căn."],
@@ -205,12 +209,12 @@ window.DXT_PROFILE.mwf = {
  giugia: [78, "Thương hiệu Masteri, đã bàn giao, cư dân đông, nằm ở lõi Ocean Park 1: giữ giá tốt hơn căn Vinhomes cùng khu. Tin cắt lỗ rất ít (khoảng 4/96 tin 12/2026)."],
  buy: [
   ["ok", "2BR+ khoảng 3,5–4,6 tỷ: thêm phòng đa năng, giá nhỉnh hơn 2PN thường không nhiều; hợp gia đình trẻ ở lâu dài."],
-  ["ok", "3BR khoảng 4,6–5,6 tỷ: ít căn, chủ đa phần ở thực, ít bán cắt lỗ; tổng tiền vẫn vừa túi người mua ở phía Đông."],
-  ["ok", "3BR+ (3PN đặc biệt, căn góc lớn): hiếm, giữ giá tốt; chưa thấy tin rao, cần hỏi trực tiếp."],
+  ["ok", "3BR phần lớn khoảng 4,6–5,4 tỷ (căn góc view hồ tới khoảng 8 tỷ): ít căn, chủ đa phần ở thực, ít bán cắt lỗ; tổng tiền vẫn vừa túi người mua ở phía Đông."],
+  ["ok", "3BR+ (3PN đặc biệt, căn góc lớn): hiếm, giữ giá tốt; chưa có tin rao bán, cho thuê nên giá trên trang là ước, cần hỏi giá thật."],
   ["warn", "2BR khoảng 3,3–4,5 tỷ: nhiều căn nhất dự án (khoảng 31 tin rao), chỉ nên chọn căn view hồ, tầng trung trở lên."],
   ["warn", "1BR+ khoảng 2,75–3,4 tỷ: dễ cho thuê (khoảng 7,5–9,5 triệu/tháng) nhưng nhiều người mua đầu tư, thị trường xuống dễ bị bán cắt lỗ."],
   ["warn", "Studio khoảng 1,85–2,3 tỷ: tổng tiền thấp, cho thuê khoảng 7–8 triệu/tháng; dòng nhỏ dễ bị cắt lỗ khi thị trường xuống."],
-  ["warn", "Duplex: rất ít căn, chưa có tin rao để so giá, tệp mua hẹp."]
+  ["warn", "Duplex: rất ít căn, chưa có tin rao bán, cho thuê để so; giá trên trang là ước theo đơn giá dự án, tệp mua hẹp."]
  ],
  risk: [
   "Mua lại: ưu tiên căn đã có sổ; căn chưa có sổ thì kiểm tra HĐMB gốc, số tiền đã đóng CĐT và xác nhận chuyển nhượng của CĐT.",
