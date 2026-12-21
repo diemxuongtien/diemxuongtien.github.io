@@ -7,7 +7,7 @@
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.cxl = {
  kinds: ["hi"],
- updated: "17/12/2026",
+ updated: "21/12/2026",
  handover: "quý II/2029",
  /* mốc bàn giao theo phân khu (trang dự án, trang phân phối; chưa có văn bản chính thức của CĐT) */
  handoverNote: "Tòa L1, L2 (phân khu The Bloom, đang bán) dự kiến bàn giao quý II/2029. Phân khu The Winter (2 tòa, chưa mở bán) dự kiến quý II/2030. Các phân khu còn lại chưa công bố mốc. Mốc nói \"2030\" ở một số trang là của The Winter, không phải L1, L2.",
@@ -16,32 +16,35 @@ window.DXT_PROFILE.cxl = {
  priceDate: "12/2026",
  handoverShort: "L1, L2 dự kiến; The Winter Q2/2030",
  payNames: {tts: "thanh toán sớm", ttc: "tiến độ chuẩn", htls: "vay hỗ trợ lãi suất"},
- /* phương án thanh toán theo chính sách thanh toán CĐT phân khu The Bloom áp dụng 01/08–30/09/2026 (bản mới nhất có trong thư mục CSBH).
-    Mỗi đợt: [tỷ lệ giá bán, mô tả, 1 nếu ngân hàng giải ngân]. Giá gốc = giá tiến độ chuẩn. Cọc 5% đóng cùng đợt 1 và khấu trừ vào đợt nhận sổ.
-    Đợt nhận bàn giao cộng thêm 2% kinh phí bảo trì (không tính vào 100% giá bán). */
+ /* phương án thanh toán theo chính sách bán hàng 12/2026 đăng ở mục CSBH Salepro (xem 21/12/2026; lịch ký HĐMB khoảng 12/2026, đợt 2 hạn 09/01/2027).
+    Thay bản 01/08–30/09/2026 (bản đó có cọc 5% lãi 9% và gói vay 50%; bản 12/2026 không còn thấy hai mục này).
+    Mỗi đợt: [tỷ lệ giá bán, mô tả, 1 nếu ngân hàng giải ngân]. Giá gốc = giá tiến độ chuẩn. */
  pay: {
   plans: {
-   ttc: {name: "Tiến độ chuẩn (vốn tự có)", price: "ttc", note: "Giá gốc. Đóng rải 11 đợt tới bàn giao, mỗi quý 5%. Đóng sớm hơn lịch được chiết khấu 9%/năm trên số tiền và số ngày đóng sớm.",
-    steps: [[0.20, "Đợt 1, ký HĐMB theo thông báo của CĐT: 20% giá bán"], [0.05, "Cùng đợt 1: cọc 5% bảo đảm HĐMB, CĐT trả lãi 9%/năm trên khoản cọc tới khi nhận sổ; khấu trừ vào đợt nhận sổ"], [0.10, "Đợt 2, chậm nhất 20/01/2027"], [0.05, "Đợt 3, 20/04/2027"], [0.05, "Đợt 4, 20/07/2027"], [0.05, "Đợt 5, 20/10/2027"], [0.05, "Đợt 6, 20/01/2028"], [0.05, "Đợt 7, 20/04/2028"], [0.05, "Đợt 8, 20/07/2028 (sớm hơn nếu nhà đủ điều kiện bàn giao trước)"], [0.05, "Đợt 9, 20/10/2028 (như trên)"], [0.05, "Đợt 10, 20/01/2029 (như trên)"], [0.25, "Đợt 11, nhận bàn giao (dự kiến quý II/2029): 25% giá bán, cộng 2% kinh phí bảo trì"]]},
-   tts: {name: "Thanh toán sớm (vốn tự có)", price: "tts", note: "Chiết khấu 13% trên giá gốc (chưa gồm VAT, kinh phí bảo trì). Cần có khoảng 95% giá bán trong 60 ngày kể từ đợt 1.",
-    steps: [[0.20, "Đợt 1, ký HĐMB: 20% giá bán"], [0.05, "Cùng đợt 1: cọc 5% bảo đảm HĐMB (lãi 9%/năm tới khi nhận sổ), khấu trừ vào đợt nhận sổ"], [0.05, "Đợt 2, trong 30 ngày kể từ đợt 1"], [0.70, "Đợt 3, trong 60 ngày kể từ đợt 1. Khi nhận bàn giao chỉ đóng thêm 2% kinh phí bảo trì"]]},
-   v70: {name: "Vay 70% hỗ trợ lãi suất (Gói vay 1)", price: "htls", loan: 0.7, note: "Giá gốc cộng 8,8% (chưa gồm VAT, kinh phí bảo trì). Ngân hàng Techcombank cho vay 70%, lãi 0% từ lần giải ngân đầu tới khi nhà đủ điều kiện bàn giao hoặc 30/04/2029 (mốc nào đến trước), ân hạn gốc tới 24 tháng sau đó; 24 tháng tiếp theo lãi trần 7,5%/năm, phần vượt CĐT trả.",
-    steps: [[0.20, "Đợt 1, ký HĐMB: 20% giá bán"], [0.05, "Cùng đợt 1: cọc 5% bảo đảm HĐMB (lãi 9%/năm tới khi nhận sổ), khấu trừ vào đợt nhận sổ"], [0.05, "Đợt 2, trong 30 ngày kể từ đợt 1: bạn đóng 5%"], [0.70, "Cùng đợt 2: ngân hàng giải ngân 70%. Khi nhận bàn giao chỉ đóng thêm 2% kinh phí bảo trì", 1]]},
-   v50: {name: "Vay 50% hỗ trợ lãi suất (Gói vay 2)", price: "htls", loan: 0.5, note: "Giá gốc cộng 8,8% (chưa gồm VAT, kinh phí bảo trì). Ngân hàng Techcombank cho vay 50%, lãi 0% tới hết 3 tháng sau khi nhà đủ điều kiện bàn giao hoặc 31/07/2029 (mốc nào đến trước), ân hạn gốc tới 24 tháng sau đó; 24 tháng tiếp theo lãi trần 7,5%/năm, phần vượt CĐT trả.",
-    steps: [[0.20, "Đợt 1, ký HĐMB: 20% giá bán"], [0.05, "Cùng đợt 1: cọc 5% bảo đảm HĐMB (lãi 9%/năm tới khi nhận sổ), khấu trừ vào đợt nhận sổ"], [0.50, "Đợt 2, trong 30 ngày kể từ đợt 1: ngân hàng giải ngân 50%", 1], [0.25, "Đợt 3, nhận bàn giao: bạn đóng 25% giá bán, cộng 2% kinh phí bảo trì"]]},
+   ttc: {name: "Tiến độ chuẩn (vốn tự có)", price: "ttc", note: "Giá gốc. Đóng 15% khi ký HĐMB, 7 đợt 5% rải tới 20/01/2029, 50% còn lại khi có thông báo bàn giao và cấp sổ (đã gồm kinh phí bảo trì).",
+    steps: [[0.15, "Đợt 1, ký HĐMB trong 7 ngày kể từ ký xác nhận đặt chỗ: 15% (đã gồm 50 triệu đặt chỗ)"], [0.05, "Đợt 2, 20/02/2027"], [0.05, "Đợt 3, 20/05/2027"], [0.05, "Đợt 4, 20/09/2027"], [0.05, "Đợt 5, 20/01/2028"], [0.05, "Đợt 6, 20/05/2028"], [0.05, "Đợt 7, 20/09/2028"], [0.05, "Đợt 8, 20/01/2029"], [0.50, "Đợt 9, theo thông báo bàn giao và cấp sổ (dự kiến 30/04/2029): 50% giá bán, đã gồm kinh phí bảo trì"]]},
+   tts: {name: "Thanh toán sớm (vốn tự có)", price: "tts", note: "Chiết khấu 13% trên giá gốc. Đóng đủ 100% trong khoảng 60 ngày kể từ ký HĐMB.",
+    steps: [[0.15, "Đợt 1, ký HĐMB trong 7 ngày kể từ ký xác nhận đặt chỗ: 15% (đã gồm 50 triệu đặt chỗ)"], [0.15, "Đợt 2, trong 30 ngày kể từ đợt 1: 15%"], [0.70, "Đợt 3, trong 60 ngày kể từ đợt 1: 70%. Khi có thông báo bàn giao và cấp sổ đóng thêm kinh phí bảo trì"]]},
+   v70: {name: "Vay 70% hỗ trợ lãi suất", price: "htls", loan: 0.7, note: "Giá vay hỗ trợ lãi suất theo bảng giá CĐT (bản 08–09/2026 cao hơn giá gốc 8,8%, bản 12/2026 chưa thấy ghi tỷ lệ). Ngân hàng cho vay 70%, lãi 0% tới 30/04/2029, sau đó cố định lãi 7,5%/năm trong 24 tháng tiếp theo. Bản 12/2026 chưa thấy ghi ân hạn gốc cho gói này: hỏi CĐT.",
+    steps: [[0.15, "Đợt 1, ký HĐMB trong 7 ngày kể từ ký xác nhận đặt chỗ: 15% (đã gồm 50 triệu đặt chỗ)"], [0.15, "Đợt 2, trong 30 ngày kể từ đợt 1: bạn đóng 15%"], [0.70, "Cùng đợt 2: ngân hàng giải ngân 70%. Khi có thông báo bàn giao và cấp sổ đóng thêm kinh phí bảo trì", 1]]},
    /* chỉ để so: mua lại suất của khách trước (đã cọc hoặc đã ký HĐMB) theo giá rao chuyển nhượng; không chọn làm phương án đề xuất */
    rs: {name: "Mua lại suất chuyển nhượng, trả thẳng (giá rao)", price: "rs", note: "Giá rao trọn gói của bên bán, phần lớn tính theo giá thanh toán sớm đã trừ phần bên bán chịu giảm. Suất chưa ký HĐMB thì bạn ký HĐMB trực tiếp với CĐT và đóng tiếp theo chính sách; suất đã ký HĐMB thì làm thủ tục chuyển nhượng HĐMB qua CĐT. Giá rao, chưa phải giá giao dịch.",
     steps: [[0.25, "Trả bên bán phần họ đã đóng (cọc, đợt 1), đã trừ phần bên bán chịu giảm; ký văn bản chuyển nhượng có CĐT xác nhận"], [0.75, "Đóng tiếp cho CĐT phần còn lại theo lịch thanh toán sớm, trong khoảng 60 ngày. Khi nhận bàn giao đóng thêm 2% kinh phí bảo trì"]]}
   },
   /* lịch cũ dùng khi trang chưa hỗ trợ plans */
-  steps: [[0.25, "Ký HĐMB: 20% giá bán và cọc 5%"], [0.10, "Chậm nhất 20/01/2027"], [0.40, "8 đợt 5% mỗi quý, 20/04/2027 – 20/01/2029"], [0.25, "Nhận bàn giao (dự kiến quý II/2029), cộng 2% kinh phí bảo trì"]],
-  perks: ["Miễn phí quản lý 24 tháng (48 tháng nếu là cư dân Masterise hoặc bố mẹ, vợ chồng, con của cư dân Masterise)", "Miễn phí sử dụng clubhouse 24 tháng (48 tháng với cư dân Masterise)", "Cọc 5% được CĐT trả lãi 9%/năm tới khi nhận sổ"],
-  /* mốc tháng của từng đợt, tính từ lúc ký HĐMB (dự kiến 01/2027); bàn giao dự kiến quý II/2029, khoảng tháng 29. Dùng để tính lãi khi khách tự vay */
-  mo: {ttc: [0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 29], tts: [0, 0, 1, 2], v70: [0, 0, 1, 1], v50: [0, 0, 1, 29], rs: [0, 2]},
-  hand: 29,
+  steps: [[0.15, "Ký HĐMB: 15% giá bán (đã gồm 50 triệu đặt chỗ)"], [0.35, "7 đợt 5%, 20/02/2027 – 20/01/2029"], [0.50, "Thông báo bàn giao và cấp sổ (dự kiến 30/04/2029): 50%, đã gồm kinh phí bảo trì"]],
+  perks: ["Miễn phí quản lý 24 tháng (48 tháng nếu là cư dân Masterise Homes)", "Khách thanh toán sớm hoặc tiến độ được vay tới 70% với lãi bảo đảm 7,5%/năm trong 24 tháng kể từ ngày giải ngân từng khoản, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng (tự đóng tối thiểu 30%, giải ngân chậm nhất 31/03/2027)"],
+  /* mốc tháng của từng đợt, tính từ lúc ký HĐMB (khoảng 12/2026); thông báo bàn giao và hết lãi 0% gói vay 30/04/2029, khoảng tháng 28. Dùng để tính lãi khi khách tự vay */
+  mo: {ttc: [0, 2, 5, 9, 13, 17, 21, 25, 28], tts: [0, 1, 2], v70: [0, 1, 1], rs: [0, 2]},
+  hand: 28,
   /* giả định cho bài toán dòng tiền: lãi khách tự vay ngân hàng bình quân (%/năm), lãi sau thời gian CĐT hỗ trợ, số năm trả góp còn lại */
   self: [9, 12], after: 10, yrs: 23,
-  src: "Chính sách thanh toán và tiến độ thanh toán dự kiến, phân khu The Bloom (tòa L1, L2), áp dụng 01/08/2026 – 30/09/2026 hoặc tới khi có chính sách thay thế. Lịch đóng tiền chỉ có hiệu lực khi dự án đủ điều kiện ký HĐMB; tiến độ cụ thể ghi trong HĐMB. Hỏi bản chính sách đang áp dụng khi đặt chỗ"
+  /* chính sách 12/2026: khách thanh toán sớm, tiến độ vay tới 70%, lãi bảo đảm 7,5%/năm trong 24 tháng kể từ giải ngân từng khoản */
+  selfCap: {rate: 7.5, mo: 24},
+  selfTxt: "Chính sách 12/2026 cho khách thanh toán sớm hoặc tiến độ vay tới 70% giá bán sau khi tự đóng tối thiểu 30%: lãi bảo đảm 7,5%/năm trong 24 tháng kể từ ngày giải ngân từng khoản, ân hạn lãi 6 tháng kể từ lần giải ngân đầu, ân hạn gốc 24 tháng; giải ngân chậm nhất 31/03/2027. Hết 24 tháng lãi theo ngân hàng. ",
+  ttsNeed: "đủ 100% giá bán trong khoảng 60 ngày",
+  ttsCK: "chiết khấu 13% trên giá gốc",
+  src: "Chính sách bán hàng Lumière Hanoi Seasons Garden đăng ở mục CSBH Salepro (xem 21/12/2026): lịch ký HĐMB khoảng 12/2026, đợt 2 hạn 09/01/2027, gói vay giải ngân chậm nhất 31/03/2027; chưa thấy ghi ngày hết hạn. Thay bản 01/08–30/09/2026. Lịch đóng tiền cụ thể ghi trong HĐMB. Hỏi bản chính sách đang áp dụng khi đặt chỗ"
  },
  /* dự án lân cận cùng phân khúc (cao cấp, hạng sang) quanh khu Cao Xà Lá, cho tab Lựa chọn khác.
     km: đường chim bay từ khu Cao Xà Lá (OpenStreetMap, 16/12/2026). m: giá rao tr/m², p2: giá rao 2PN tỷ, r2: thuê 2PN tr/tháng (null = chưa đủ tin rao).
@@ -164,11 +167,11 @@ window.DXT_PROFILE.cxl = {
   mid: "Người mua lại dòng 1BR+, 2BR: gia đình trẻ nội đô, người nâng cấp từ nhà cũ ở Thanh Xuân, Đống Đa, Cầu Giấy, Hà Đông. Nhóm đông nhất, dễ bán lại nhất.",
   big: "Người mua lại dòng 2BR+, 3BR+, căn lớn: gia đình đa thế hệ, chủ doanh nghiệp tài chính mạnh. Tệp hẹp hơn nhưng ít hàng cạnh tranh (L2 chỉ 1 căn 3BR+ mỗi sàn); chủ căn lớn đa phần mua để ở nên ít bán cắt lỗ, giá giữ tốt."
  },
- chuky: [66, "Thị trường 12/2026: lãi vay thả nổi phổ biến khoảng 13–16%/năm, có nơi 18–19% (Dân Việt, Dân trí 12/2026); gói ưu đãi cố định khoảng 5,8–8,8%/năm trong 12–36 tháng đầu. Lãi cao làm sức mua yếu, giao dịch chậm, người mua có lợi thế đàm phán chiết khấu. Căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026); 12/2026 đã có khoảng 12 tin rao chuyển nhượng HSG cắt lỗ 0,6–2,8 tỷ so với giá hợp đồng, nhưng chưa có số giao dịch thành công. Mua lúc thị trường chậm thì đàm phán được giá, nhưng không mặc định đây là đáy.",
-  [["Lãi thả nổi thị trường", "khoảng 13–16%/năm"], ["Lãi ưu đãi cố định", "khoảng 5,8–8,8%/năm"], ["Thứ cấp căn hộ HN", "giảm khoảng 8% so với cùng kỳ"]]],
- vonNote: "Theo chính sách thanh toán CĐT (The Bloom, 01/08–30/09/2026): 2 gói vay Techcombank 70% hoặc 50% giá bán, lãi 0% tới khi nhà đủ điều kiện bàn giao (gói 70% tới chậm nhất 30/04/2029, gói 50% tới chậm nhất 31/07/2029), ân hạn gốc tới 24 tháng, 24 tháng tiếp theo lãi trần 7,5%/năm. Giá theo gói vay cao hơn giá gốc 8,8%.",
+ chuky: [66, "Thị trường 12/2026: lãi vay thả nổi phổ biến khoảng 13–16%/năm, có nơi 18–19% (Dân Việt, Dân trí 12/2026); gói ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu (CafeF, Dân Việt 12/2026). Lãi cao làm sức mua yếu, giao dịch chậm, người mua có lợi thế đàm phán chiết khấu. Căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026); 12/2026 đã có khoảng 12 tin rao chuyển nhượng HSG cắt lỗ 0,6–2,8 tỷ so với giá hợp đồng, nhưng chưa có số giao dịch thành công. Mua lúc thị trường chậm thì đàm phán được giá, nhưng không mặc định đây là đáy.",
+  [["Lãi thả nổi thị trường", "khoảng 13–16%/năm"], ["Lãi ưu đãi cố định", "khoảng 5,8–10%/năm"], ["Thứ cấp căn hộ HN", "giảm khoảng 8% so với cùng kỳ"]]],
+ vonNote: "Theo chính sách bán hàng 12/2026 (Salepro): gói vay 70% giá bán, lãi 0% tới 30/04/2029, sau đó cố định 7,5%/năm trong 24 tháng. Khách thanh toán sớm hoặc tiến độ cũng vay được tới 70%, lãi bảo đảm 7,5%/năm 24 tháng, ân hạn gốc 24 tháng, giải ngân chậm nhất 31/03/2027. Bản 12/2026 không còn gói vay 50%.",
  /* phương án dòng tiền theo chính sách CĐT: vốn tự có 30%, ngân hàng 70% ân hạn tới bàn giao */
- fin: {loan: 0.7, packs: [0.5, 0.7], years: 25, rates: [7.5, 10, 13], note: "Nguồn: chính sách thanh toán CĐT phân khu The Bloom áp dụng 01/08–30/09/2026: Techcombank cho vay 70% (gói 1) hoặc 50% (gói 2) giá bán, lãi 0% tới khi đủ điều kiện bàn giao (gói 1 chậm nhất 30/04/2029; gói 2 thêm 3 tháng, chậm nhất 31/07/2029), ân hạn gốc tới 24 tháng; 24 tháng tiếp theo CĐT bảo đảm lãi tối đa 7,5%/năm, sau đó thả nổi. Giá theo gói vay cao hơn giá gốc 8,8%. Chính sách đổi theo đợt mở bán; đối chiếu bản đang áp dụng khi đặt chỗ."},
+ fin: {loan: 0.7, packs: [0.7], years: 25, rates: [7.5, 10, 13], note: "Nguồn: chính sách bán hàng 12/2026 đăng ở mục CSBH Salepro (xem 21/12/2026): ngân hàng cho vay 70% giá bán, lãi 0% tới 30/04/2029, sau đó cố định 7,5%/năm trong 24 tháng tiếp theo, rồi thả nổi. Bản 12/2026 không còn gói vay 50% như bản 01/08–30/09/2026. Chính sách đổi theo đợt mở bán; đối chiếu bản đang áp dụng khi đặt chỗ."},
  /* tiềm năng tăng giá: nhìn tới thời điểm bàn giao */
  tang: [86, "Nhìn tới lúc bàn giao (2029), không chỉ hôm nay. (1) Chủ trương giãn dân: Hà Nội dự kiến dời khoảng 860.000 dân trong Vành đai 3 giai đoạn 2026–2045 (quy hoạch tổng thể Thủ đô, QĐ 2512/QĐ-UBND ngày 13/05/2026); đất trống ưu tiên làm công viên, tiện ích công cộng, hạn chế nhà ở mới, nên nguồn cung căn hộ mới trong Vành đai 3 sẽ còn ít đi (độ hiếm hiện tại chấm riêng ở mục Khan hiếm dự án). (2) Hạ tầng và tiện ích: metro 2A, Vành đai 2 và 3 trên cao đã chạy; đến 2029 nội khu 10 tòa, trường học, clubhouse, công viên hoàn thiện. (3) Nhu cầu: tệp khách nội đô có tiền thật nâng cấp nhà ở. Tham chiếu Hà Nội: Vinhomes Metropolis (Liễu Giai) mở bán năm 2016 từ khoảng 70 triệu/m² (VnEconomy 06/08/2016, theo đại lý phân phối), giá rao bán lại 2026 khoảng 170–235 triệu/m² (Batdongsan, Lao Động); đây là giá rao, sau khoảng 10 năm. Nếu thuận lợi: giá thứ cấp sau bàn giao vượt rõ giá mua hôm nay. Nhiều khả năng nhất: tăng theo mặt bằng hạng sang nội đô. Nếu bất lợi: lãi suất cao kéo dài làm giá đi ngang 1–2 năm đầu sau bàn giao. Mức tăng cụ thể không cam kết.",
   [["Giãn dân trong Vành đai 3", "khoảng 860.000 người, 2026–2045"], ["Vinhomes Metropolis", "khoảng 70 tr/m² (2016) → rao khoảng 170–235 tr/m² (2026)"], ["Bàn giao HSG", "dự kiến quý II/2029"]]],
@@ -187,7 +190,7 @@ window.DXT_PROFILE.cxl = {
  rentNote: "giá rao cho thuê đúng loại căn ở dự án cùng phân khúc quanh khu (Royal City, Imperia Garden, D'Capitale, Lancaster Luminaire, The Matrix One), khảo sát 12/2026",
  /* rủi ro: phần chung (nhìn tại lúc nhận nhà), phần lãi suất chỉ nêu khi khách vay hoặc cần vay thêm */
  rr: [80, "Đánh giá tại thời điểm nhận nhà (dự kiến quý II/2029), không phải hôm nay. Tiến độ và chất lượng: rủi ro thấp, CĐT Masterise, tổng thầu Coteccons, móng và 3 tầng hầm đã xong; chuẩn bàn giao và vận hành theo hệ Masterise (clubhouse do Masterise Hospitality & Entertainment vận hành). Quy hoạch: không thấy quy hoạch bất lợi quanh dự án; Hà Nội đang giãn dân trong Vành đai 3, đất trống ưu tiên làm công viên, tiện ích công cộng. Tranh chấp: chưa thấy báo chí nêu. Môi trường: đến 2029 hạ tầng quanh khu cơ bản xong, bụi và ồn công trường giảm. Điểm còn phải kiểm tra: đoạn Nguyễn Trãi gần ĐH KHXH&NV (cách khoảng 1 km) từng ngập cục bộ khi mưa lớn (7/2023, 9/2024); hỏi CĐT cao độ sàn và giải pháp chống ngập 3 tầng hầm."],
- rrRate: "Khoản vay: lãi 0% tới khi nhà đủ điều kiện bàn giao, ân hạn gốc tới 24 tháng; 24 tháng tiếp theo CĐT bảo đảm lãi tối đa 7,5%/năm; sau đó thả nổi (hiện khoảng 13–16%/năm). Lãi có thể hạ vào 2031 nhưng không chắc; khoản trả góp tính ở phần nhận định đầu báo cáo.",
+ rrRate: "Khoản vay: lãi 0% tới 30/04/2029; 24 tháng tiếp theo lãi cố định 7,5%/năm (bản 12/2026 chưa thấy ghi ân hạn gốc cho gói này); sau đó thả nổi (hiện khoảng 13–16%/năm). Lãi có thể hạ vào 2031 nhưng không chắc; khoản trả góp tính ở phần nhận định đầu báo cáo.",
  /* căn lớn: giữ giá tốt hơn, không so với tin cắt lỗ của dòng nhỏ (nhận định của Nguyễn Tâm từ thị trường 12/2026) */
  bigHold: [5, "Căn lớn (2BR+, 3BR+, căn góc) giữ giá tốt hơn dòng nhỏ: số lượng ít, đa phần người mua để ở nên ít bán cắt lỗ khi thị trường đi xuống; dòng nhỏ (Studio, 1BR, 2BR thường) nhiều người mua đầu tư nên dễ bị bán cắt lỗ hơn."],
  giaBig: "Dòng căn lớn: ít căn, chủ căn lớn đa phần mua để ở nên ít bán cắt lỗ; tin chuyển nhượng giảm giá chủ yếu ở dòng nhỏ (Studio, 1BR, 2BR thường); so giá căn lớn với căn lớn cùng hạng, không trông vào mức giảm của 1BR.",
@@ -205,7 +208,7 @@ window.DXT_PROFILE.cxl = {
  ],
  risk: [
   "Ký HĐMB đứng tên CTCP Minh An (pháp nhân chủ đầu tư) kèm thư bảo lãnh ngân hàng; nếu chỉ còn thỏa thuận ký quỹ, đặt cọc thì hỏi rõ hạn ký HĐMB và điều kiện hoàn tiền.",
-  {loan: "Hỏi bản chính sách đang áp dụng: bản 01/08–30/09/2026 có gói vay 70% hoặc 50%, giá cao hơn giá gốc 8,8%, lãi trần 7,5% trong 24 tháng sau thời gian 0%. Xem lại điều kiện phí trả nợ trước hạn nếu chuyển sang ngân hàng khác.", cash: "Hỏi bản chính sách đang áp dụng: bản 01/08–30/09/2026 chiết khấu 13% nếu đóng khoảng 95% trong 60 ngày; theo tiến độ chuẩn thì đóng sớm được chiết khấu 9%/năm."},
+  {loan: "Hỏi bản chính sách đang áp dụng: bản 12/2026 chỉ còn gói vay 70%, lãi 0% tới 30/04/2029, sau đó 7,5%/năm trong 24 tháng. Hỏi giá vay cao hơn giá gốc bao nhiêu, có ân hạn gốc không, phí trả nợ trước hạn nếu chuyển sang ngân hàng khác.", cash: "Hỏi bản chính sách đang áp dụng: bản 12/2026 chiết khấu 13% nếu đóng đủ 100% trong khoảng 60 ngày; nếu thiếu tiền vẫn vay được tới 70% với lãi bảo đảm 7,5%/năm 24 tháng, giải ngân chậm nhất 31/03/2027."},
   "Hỏi CĐT cao độ sàn và giải pháp chống ngập 3 tầng hầm (đoạn Nguyễn Trãi gần ĐH KHXH&NV từng ngập khi mưa lớn).",
   "Hỏi CĐT phí chuyển nhượng HĐMB nếu bán lại trước bàn giao; khi ký HĐMB xem mục thời hạn sở hữu ghi \"lâu dài\".",
   "Thời gian chờ nhận nhà khoảng 2,5 năm: L1, L2 (The Bloom) dự kiến quý II/2029; phân khu The Winter dự kiến quý II/2030. Mốc 2030 ở một số trang là của The Winter, không phải L1, L2. Khi ký HĐMB đọc kỹ điều khoản ngày bàn giao và mức phạt chậm bàn giao.",
@@ -227,6 +230,8 @@ window.DXT_PROFILE.cxl = {
   ["Địa ốc Việt – chính sách bán hàng, tiến độ thanh toán The Bloom", "https://diaocviet.org/chinh-sach-ban-hang-tien-do-thanh-toan-phan-khu-the-bloom-2026"],
   ["Dân Việt – lãi suất vay mua nhà 12/2026", "https://danviet.vn/vay-mua-nha-thang-12-2026-ngan-hang-nao-dang-dua-ra-lai-suat-thap-nhat-d1480656.html"],
   ["Dân trí – lãi suất thả nổi mua nhà 16–18%/năm", "https://dantri.com.vn/bat-dong-san/canh-bao-lai-suat-tha-noi-mua-nha-16-18nam-horea-kien-nghi-giam-lai-20261209080247625.htm"],
+  ["CafeF – lãi suất cho vay mua nhà cuối năm (02/12/2026)", "https://cafef.vn/lai-suat-cho-vay-mua-nha-cuoi-nam-the-nao-188261202121137204.chn"],
+  ["Salepro – mục CSBH Lumière Hanoi Seasons Garden (xem 21/12/2026)", "https://salepro.com/project-detail/lumiere-hanoi-seasons-garden"],
   ["Nhân Dân – vị trí 233–235 Nguyễn Trãi, phường Khương Đình", "https://nhandan.vn/giai-ma-suc-hut-bat-dong-san-noi-do-giua-vong-sat-hach-cua-thi-truong-can-ho-ha-noi-post978376.html"],
   ["Batdongsan – tin rao bán Hanoi Seasons Garden (chuyển nhượng, 12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-hanoi-seasons-garden"]
  ]
