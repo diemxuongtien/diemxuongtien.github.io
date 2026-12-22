@@ -33,7 +33,7 @@ Object.assign(OP1,{
  src:[["Batdongsan – bán biệt thự, liền kề Vinhomes Ocean Park (xem 22/12/2026)","https://batdongsan.com.vn/ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-gia-lam"],["Batdongsan – bán shophouse Vinhomes Ocean Park","https://batdongsan.com.vn/ban-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-gia-lam"],["Batdongsan – cho thuê biệt thự, liền kề Vinhomes Ocean Park","https://batdongsan.com.vn/cho-thue-nha-biet-thu-lien-ke-vinhomes-ocean-park-gia-lam"]]
 });
 
-D.projects.push({id:"op1c",parent:"op1",tag:"OP1",name:"Căn hộ Vinhomes Ocean Park 1",place:"Vinhomes Ocean Park 1, Gia Lâm, Hà Nội",conf:"Trung bình",
+D.projects.push({id:"op1c",parent:"op1",hide:true,tag:"OP1",name:"Căn hộ Vinhomes Ocean Park 1",place:"Vinhomes Ocean Park 1, Gia Lâm, Hà Nội",conf:"Trung bình",
  alias:["can ho ocean park 1","chung cu ocean park 1","can ho op1","chung cu op1","sapphire","the sapphire","sapphire 1","sapphire 2","zenpark","the zenpark","pavilion","the pavilion","zurich","the zurich","beverly","the beverly","london","the london","paris","the paris","metropolitan","the metropolitan","ocean view","s1","s2","vinhomes ocean park can ho"],
  s:{gia:[72,"Giá rao bán lại 12/2026 khoảng 45–80 tr/m², thấp nhất ở Sapphire (45–54), cao nhất ở Zenpark và Zurich (55–80). Ngang mặt bằng căn hộ bán lại Hà Nội dù đã đông dân, đủ tiện ích.",[["Sapphire 1, 2 (rao)","khoảng 45–54 tr/m²"],["Zenpark, Zurich (rao)","khoảng 55–80 tr/m²"],["Thứ cấp Hà Nội","khoảng 60 tr/m²"]]],
     khan:[42,"Hàng chục tòa căn hộ cùng khu, hàng trăm tin rao bán cùng lúc: nguồn cung thay thế rất lớn.",[["Tin rao bán căn hộ OP1","khoảng 863 tin"],["Số tòa Vinhomes","khoảng 50 tòa"]]],

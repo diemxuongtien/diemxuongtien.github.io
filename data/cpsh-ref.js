@@ -28,10 +28,18 @@ const REF = {
   ["Căn hộ trong khu", "chưa có biểu phí công bố; gần nhất là Masteri Waterfront (Ocean Park 1) 22.700–23.200 cộng 4.700 ngoài tòa"]]},
  op3: {name: "Vinhomes Ocean Park 3", src: SRC_OP, rows: [
   ["Thấp tầng phân khu đóng Vịnh Xanh, Đảo Ngọc", "16.000 đ/m² đất/tháng"],
-  ["Thấp tầng phân khu mở (Thời Đại, Phố Biển, Vịnh Tây, Vịnh Thiên Đường, Ánh Dương)", "14.000 đ/m² đất/tháng"],
+  ["Thấp tầng phân khu mở (Thời Đại, Phố Biển, Vịnh Tây, Vịnh Thiên Đường, Ánh Dương, Hải Đăng)", "14.000 đ/m² đất/tháng"],
   ["Khu Venice (thương mại)", "30.000 đ/m²/tháng"]]},
- smc: {name: "Vinhomes Smart City", src: "trang môi giới, chưa phải biểu phí chính thức, chưa VAT", rows: [
-  ["Tòa Sapphire", "khoảng 8.000 đ/m²/tháng"], ["Tòa Ruby", "khoảng 18.000 đ/m²/tháng"]]},
+ smc: {name: "Vinhomes Smart City", src: "trang cư dân Smart City Tây Mỗ, bảng T11/2026, đã gồm VAT, chưa phải biểu phí chính thức", rows: [
+  ["The Sapphire, The Miami GS1–GS3", "khoảng 8.800 đ/m²/tháng khi còn hỗ trợ, 14.300 khi hết 5 năm hỗ trợ"],
+  ["The Miami GS5, GS6", "khoảng 14.300 đ/m²/tháng"],
+  ["The Sakura", "khoảng 17.600 đ/m²/tháng, đang miễn phí tới 2027–2029 tùy tòa"],
+  ["The Tonkin", "khoảng 17.600 (TK1) – 19.250 (TK2) đ/m²/tháng"],
+  ["The Canopy", "khoảng 17.600 đ/m²/tháng, miễn phí 2 năm từ bàn giao"],
+  ["Masteri West Heights", "khoảng 25.520 đ/m²/tháng, miễn phí tới 9/2026 – 9/2027 tùy tòa"],
+  ["Lumière Evergreen", "khoảng 25.520 đ/m²/tháng, miễn phí 3 năm đầu"],
+  ["Imperia Smart City", "khoảng 17.600 đ/m²/tháng, miễn phí tới 2027–2029 tùy tòa"],
+  ["The Sola Park, The Victoria", "khoảng 17.600 đ/m²/tháng, miễn phí 2 năm từ bàn giao"]]},
  vgp: {name: "Vinhomes Grand Park", src: "trang môi giới, chưa phải biểu phí chính thức, chưa VAT", rows: [
   ["Tòa Sapphire", "khoảng 8.000 đ/m²/tháng"], ["The Beverly, Masteri Centre Point", "khoảng 15.000–20.000 đ/m²/tháng"]]},
  gg: {name: "Vinhomes Global Gate (Cổ Loa)", src: "trang môi giới, chưa phải biểu phí chính thức, chưa VAT", rows: [
@@ -40,8 +48,8 @@ const REF = {
  tgc: {name: "The Global City", none: "Trong khu chưa có tòa căn hộ đang vận hành để tham khảo phí."}
 };
 /* dự án nào thuộc khu nào */
-const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", lop:"op1", op2:"op2", lsb:"op2", mgc:"op2", op3:"op3",
- smc:"smc", mwh:"smc", lev:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", vwc:"vwc", msq:"vwc", tgc:"tgc", mpp:"tgc"};
+const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", lop:"op1", op2:"op2", lsb:"op2", mgc:"op2", mtq:"op2", loc:"op2", ioc:"op2", op3:"op3", mel:"op3", cto:"op3",
+ smc:"smc", mwh:"smc", lev:"smc", isc:"smc", isp:"smc", vic:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", lph:"gg", lep:"gg", tcn:"gg", cos:"gg", vwc:"vwc", msq:"vwc", tgc:"tgc", mpp:"tgc"};
 const refTxt = id => { const g = REF[GRP[id]]; if(!g) return "";
   if(g.none) return ` ${g.none}`;
   const rows = g.rows.filter(([n]) => !(D.projects.find(p=>p.id===id)||{name:"-"}).name.startsWith(n));
@@ -78,6 +86,12 @@ set("cxl", {cpshFee: null,
 set("mls", {cpshFee: null,
  cpsh: [62, "Phí quản lý: chưa công bố biểu phí chính thức (dự án chưa bàn giao). Dự án không phải Vinhomes trong Ocean Park thường đóng 2 lớp: phí trong tòa do đơn vị của CĐT vận hành, cộng phí khu đô thị ngoài tòa. Thêm gửi xe, bảo trì 2% khi nhận nhà, nội thất."],
  cpshNote: ASK});
+for(const id of ["mga","lph","lep","tcn","cos"]) set(id, {cpshFee: null,
+ cpshNote: "Phí quản lý: CĐT chưa công bố biểu phí chính thức (dự án chưa bàn giao). " + ASK + refTxt(id)});
+set("ggcl", {cpshFee: null,
+ cpshNote: "Phí quản lý thấp tầng: chưa thấy biểu phí chính thức. " + ASK + refTxt("ggcl")});
+set("vwc", {cpshFee: null,
+ cpshNote: "Phí quản lý thấp tầng: chưa công bố biểu phí chính thức. " + ASK + " Wonder City chưa có dự án nào vận hành đủ lâu để tham khảo phí."});
 set("lop", {cpshFee: null,
  cpshNote: "Phí quản lý: chưa công bố biểu phí chính thức (dự án chưa bàn giao). Trang phân phối ghi vận hành bởi Masterise Property Management, miễn phí quản lý 36 tháng đầu theo chính sách bán hàng (đi theo HĐMB). " + ASK + refTxt("lop")});
 set("mwf", {cpshFee: [27400, 27900],
@@ -98,6 +112,24 @@ const op1 = PR.op1;
 if(op1&&op1.towers){
   for(const [k,f] of Object.entries({NT:[16000,16000], SH:[14000,14000], HA:[14000,14000], SB:[14000,14000]})) if(op1.towers[k]) op1.towers[k].cpshFee = f;
 }
+/* Ocean Park 2, 3: thấp tầng theo phân khu đóng / mở; căn hộ chưa có biểu phí */
+for(const [id, closed, txt] of [["op2",["NT","DD"],"Ngọc Trai, Đảo Dừa"],["op3",["VX","DN"],"Vịnh Xanh, Đảo Ngọc"]]){
+  set(id, {cpshFee: [14000, 16000], cpsh: [68, `Phí dịch vụ thấp tầng tính theo m² đất: phân khu mở 14.000 đ/m² đất/tháng, phân khu đóng ${txt} 16.000 (chưa VAT); thêm hoàn thiện, bảo trì, sửa chữa nhà.`],
+   cpshNote: "Mức phí theo " + SRC_OP + ", khớp bài của Vinhomes Market 9/2024; hỏi ban quản lý mức đang thu."});
+  if(PR[id]&&PR[id].towers) for(const [k,t] of Object.entries(PR[id].towers)) if(k!=="FUL") t.cpshFee = closed.includes(k) ? [16000,16000] : [14000,14000];
+}
+if(PR.op3&&PR.op3.towers&&PR.op3.towers.FUL&&PR.op3.towers.FUL.ov) Object.assign(PR.op3.towers.FUL.ov, {cpshFee: null, cpsh: [58, "The Fullton do CapitaLand vận hành riêng: chưa công bố biểu phí."], cpshNote: ASK});
+for(const id of ["lsb","mtq","mgc","loc","ioc","mel","cto"]) set(id, {cpshFee: null, cpshNote: "Phí quản lý: chưa công bố biểu phí chính thức. " + ASK + refTxt(id)});
+/* Smart City: mức phí theo trang cư dân (T11/2026), đã gồm VAT; riêng The Sapphire một nguồn khác ghi thực đóng 8.000–8.800 */
+const SM = "Mức phí theo " + REF.smc.src + "; các nguồn lệch nhau, liên hệ Nguyễn Tâm để được báo mức đang thu.";
+const smF = (id, f, v, t) => set(id, {cpshFee: f, cpsh: [v, t + " Thêm gửi xe (ô tô khoảng 1,25 triệu/tháng theo nguồn 10/2024), nội thất, sửa chữa."], cpshNote: SM});
+smF("smc", [8800, 19250], 72, "Phí quản lý theo phân khu, đã gồm VAT: Sapphire, Miami khoảng 8.800 khi còn hỗ trợ, 14.300 khi hết 5 năm; Sakura, Canopy 17.600 (đang có thời gian miễn phí); Tonkin 17.600–19.250 đ/m²/tháng.");
+smF("mwh", [25520, 25520], 58, "Phí quản lý khoảng 25.520 đ/m²/tháng (Masterise Property Management), miễn phí tới 9/2026 – 9/2027 tùy tòa.");
+smF("lev", [25520, 25520], 58, "Phí quản lý khoảng 25.520 đ/m²/tháng, miễn phí khoảng 3 năm đầu (một nguồn ghi 1 năm: hỏi HĐMB).");
+smF("isc", [17600, 17600], 72, "Phí quản lý khoảng 17.600 đ/m²/tháng, nhưng còn miễn phí: I4, I5 tới 6/2027; I2, I3 tới 9/2028; I1 tới 6/2029.");
+smF("isp", [17600, 17600], 72, "Phí quản lý khoảng 17.600 đ/m²/tháng, miễn phí khoảng 2 năm từ bàn giao (có tin rao ghi 24–36 tháng).");
+smF("vic", [17600, 17600], 70, "Phí quản lý khoảng 17.600 đ/m²/tháng, miễn phí khoảng 2 năm từ bàn giao: dự kiến, dự án chưa bàn giao.");
+if(PR.smc&&PR.smc.towers) for(const [k,f] of Object.entries({SP:[8800,14300], MI:[8800,14300], SK:[17600,17600], TK:[17600,19250], CP:[17600,17600]})) if(PR.smc.towers[k]) PR.smc.towers[k].cpshFee = f;
 /* bảng phí tham khảo trong khu cho mọi hồ sơ thuộc khu có số liệu */
 for(const id of Object.keys(PR)){ const r = near(id); if(r) PR[id].cpshNear = r; }
 })();
