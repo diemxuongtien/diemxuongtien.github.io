@@ -40,7 +40,7 @@ const REF = {
  tgc: {name: "The Global City", none: "Trong khu chưa có tòa căn hộ đang vận hành để tham khảo phí."}
 };
 /* dự án nào thuộc khu nào */
-const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", op2:"op2", lsb:"op2", mgc:"op2", op3:"op3",
+const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", lop:"op1", op2:"op2", lsb:"op2", mgc:"op2", op3:"op3",
  smc:"smc", mwh:"smc", lev:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", vwc:"vwc", msq:"vwc", tgc:"tgc", mpp:"tgc"};
 const refTxt = id => { const g = REF[GRP[id]]; if(!g) return "";
   if(g.none) return ` ${g.none}`;
@@ -78,6 +78,8 @@ set("cxl", {cpshFee: null,
 set("mls", {cpshFee: null,
  cpsh: [62, "Phí quản lý: chưa công bố biểu phí chính thức (dự án chưa bàn giao). Dự án không phải Vinhomes trong Ocean Park thường đóng 2 lớp: phí trong tòa do đơn vị của CĐT vận hành, cộng phí khu đô thị ngoài tòa. Thêm gửi xe, bảo trì 2% khi nhận nhà, nội thất."],
  cpshNote: ASK});
+set("lop", {cpshFee: null,
+ cpshNote: "Phí quản lý: chưa công bố biểu phí chính thức (dự án chưa bàn giao). Trang phân phối ghi vận hành bởi Masterise Property Management, miễn phí quản lý 36 tháng đầu theo chính sách bán hàng (đi theo HĐMB). " + ASK + refTxt("lop")});
 set("mwf", {cpshFee: [27400, 27900],
  cpsh: [60, "Phí 2 lớp: trong tòa do Masterise Property Management vận hành, khoảng 22.700 đ/m²/tháng (Miami) – 23.200 (Hawaii), cộng phí khu đô thị Ocean Park ngoài tòa 4.700 (chưa VAT). Đắt hơn căn Vinhomes cùng khu (Sapphire thực đóng 8.000, Zurich 16.000). Thêm gửi xe, bảo trì, nội thất nếu mua căn trống."],
  cpshNote: "Mức phí theo " + SRC_OP + "; hỏi ban quản lý tòa để biết mức đang thu."});

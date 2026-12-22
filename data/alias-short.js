@@ -22,6 +22,7 @@ const MANUAL = {
  lbv: ["lbv","lumiere bv"],
  tgc: ["tgc","global city"],
  sen: ["tsh","senique hn"],
+ lop: ["lop","lbf","lumiere bayfront","bayfront","orient pearl"],
  op1: ["vop1","vop 1","ocp1","ocean 1"],
  op1c: ["vop1","ocp1","can ho vop1","can ho ocp1"],
  op2: ["vop2","vop 2","ocp2","ocean 2","the empire"],
