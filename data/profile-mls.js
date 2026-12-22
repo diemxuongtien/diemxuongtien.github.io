@@ -1,4 +1,4 @@
-/* Hồ sơ riêng Masteri Lakeside (id "mls", Vinhomes Ocean Park 1), cập nhật 21/12/2026.
+/* Hồ sơ riêng Masteri Lakeside (id "mls", Vinhomes Ocean Park 1), cập nhật 22/12/2026.
    Chưa bàn giao: tòa L1 The Liberty theo tin rao dự kiến nhận nhà cuối 2026 (một tin ghi tháng 10/2026), L2, L3 chưa có mốc.
    Mua bằng chuyển nhượng HĐMB từ người mua đợt trước (trang không có bảng hàng CĐT cho dự án này; Salepro 12/2026 không phân phối).
    - Quy mô, tiện ích, mật độ: trang chính thức masterisehomes.com/masteri-lakeside; tổng căn 2.461 theo tổng hợp báo chí (chưa có trên trang CĐT).
@@ -36,7 +36,7 @@ Object.assign(P,{
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.mls = {
  kinds: ["hi"],
- updated: "21/12/2026",
+ updated: "22/12/2026",
  short: "MLS",
  handed: false,
  handover: "cuối 2026 (L1)",

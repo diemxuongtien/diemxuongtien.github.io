@@ -1,4 +1,4 @@
-/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 21/12/2026.
+/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 22/12/2026.
    CĐT CapitaLand Development (cùng Nomura Real Estate, Mitsubishi Estate), lô B6-CT02 trong Ocean Park 1. 3 tòa 37 tầng: The Senique I, The Senique II, The Senique Premier; khoảng 2.150 căn.
    - Quy mô, tiến độ: trang chính thức CapitaLand (capitaland.com/sites/theseniquehanoi, tiến độ tới 10/2026), Báo Đầu tư 10/2024.
      Khởi công 10/2024, cất nóc cả 3 tòa 5/2026; CĐT dự kiến bàn giao quý 2/2027 (tòa I, theo trang phân phối), nguồn khác ghi 8/2027.
@@ -48,7 +48,7 @@ if(DEEP){
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.sen = {
  kinds: ["hi"],
- updated: "21/12/2026",
+ updated: "22/12/2026",
  short: "SEN",
  devWord: "của CapitaLand",
  handed: false,
@@ -130,7 +130,7 @@ window.DXT_PROFILE.sen = {
    info: "37 tầng, cạnh tòa I (phía Đông Nam). Tin rao 12/2026: 3PN ban công Đông Nam view biển hồ, hồ Đảo Cọ rao cao hơn tòa I; có tin 4PN tầng 37.",
    nice2: "2PN 64 m² hoặc 3PN ban công Đông Nam view biển hồ",
    units: {
-    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.55, 4]}, cut: 1, note: "Tin tòa II: 54 m² tầng 5 view bể bơi 50 m, giá thỏa thuận, ghi giảm 20% giá gốc. Chưa có tin có giá: dùng khoảng cả dự án (3,55–4 tỷ)."},
+    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.55, 4]}, cut: 1, note: "Tin tòa II: 54 m² tầng 5 view bể bơi 50 m, giá thỏa thuận, ghi giảm 20% giá gốc. Tin mới 22/12/2026: 54,4 m² tòa Sen 2 view bể bơi 3,4 tỷ (khoảng 62 tr/m²). Mới 1 tin có giá: giữ khoảng cả dự án (3,55–4 tỷ)."},
     "2BR+": {a: [64, 81], k: "ok", t: "2PN 64–81 m²", g: {cn: [4.3, 4.75]}, note: "Chưa có tin 2PN 64–81 m² ghi rõ tòa II; khoảng giá cả dự án (64 m² khoảng 4,29–4,75 tỷ)."},
     "3BR": {a: [83, 108], k: "ok", g: {cn: [5, 7.55]}, cut: 1, note: "Tin ghi tòa II: 83,2 m² Tây Bắc tầng trung 4,99 tỷ; 96,8 m² Đông Nam view hồ Đảo Cọ 7,1 tỷ (ghi cắt lỗ 10%); 101,5 m² Đông Nam tầng trung view biển hồ 7,55 tỷ."},
     "Duplex": {a: [117, 190], k: "warn", t: "Duplex", g: {cn: [7.6, 11.2]}, note: "Chưa có tin duplex ghi rõ tòa II; khoảng giá cả dự án 7,6–11,2 tỷ (3 tin)."},
