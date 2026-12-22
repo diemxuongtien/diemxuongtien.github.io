@@ -1678,9 +1678,24 @@ function drawUnits(p,t){
    Đại đô thị có khu cao tầng là dự án riêng (p.subs, vd Wonder City → Masteri Sky Quarter): chọn "Cao tầng" thì chuyển sang phiếu của khu đó. */
 const nm0 = x => x.name.replace(/\s*\(.*\)/,"");
 const subOf = (p,k) => { const s=p&&p.subs&&p.subs.find(([kk])=>kk===k); return s?P.find(x=>x.id===s[1]):null; };
+let pickPart=false;
+const devName = p => { const pr=PROF[p.id], n=norm(p.name); return pr&&pr.devWord?pr.devWord.replace(/^của /,""):/^(masteri|lumiere)/.test(n)?"Masterise Homes":/vinhomes/.test(n)?"Vinhomes":""; };
 function buildQ1(p,fk){
   const pr=profOf(p), par=p&&p.parent?P.find(x=>x.id===p.parent):null, hiSub=subOf(p,"hi");
   document.querySelectorAll('input[name="kind"],input[name="uh"],input[name="ul"]').forEach(i=>i.checked=false);
+  /* đại đô thị có nhiều dự án bên trong (vd Ocean Park 1: thấp tầng Vinhomes, căn hộ Vinhomes, Masteri, The Senique…):
+     khách chọn "Tất cả" thì hỏi trước muốn xem dự án nào trong khu, không mặc định phiếu thấp tầng */
+  const kids=p&&!fk?P.filter(c=>childOf(c,p)):[];
+  pickPart=kids.length>0;
+  if(pickPart){
+    const KN={hi:"cao tầng",lo:"thấp tầng"}, row=(id,f,b,sm)=>`<span style="display:block;margin:6px 0"><button type="button" class="ulink" data-part="${esc(id)}" data-fk="${f}"><b>${esc(b)}</b></button><small style="margin-left:6px;opacity:.75">${esc(sm)}</small></span>`;
+    $("q1lg").textContent=`1. Chọn dự án trong ${nm0(p)}`;
+    $("kindNote").innerHTML=`${esc(nm0(p))} có ${kids.length+(kindsOf(p).includes("lo")?1:0)} dự án của nhiều chủ đầu tư. Chọn dự án bạn muốn chấm:`
+      +(kindsOf(p).includes("lo")?row(p.id,"lo",`Thấp tầng ${nm0(p)}`,`liền kề, biệt thự, shophouse${devName(p)?", CĐT "+devName(p):""}`):"")
+      +kids.map(c=>row(c.id,"",nm0(c),`${kindsOf(c).map(k=>KN[k]).join(" và ")}${devName(c)?", CĐT "+devName(c):""}`)).join("");
+    $("kindNote").classList.remove("hide"); ["kind","subTower","subLow","subHigh"].forEach(id=>$(id).classList.add("hide"));
+    $("tower").innerHTML=""; qTw=null; ddSync(); return;
+  }
   /* dự án không có hồ sơ riêng: hiện thẳng danh sách loại căn theo loại sản phẩm đã chọn ở trên (Tất cả thì hiện loại dự án có) */
   const ks=p?kindsOf(p):["hi","lo"], show=fk&&ks.includes(fk)?[fk]:ks;
   $("kind").classList.toggle("hide",!!pr); $("kindNote").classList.toggle("hide",!pr&&!hiSub); $("subTower").classList.toggle("hide",!pr);
@@ -1698,6 +1713,7 @@ function buildQ1(p,fk){
       :ptl(`${nm0(p)} chỉ bán căn hộ chung cư (không có thấp tầng). ${pr.zone}. Chọn tòa, rồi chọn loại căn của tòa đó.`)+(other?`<span>${other}</span>`:""));
     $("tower").innerHTML=[...tf.map(k=>[k,pr.towers[k].name,pr.towers[k].short]),...(tAll?[["",hasLo||pr.twWord?"Chưa chọn "+(pr.twWord||"phân khu"):"Chưa chọn tòa",""]]:[])].map(([v,n,s])=>`<label class="opt"><input type="radio" name="tower" value="${esc(v)}"${tf.length===1&&v===tf[0]?" checked":""}><span>${esc(n)}${s?`<small style="margin-left:5px;opacity:.75">, ${esc(s)}</small>`:""}</span></label>`).join("");
   } else $("tower").innerHTML="";
+  if(p&&fk&&P.some(c=>childOf(c,p))){ $("kindNote").insertAdjacentHTML("beforeend",`<span style="display:block;margin-top:6px"><button type="button" class="ulink" data-part="${esc(p.id)}" data-fk="">Xem tất cả dự án trong ${esc(nm0(p))}</button></span>`); $("kindNote").classList.remove("hide"); }
   qTw=pr&&!tAll?tf:null; drawUnits(p,pr&&tf.length===1?tf[0]:"");
   ddSync();
 }
@@ -1755,6 +1771,7 @@ $("lform").addEventListener("submit",e=>{
   const pr=current?profOf(current):null, hold=radio("hold"),
     kind=pr?[KIND[0]]:checked("kind").length?[KIND[2]]:[checked("uh").length?KIND[0]:"",checked("ul").length?KIND[1]:""].filter(Boolean);
   const need=(id,msg)=>{ const dd=$(id).closest("details.dd"); if(dd) dd.open=true; $(id).scrollIntoView({behavior:"smooth",block:"center"}); err.textContent=msg; };
+  if(pickPart) return need("kindNote",`Câu 1: vui lòng chọn dự án trong ${nm0(current)}.`);
   if(!kind.length) return need("q1lg","Câu 1: vui lòng chọn loại căn (hoặc \"Chưa xác định loại căn\").");
   if(pr&&!checked("tower").length) return need("tower",$("towerLabel").textContent==="Chọn phân khu"?"Câu 1: vui lòng chọn phân khu.":"Câu 1: vui lòng chọn tòa (hoặc \"Chưa chọn tòa\").");
   if(kind.includes(KIND[0])&&!checked("uh").length) return need("unitHigh","Câu 1: vui lòng chọn ít nhất một loại căn hộ.");
