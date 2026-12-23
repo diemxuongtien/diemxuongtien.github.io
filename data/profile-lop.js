@@ -1,4 +1,4 @@
-/* Hồ sơ riêng Lumière Orient Pearl (id "lop", Vinhomes Ocean Park 1), cập nhật 22/12/2026.
+/* Hồ sơ riêng Lumière Orient Pearl (id "lop", Vinhomes Ocean Park 1), cập nhật 23/12/2026.
    Tên trước khi mở bán: Lumière Bayfront (phân khu The Bayfront, cụm The Ocean View cạnh Zenpark, Pavilion). CĐT Masterise Homes.
    - Quy mô: trang Masterise phân phối (masterisehomesland.vn, masteriseland.vn): đất khoảng 3,66 ha, mật độ khoảng 18,7%, 2 hầm thông nhau.
      4 tòa 30 tầng; đợt đang bán là The Palma gồm tòa Palma 1, Palma 2; phân khu còn lại (1 tòa căn hộ, 1 tòa thương mại) chưa ra mắt; tòa tiện ích Royal Sail.
@@ -67,7 +67,7 @@ const FACES = [
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.lop = {
  kinds: ["hi"],
- updated: "22/12/2026",
+ updated: "23/12/2026",
  short: "LOP",
  devWord: "của Masterise Homes",
  handed: false,
@@ -229,7 +229,7 @@ window.DXT_PROFILE.lop = {
   ["Masterise phân phối – bảng giá Lumière Orient Pearl (27/10/2025)", "https://masterisehomesland.vn/tin-tuc/bang-gia-lumiere-orient-pearl/"],
   ["Masteriseland – Lumière Orient Pearl", "https://masteriseland.vn/lumiere-orient-pearl/"],
   ["Batdongsan – dự án Vinhomes Ocean Park Gia Lâm (phân khu The Bayfront)", "https://batdongsan.com.vn/du-an-can-ho-chung-cu-gia-lam/vinhomes-ocean-park-gia-lam-pj2766"],
-  ["Batdongsan – bán căn hộ Lumière Orient Pearl (xem 22/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-orient-pearl"]
+  ["Batdongsan – bán căn hộ Lumière Orient Pearl (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-orient-pearl"]
  ]
 };
 })();

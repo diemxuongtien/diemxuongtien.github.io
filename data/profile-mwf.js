@@ -1,7 +1,7 @@
-/* Hồ sơ riêng Masteri Waterfront (id "mwf", Vinhomes Ocean Park 1), cập nhật 22/12/2026.
+/* Hồ sơ riêng Masteri Waterfront (id "mwf", Vinhomes Ocean Park 1), cập nhật 23/12/2026.
    Dự án đã bàn giao (Miami 2023, Hawaii 2024), CĐT đã bán hết: chỉ còn mua lại (căn đã có sổ, hoặc chuyển nhượng HĐMB nếu chưa có sổ).
    - Quy mô, diện tích thông thủy từng loại căn: factsheet Masterise Homes (26/10/2022) và trang chính thức masterisehomes.com/masteri-waterfront.
-   - Giá: tin rao bán lại trên Batdongsan (xem 22/12/2026, khoảng 83 tin không trùng), lấy khoảng giữa phần lớn tin, bỏ tin quá cao hoặc quá thấp.
+   - Giá: tin rao bán lại trên Batdongsan (xem 23/12/2026, khoảng 83 tin không trùng), lấy khoảng giữa phần lớn tin, bỏ tin quá cao hoặc quá thấp.
    - Giá thuê: tin rao cho thuê trên Batdongsan (xem 21/12/2026, 38 tin).
    Số liệu chưa xác thực ghi "khoảng" hoặc "cần xác nhận". Giá là giá rao, không phải giá giao dịch.
    File này sửa mục "mwf" có sẵn trong projects-2.js (không thêm dự án mới). */
@@ -37,7 +37,7 @@ function LV0(){ return ["Lãi vay thả nổi","khoảng 13–16%/năm"]; }
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.mwf = {
  kinds: ["hi"],
- updated: "22/12/2026",
+ updated: "23/12/2026",
  short: "MWF",
  /* gom theo phân khu thay cho tòa: trang ghi "phân khu" ở nút chọn */
  twWord: "phân khu",

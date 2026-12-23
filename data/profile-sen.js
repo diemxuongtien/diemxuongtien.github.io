@@ -1,4 +1,4 @@
-/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 22/12/2026.
+/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 23/12/2026.
    CĐT CapitaLand Development (cùng Nomura Real Estate, Mitsubishi Estate), lô B6-CT02 trong Ocean Park 1. 3 tòa 37 tầng: The Senique I, The Senique II, The Senique Premier; khoảng 2.150 căn.
    - Quy mô, tiến độ: trang chính thức CapitaLand (capitaland.com/sites/theseniquehanoi, tiến độ tới 10/2026), Báo Đầu tư 10/2024.
      Khởi công 10/2024, cất nóc cả 3 tòa 5/2026; CĐT dự kiến bàn giao quý 2/2027 (tòa I, theo trang phân phối), nguồn khác ghi 8/2027.
@@ -48,7 +48,7 @@ if(DEEP){
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.sen = {
  kinds: ["hi"],
- updated: "22/12/2026",
+ updated: "23/12/2026",
  short: "SEN",
  devWord: "của CapitaLand",
  handed: false,

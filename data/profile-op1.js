@@ -1,6 +1,6 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Ocean Park 1 (id "op1"), cập nhật 22/12/2026: chia theo phân khu Ngọc Trai, San Hô, Hải Âu, Sao Biển.
+/* Hồ sơ riêng thấp tầng Vinhomes Ocean Park 1 (id "op1"), cập nhật 23/12/2026: chia theo phân khu Ngọc Trai, San Hô, Hải Âu, Sao Biển.
    Căn hộ chấm ở phiếu riêng op1c (profile-op1c.js, nạp trước file này).
-   - Giá bán, giá thuê: tin rao Batdongsan (biệt thự, liền kề và shophouse Vinhomes Ocean Park; giá bán xem 22/12/2026, giá thuê xem 21/12/2026), đã bỏ tin shop chân đế tòa căn hộ và tin OP2, OP3;
+   - Giá bán, giá thuê: tin rao Batdongsan (biệt thự, liền kề và shophouse Vinhomes Ocean Park; giá bán xem 23/12/2026, giá thuê xem 21/12/2026), đã bỏ tin shop chân đế tòa căn hộ và tin OP2, OP3;
      lấy khoảng giữa (bỏ 15% tin rẻ nhất, 15% tin đắt nhất). Phân khu lấy theo tên ghi trong tin; loại nhà theo tin, không ghi thì theo diện tích đất.
    - Diện tích là diện tích đất ghi trên tin.
    - Không tự ước giá thuê: phân khu, loại nhà nào không có tin cho thuê thì để trống.
@@ -18,7 +18,7 @@ const faces = [["Mặt hồ, công viên", 88, "view đẹp, giữ giá tốt nh
 
 window.DXT_PROFILE.op1 = {
  kinds: ["lo"],
- updated: "22/12/2026",
+ updated: "23/12/2026",
  short: "OP1",
  twWord: "phân khu",
  handed: true,
@@ -54,9 +54,9 @@ window.DXT_PROFILE.op1 = {
    info: "Quanh hồ Ngọc Trai, nhiều biệt thự đơn lập, song lập view hồ; giá cao nhất thấp tầng OP1. Tin rao 12/2026: khoảng 71 tin bán.",
    nice2: "song lập, đơn lập mặt hồ Ngọc Trai",
    units: {
-    "Liền kề": U([70, 71], [18, 20], {k: "ok", note: "7 tin bán 18–20 tỷ (khoảng 71 m² đất). Tin cho thuê liền kề Ngọc Trai chỉ có 2 tin căn 100 m², chưa đủ để dùng."}),
+    "Liền kề": U([70, 71], [18.5, 23], {k: "ok", note: "6 tin bán 18,5–23 tỷ (khoảng 71 m² đất). Tin cho thuê liền kề Ngọc Trai chỉ có 2 tin căn 100 m², chưa đủ để dùng."}),
     "Shophouse": U([70, 82], [19.5, 20], {k: "warn", r: [35, 35], rn: 4, note: "6 tin bán 19,5–20 tỷ; 4 tin cho thuê khoảng 35 triệu."}),
-    "Song lập": U([142, 167], [30, 48], {k: "warn", r: [30, 55], rn: 6, note: "37 tin bán 30–48 tỷ; 6 tin cho thuê 30–55 triệu."}),
+    "Song lập": U([142, 167], [35, 47], {k: "warn", r: [30, 55], rn: 6, note: "25 tin bán 35–47 tỷ; 6 tin cho thuê 30–55 triệu."}),
     "Đơn lập": U([288, 309], [58, 120], {k: "bad", cut: 1, r: [70, 75], rn: 5, note: "21 tin bán 58–120 tỷ, 1 tin cắt lỗ; 5 tin cho thuê 70–75 triệu."})
    },
    faces},
@@ -66,7 +66,7 @@ window.DXT_PROFILE.op1 = {
    units: {
     "Liền kề": U([60, 60], [15, 15], {k: "warn", note: "Chỉ 1 tin bán 15 tỷ (60 m²). Ít tin, cần so thêm."}),
     "Shophouse": U([90, 90], [23, 23], {k: "warn", note: "Chỉ 1 tin bán 23 tỷ (90 m²). Ít tin."}),
-    "Song lập": U([135, 150], [23, 39.5], {k: "ok", note: "30 tin bán 23–39,5 tỷ. Chưa có tin cho thuê song lập San Hô."}),
+    "Song lập": U([135, 150], [23.5, 39], {k: "ok", note: "20 tin bán 23,5–39 tỷ. Chưa có tin cho thuê song lập San Hô."}),
     "Đơn lập": U([285, 285], [90, 90], {k: "bad", note: "3 tin bán khoảng 90 tỷ. Ít tin."})
    },
    faces},
@@ -74,9 +74,9 @@ window.DXT_PROFILE.op1 = {
    info: "Có phố đi bộ, chợ đêm Hải Âu, trục kinh doanh; có cả liền kề TMDV (giá thấp hơn, hỏi rõ thời hạn sở hữu). Tin rao 12/2026: khoảng 48 tin bán.",
    nice2: "liền kề, shophouse trục phố đi bộ Hải Âu",
    units: {
-    "Liền kề": U([70, 100], [8.8, 23.15], {k: "ok", cut: 2, r: [13, 30], rn: 4, note: "12 tin bán 8,8–23,15 tỷ, 2 tin cắt lỗ: căn TMDV 7–8,8 tỷ (hỏi rõ thời hạn sở hữu), nhà phố ở 19–22 tỷ; 4 tin cho thuê 13–30 triệu."}),
-    "Shophouse": U([90, 105], [8.9, 19], {k: "warn", r: [13, 28], rn: 4, note: "9 tin bán 8,9–19 tỷ; 4 tin cho thuê 13–28 triệu."}),
-    "Song lập": U([150, 150], [23, 30], {k: "ok", note: "21 tin bán 23–30 tỷ. Chỉ 1 tin cho thuê, chưa đủ để dùng."}),
+    "Liền kề": U([70, 100], [8, 19], {k: "ok", cut: 0, r: [13, 30], rn: 4, note: "13 tin bán 8–19 tỷ: căn TMDV 7–8,8 tỷ (hỏi rõ thời hạn sở hữu), nhà phố ở 19–22 tỷ; 4 tin cho thuê 13–30 triệu."}),
+    "Shophouse": U([90, 105], [8.9, 19], {k: "warn", cut: 2, r: [13, 28], rn: 4, note: "9 tin bán 8,9–19 tỷ (đợt xem 23/12 chỉ còn 5 tin, 2 tin cắt lỗ); 4 tin cho thuê 13–28 triệu."}),
+    "Song lập": U([150, 150], [22.5, 30], {k: "ok", note: "17 tin bán 22,5–30 tỷ. Chỉ 1 tin cho thuê, chưa đủ để dùng."}),
     "Đơn lập": U([276, 373], [70, 85], {k: "bad", r: [25, 55], rn: 8, note: "9 tin bán 70–85 tỷ (có căn view hồ 24,5 ha); 8 tin cho thuê 25–55 triệu."})
    },
    faces},
@@ -84,7 +84,7 @@ window.DXT_PROFILE.op1 = {
    info: "Nhiều liền kề, song lập giá vừa. Tin rao 12/2026: khoảng 40 tin bán, 15 tin cho thuê.",
    nice2: "liền kề, song lập góc, gần hồ",
    units: {
-    "Liền kề": U([70, 112], [14.5, 22], {k: "ok", cut: 1, r: [25, 30], rn: 4, note: "20 tin bán 14,5–22 tỷ, 1 tin cắt lỗ; 4 tin cho thuê 25–30 triệu."}),
+    "Liền kề": U([70, 112], [16.5, 21.9], {k: "ok", cut: 1, r: [25, 30], rn: 4, note: "17 tin bán 16,5–21,9 tỷ, 1 tin cắt lỗ; 4 tin cho thuê 25–30 triệu."}),
     "Shophouse": U([67.5, 67.5], [14.5, 15], {k: "warn", r: [12, 40], rn: 4, note: "5 tin bán 14,5–15 tỷ; 4 tin cho thuê 12–40 triệu."}),
     "Song lập": U([150, 150], [27, 34], {k: "ok", r: [25, 30], rn: 7, note: "20 tin bán 27–34 tỷ; 7 tin cho thuê 25–30 triệu."})
    },
@@ -150,7 +150,7 @@ window.DXT_PROFILE.op1 = {
  ],
  pick: "Để ở: liền kề hoặc song lập góc, gần hồ ở Sao Biển, San Hô. Kinh doanh: trục phố đi bộ Hải Âu. Ngọc Trai đẹp nhưng giá cao nhất.",
  src: [
-  ["Batdongsan – bán biệt thự, liền kề Vinhomes Ocean Park (xem 22/12/2026)", "https://batdongsan.com.vn/ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-gia-lam"],
+  ["Batdongsan – bán biệt thự, liền kề Vinhomes Ocean Park (xem 23/12/2026)", "https://batdongsan.com.vn/ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-gia-lam"],
   ["Batdongsan – bán shophouse Vinhomes Ocean Park", "https://batdongsan.com.vn/ban-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-gia-lam"],
   ["Batdongsan – cho thuê biệt thự, liền kề Vinhomes Ocean Park", "https://batdongsan.com.vn/cho-thue-nha-biet-thu-lien-ke-vinhomes-ocean-park-gia-lam"],
   ["Batdongsan – cho thuê shophouse Vinhomes Ocean Park", "https://batdongsan.com.vn/cho-thue-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-gia-lam"]

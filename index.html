@@ -1282,7 +1282,7 @@ function finStatus(p,pr,c,ud,label){
   /* hồ sơ có bảng phương án: không đủ cả vốn tự có tối thiểu (vay tối đa) thì báo thẳng, hướng sang dòng nhỏ hơn hoặc dự án khác */
   const PPf=pr&&pr.pay&&pr.pay.plans&&ud&&ud.p?profPlans(pr,ud):null;
   if(PPf&&PPf.O&&!PPf.rec.ok) return "Chưa đủ vốn tự có cho dòng này, kể cả vay tối đa: xem dòng căn nhỏ hơn hoặc dự án khác";
-  return pf?(c.loan==="Không vay"&&!isShort(ud)?"Đạt (trả thẳng đủ tiền)":isShort(ud)?"Chưa đủ tiền trả thẳng: xem phương án vay thêm hoặc căn rẻ hơn":pf[0]>=72?"Đạt về vốn tự có; cần thu nhập đủ trả góp sau bàn giao":pf[0]>=60?"Đủ vốn tự có cho căn rẻ nhất của dòng này, căn giá cao hơn cần thêm vốn":"Chưa đủ vốn tự có cho dòng này")
+  return pf?(c.loan==="Không vay"&&!isShort(ud)?"Đạt (trả thẳng đủ tiền)":isShort(ud)?"Chưa đủ tiền trả thẳng: xem phương án vay thêm hoặc căn rẻ hơn":pf[0]>=72?"Đạt về vốn tự có; cần thu nhập đủ trả góp sau bàn giao":pf[0]>=55?"Đủ vốn tự có cho căn rẻ nhất của dòng này, căn giá cao hơn cần thêm vốn":"Chưa đủ vốn tự có cho dòng này")
     :ud&&ud.p&&isShort(ud)?"Chưa đủ tiền trả thẳng: xem phương án vay thêm hoặc căn rẻ hơn"
     :ud&&ud.p&&BUDMAX[c.budget]<1e8&&ud.p[0]*0.3>BUDMAX[c.budget]*1.05?"Chưa đủ vốn tự có cho dòng này, kể cả khi vay tối đa 70%"
     :c.loan==="Không vay"?"Đạt (không vay)":c.loan==="Dưới 30%"?"Đạt (vay dưới 30%)":c.loan==="30–50%"?"Cần thử lãi suất 13–16%":c.loan==="Trên 50%"?"Cần kiểm tra kỹ (vay trên 50%)":"Chưa xác minh";
@@ -1949,7 +1949,8 @@ if(!CONFIG.ZALO) $("zchat").classList.add("hide");
 ["topcomm","commbtn"].forEach(id=>$(id).href=CONFIG.COMMUNITY);
 $("links").innerHTML=CONFIG.LINKS.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")+`<a href="${esc(CONFIG.COMMUNITY)}" target="_blank" rel="noopener">Cộng đồng Zalo</a>`;
 $("contact").textContent=`Tư vấn: ${CONFIG.ADVISOR}`+(CONFIG.HOTLINE?`, Hotline/Zalo: ${CONFIG.HOTLINE}`:"");
-$("upd1").textContent=UPD;
+/* ngày ở đầu trang: ngày mới nhất trong các hồ sơ dự án, tự đổi theo lần cập nhật hằng ngày */
+$("upd1").textContent=[UPD,...Object.values(PROF).map(x=>x.updated||"")].filter(d=>/^\d{2}\/\d{2}\/\d{4}$/.test(d)).sort((a,b)=>a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join(""))).pop()||UPD;
 
 /* bấm "Tìm dự án": khớp đúng 1 dự án thì chọn luôn, nhiều dự án thì để khách chọn */
 $("sform").addEventListener("submit",e=>{ e.preventDefault(); const q=$("q").value; if(!q.trim()) return; const one=find(q); if(one){ $("q").value=one.name; select(one.name,one); } else showSug(q,true); });

@@ -1,9 +1,9 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 22/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
+/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 23/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
    Căn hộ trong Wonder City là Masteri Sky Quarter (Masterise, phiếu riêng msq). Vinhomes chưa ra mắt cao tầng ở dự án này.
    - Phân khu: trang dự án Batdongsan (2 phân khu Hừng Đông, Bình Minh); Hừng Đông (Wonder Avenue) khu mở, mở bán 10/3/2025, bàn giao theo đợt từ cuối 3/2026;
      Bình Minh (Wonder Bay) khu đóng, mở bán cuối 3/2025, bàn giao theo đợt trong 2026 (duanvinhomes.vn, 10/2026). Sở Xây dựng xác nhận 2.279 căn thấp tầng đủ điều kiện bán.
      Bàn giao thô, hoàn thiện mặt ngoài.
-   - Giá bán, giá thuê: tin rao Batdongsan (xem 22/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
+   - Giá bán, giá thuê: tin rao Batdongsan (xem 23/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
      và tin chuyển nhượng cắt lỗ. Phân khu lấy theo tên ghi trong tin (khoảng 60/165 tin thấp tầng ghi rõ); loại nhà theo tin, không ghi thì theo diện tích đất.
      Lấy khoảng giữa (bỏ 15% tin rẻ nhất, 15% tin đắt nhất).
    - Giá thuê: tin cho thuê hầu hết không ghi phân khu: dùng tin cả khu cùng loại nhà, ghi rõ trong note. Không tự ước theo công thức.
@@ -22,7 +22,7 @@ const LK_R = {r: [7, 18], rn: 8}, SH_R = {r: [8, 20], rn: 6};
 
 PR.vwc = {
  kinds: ["lo"],
- updated: "22/12/2026",
+ updated: "23/12/2026",
  short: "VWC",
  devWord: "của Vinhomes",
  twWord: "phân khu",
@@ -59,7 +59,7 @@ PR.vwc = {
    info: "Wonder Avenue, khu mở, gần Vincom Plaza Đan Phượng; trục Đại lộ Hừng Đông 30 m kinh doanh được. Mở bán 3/2025, bàn giao theo đợt từ cuối 3/2026. Tin rao 12/2026: khoảng 40 tin ghi rõ Hừng Đông, nhiều tin cắt lỗ 3–5,6 tỷ.",
    nice2: "liền kề góc gần Vincom hoặc mặt Đại lộ Hừng Đông 30 m",
    units: {
-    "Liền kề": U([94.6, 136], [14.5, 24], Object.assign({k: "ok", cut: 1, note: "Khoảng 25 tin ghi Hừng Đông: 94,6–136 m² khoảng 14,5–24 tỷ (137–203 tr/m²); có tin 96 m² 12,7 tỷ ghi cắt lỗ 5,6 tỷ, 132 m² 18,8 tỷ ghi giảm 5–7 tỷ. Giá thuê: tin cho thuê không ghi phân khu, dùng tin cả khu: nhà liền kề 88–136 m² thuê nguyên căn 7–18 triệu/tháng (8 tin), thuê từng tầng khoảng 6 triệu."}, LK_R)),
+    "Liền kề": U([94.6, 136], [14.5, 24], Object.assign({k: "ok", cut: 2, note: "Khoảng 25 tin ghi Hừng Đông: 94,6–136 m² khoảng 14,5–24 tỷ (137–203 tr/m²); có tin 96 m² 12,7 tỷ ghi cắt lỗ 5,6 tỷ, 132 m² 18,8 tỷ ghi giảm 5–7 tỷ; tin mới 23/12: 96 m² 14 tỷ, 104 m² 15 tỷ (giá gốc 20,5 tỷ). Giá thuê: tin cho thuê không ghi phân khu, dùng tin cả khu: nhà liền kề 88–136 m² thuê nguyên căn 7–18 triệu/tháng (8 tin), thuê từng tầng khoảng 6 triệu."}, LK_R)),
     "Shophouse": U([88, 128], [13.7, 27], Object.assign({k: "warn", cut: 1, note: "6 tin: 88–128 m² khoảng 13,7–27 tỷ; căn trục Đại lộ Hừng Đông 30 m rao 27 tỷ (tin bán hàng CĐT, ghi chiết khấu tới 13%), nhiều tin cắt lỗ. Giá thuê shophouse cả khu 8–20 triệu/tháng (6 tin); 1 tin Hừng Đông mặt đường 30 m chỉ 5 triệu."}, SH_R)),
     "Song lập": {a: null, k: "warn", t: "Song lập", kh: [80, "Chưa có tin song lập ghi rõ Hừng Đông có giá.", "0 tin rao 12/2026"], note: "Chưa có tin song lập ghi rõ phân khu Hừng Đông."},
     "Đơn lập": {a: null, k: "warn", t: "Đơn lập", kh: [84, "Chưa có tin đơn lập Hừng Đông đáng tin (chỉ 1 tin quảng cáo chiết khấu 51%).", "0 tin rao đáng tin"], note: "Chưa có tin đơn lập Hừng Đông đáng tin."}
