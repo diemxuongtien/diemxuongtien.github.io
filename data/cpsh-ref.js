@@ -44,12 +44,15 @@ const REF = {
   ["Tòa Sapphire", "khoảng 8.000 đ/m²/tháng"], ["The Beverly, Masteri Centre Point", "khoảng 15.000–20.000 đ/m²/tháng"]]},
  gg: {name: "Vinhomes Global Gate (Cổ Loa)", src: "trang môi giới, chưa phải biểu phí chính thức, chưa VAT", rows: [
   ["Masteri Grand Avenue", "khoảng 20.000 đ/m²/tháng"]]},
+ vgpd: {name: "Vinhomes Green Paradise", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
+ hlx: {name: "Vinhomes Hạ Long Xanh", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
+ oly: {name: "Vinhomes Global Centre", none: "Khu đô thị chưa mở bán, chưa có phí để tham khảo."},
  vwc: {name: "Vinhomes Wonder City", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
  tgc: {name: "The Global City", none: "Trong khu chưa có tòa căn hộ đang vận hành để tham khảo phí."}
 };
 /* dự án nào thuộc khu nào */
 const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", lop:"op1", op2:"op2", lsb:"op2", mgc:"op2", mtq:"op2", loc:"op2", ioc:"op2", op3:"op3", mel:"op3", cto:"op3",
- smc:"smc", mwh:"smc", lev:"smc", isc:"smc", isp:"smc", vic:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", lph:"gg", lep:"gg", tcn:"gg", cos:"gg", vwc:"vwc", msq:"vwc", tgc:"tgc", mpp:"tgc"};
+ smc:"smc", mwh:"smc", lev:"smc", isc:"smc", isp:"smc", vic:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", lph:"gg", lep:"gg", tcn:"gg", cos:"gg", vwc:"vwc", msq:"vwc", vgpd:"vgpd", igp:"vgpd", hlx:"hlx", srb:"hlx", oly:"oly", olc:"oly", tgc:"tgc", mpp:"tgc"};
 const refTxt = id => { const g = REF[GRP[id]]; if(!g) return "";
   if(g.none) return ` ${g.none}`;
   const rows = g.rows.filter(([n]) => !(D.projects.find(p=>p.id===id)||{name:"-"}).name.startsWith(n));
@@ -92,6 +95,7 @@ set("ggcl", {cpshFee: null,
  cpshNote: "Phí quản lý thấp tầng: chưa thấy biểu phí chính thức. " + ASK + refTxt("ggcl")});
 set("vwc", {cpshFee: null,
  cpshNote: "Phí quản lý thấp tầng: chưa công bố biểu phí chính thức. " + ASK + " Wonder City chưa có dự án nào vận hành đủ lâu để tham khảo phí."});
+for(const id of ["vgpd","igp","hlx","srb","oly","olc"]) set(id, {cpshFee: null, cpshNote: ASK + refTxt(id)});
 set("lop", {cpshFee: null,
  cpshNote: "Phí quản lý: chưa công bố biểu phí chính thức (dự án chưa bàn giao). Trang phân phối ghi vận hành bởi Masterise Property Management, miễn phí quản lý 36 tháng đầu theo chính sách bán hàng (đi theo HĐMB). " + ASK + refTxt("lop")});
 set("mwf", {cpshFee: [27400, 27900],
