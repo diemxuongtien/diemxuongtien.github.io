@@ -177,6 +177,7 @@ details.more .st.p{background:color-mix(in srgb,var(--warn) 18%,transparent)}
 .locked .preview{max-height:300px;overflow:hidden;position:relative}
 .locked .preview>*{filter:blur(6px);user-select:none;pointer-events:none}
 .locked .preview::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--card))}
+.asked .preview{display:none}.asked .gate{border-top:0;margin-top:0;padding-top:0}
 .gate{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
 form .f{display:grid;gap:4px;margin-bottom:12px}
 form label.lb,form .lb{font-weight:600;font-size:15px}
@@ -335,7 +336,7 @@ details.crit .cb .full{grid-column:1/-1}
    <div class="sug hide" id="sug" role="listbox" aria-label="Dự án gợi ý"></div>
    <p class="err" id="pickerr" style="min-height:0;margin:0 0 6px"></p>
    <div class="tags"><span class="small">Tìm nhiều nhất:</span> <span id="chips"></span></div>
-   <p class="small upd">Dữ liệu cập nhật ngày <b id="upd1"></b> từ báo cáo CBRE, Savills, Cushman &amp; Wakefield, VNDirect, báo chí và giá rao trên các kênh mua bán lớn. Không thấy dự án của bạn? Cứ nhập tên, Nguyễn Tâm sẽ chấm theo cùng bộ tiêu chí và gửi riêng cho bạn.</p>
+   <p class="small upd">Dữ liệu cập nhật ngày <b id="upd1"></b> từ báo cáo CBRE, Savills, Cushman &amp; Wakefield, VNDirect, báo chí và giá rao trên các kênh mua bán lớn. Không thấy dự án của bạn? Cứ nhập tên và bấm gửi, Nguyễn Tâm sẽ tìm hiểu dự án đó.</p>
   </div>
   <div id="card" class="panel locked" aria-live="polite">
    <div id="altnote" class="altnote" hidden></div>
@@ -1663,6 +1664,7 @@ const projName = () => current?current.name:unknownQ;
 const kindTxt = c => (c.kind||[]).map(k=>k===KIND[0]&&c.tower?k+" – tòa "+c.tower:k);
 const leadPayload = extra => ({...contact,kind:kindTxt(contact||{}),goal:contact?[contact.goal,contact.hold?"giữ "+contact.hold.toLowerCase():""].filter(Boolean).join(", "):"",project:projName(),score:current?total(current):null,searched:searched.join(" | "),...extra});
 
+const sentReq=new Set();  /* tên dự án đã gửi trong lượt này, bấm lại không gửi trùng */
 function select(q,direct,quiet,fk){
   const p=direct||null; current=p; unknownQ=p?"":q.trim(); backTo=null; $("altnote").hidden=true; activeUnit=""; activeTower=""; phSel=""; vtSel={dir:"",pos:"",view:""};
   /* loại sản phẩm lấy theo lựa chọn ở thanh trên cùng (skind), không hỏi lại trong phiếu */
@@ -1674,21 +1676,36 @@ function select(q,direct,quiet,fk){
   contact=null; relock();
   chosen=true; $("pickerr").textContent=""; $("err").textContent="";
   if(p){ renderCard(p); $("gtitle").textContent=`Bạn đã chọn: ${topOf(p).name}`; $("gsub").textContent="Cho chúng tôi biết nhu cầu của bạn để bảng phân tích bám đúng loại sản phẩm, mục đích và khả năng tài chính của bạn."; }
-  else { renderCard(P.find(x=>x.id==="cxl")||P[0]); $("gtitle").textContent=`"${unknownQ}" chưa có trong dữ liệu`; $("gsub").textContent=`Để lại thông tin, ${CONFIG.ADVISOR} sẽ phân tích dự án này theo đúng nhu cầu của bạn và gửi trong 24 giờ.`; }
+  /* dự án chưa có trong dữ liệu: gửi ngay tên dự án cho Nguyễn Tâm, không bắt khách điền form; kèm liên hệ nếu khách đã để lại lần trước */
+  else {
+    renderCard(P.find(x=>x.id==="cxl")||P[0]); const s=saved||{}, k=norm(unknownQ);
+    if(!sentReq.has(k)){ sentReq.add(k); send("request",{project:unknownQ,request:unknownQ,name:s.name||"",phone:s.phone||"",email:s.email||""}); }
+    unlock(); $("gdone").scrollIntoView({behavior:"smooth",block:"center"}); return;
+  }
   if(!quiet) $("card").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function relock(){
   const g=document.querySelector("header.top .wrap.grid"); if($("card").parentNode!==g) g.appendChild($("card"));
-  $("card").classList.add("locked"); $("gate").classList.remove("hide"); $("gdone").classList.add("hide"); $("report").classList.add("hide");
+  $("card").classList.add("locked"); $("card").classList.remove("asked"); $("gate").classList.remove("hide"); $("gdone").classList.add("hide"); $("report").classList.add("hide");
 }
 
 function unlock(){
   if(!current){
-    $("gate").classList.add("hide"); $("gdone").classList.remove("hide");
-    $("gdone").innerHTML=`<h3>Đã nhận yêu cầu</h3><p>${esc(CONFIG.ADVISOR)} sẽ gửi bảng phân tích dự án "${esc(unknownQ)}" trong 24 giờ.${CONFIG.HOTLINE?" Cần gấp, gọi "+esc(CONFIG.HOTLINE)+".":""}</p><div class="cta">${CONFIG.ZALO?`<button class="btn zl" type="button" id="gz">Nhắn Zalo cho ${esc(CONFIG.ADVISOR)}</button>`:""}<button class="btn ghost" type="button" id="gagain">Tìm dự án khác</button></div>`;
+    $("gate").classList.add("hide"); $("gdone").classList.remove("hide"); $("card").classList.add("asked"); const s=saved||{};
+    $("gdone").innerHTML=`<h3>Đã gửi yêu cầu "${esc(unknownQ)}"</h3><p>Dự án này chưa có trong dữ liệu, ${esc(CONFIG.ADVISOR)} sẽ tìm hiểu thêm. Muốn nhận kết quả thì để lại email hoặc số điện thoại.</p><form id="rform" class="hide" novalidate style="margin-top:12px"><div class="two"><div class="f"><label class="lb" for="rphone">Số điện thoại</label><input type="tel" id="rphone" autocomplete="tel" inputmode="tel" value="${esc(s.phone||"")}"></div><div class="f"><label class="lb" for="remail">Email</label><input type="email" id="remail" autocomplete="email" value="${esc(s.email||"")}"></div></div><p class="small" style="margin:0">Chỉ cần một trong hai. Bấm gửi là bạn đồng ý để ${esc(CONFIG.ADVISOR)} dùng thông tin này liên hệ tư vấn.</p><div class="err" id="rerr" role="alert"></div><button class="btn alt" type="submit">Gửi liên hệ</button></form><div class="cta"><button class="btn alt" type="button" id="gleave">Để lại liên hệ</button>${CONFIG.ZALO?`<button class="btn zl" type="button" id="gz">Nhắn Zalo cho ${esc(CONFIG.ADVISOR)}</button>`:""}<button class="btn ghost" type="button" id="gagain">Tìm dự án khác</button></div>`;
     const gz=$("gz"); if(gz) gz.addEventListener("click",()=>openZalo(false));
     $("gagain").addEventListener("click",startOver);
+    $("gleave").addEventListener("click",()=>{ $("rform").classList.remove("hide"); $("gleave").classList.add("hide"); $("rphone").focus(); });
+    $("rform").addEventListener("submit",e=>{
+      e.preventDefault(); const phone=$("rphone").value.replace(/[\s.\-]/g,""), email=$("remail").value.trim(), er=$("rerr"); er.textContent="";
+      if(!phone&&!email) return er.textContent="Vui lòng nhập số điện thoại hoặc email.";
+      if(phone&&!/^(0|\+?84)\d{9}$/.test(phone)){ $("rphone").focus(); return er.textContent="Số điện thoại chưa đúng (10 số)."; }
+      if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("remail").focus(); return er.textContent="Email chưa đúng."; }
+      saved={name:(saved||{}).name||"",email,phone}; store.set("bds_lead",saved);
+      send("request",{project:unknownQ,request:unknownQ,contact:true,...saved});
+      $("rform").innerHTML=`<p><b>Đã nhận liên hệ.</b> ${esc(CONFIG.ADVISOR)} sẽ liên hệ khi có thông tin dự án "${esc(unknownQ)}".</p>`;
+    });
     return;
   }
   $("card").classList.remove("locked"); $("gate").classList.add("hide"); $("critslot").appendChild($("card")); renderCard(current); renderReport(current);
@@ -1714,7 +1731,7 @@ function showSug(q,forceOther){
     const hs=(p.subs||[]).some(([,id])=>(P.find(x=>x.id===id)||{}).hide);
     return (ks.length>1||hs?"cao tầng và thấp tầng":ks.map(k=>KN[k]).join(""))+(par?`, trong ${nm0(par)}`:"")+(p.subs&&!hs?` - cao tầng xem ở ${p.subs.map(([,id])=>nm0(P.find(x=>x.id===id)||{name:id})).join(", ")}`:"");};
   const weak=sg.weak&&list.length>0&&!tws.length;
-  const other=((forceOther||!list.length||qq.length>=3)?`<button type="button" class="other" data-q="${esc(qq)}"><b>Không thấy dự án của bạn? Gửi yêu cầu phân tích "${esc(qq)}"</b><small>${esc(CONFIG.ADVISOR)} phân tích riêng và gửi bạn trong 24 giờ</small></button>`:"");
+  const other=((forceOther||!list.length||qq.length>=3)?`<button type="button" class="other" data-q="${esc(qq)}"><b>Không thấy dự án của bạn? Gửi yêu cầu phân tích "${esc(qq)}"</b><small>Bấm một lần là gửi, không cần điền thông tin</small></button>`:"");
   $("sug").innerHTML=(weak?other:"")+(twHtml?`<div class="sh">Phân khu, tòa khớp với "${esc(qq)}"</div>`+twHtml:"")+(list.length?`<div class="sh">${twHtml?"Hoặc chọn cả dự án":weak?"Hoặc có thể bạn tìm":"Chọn đúng dự án bạn muốn xem"}</div>`+list.map(p=>`<button type="button" role="option" data-id="${p.id}"><b>${esc(p.name)}</b><small>${esc(p.place)}, ${esc(kt(p))}${dev(p)?", CĐT "+esc(dev(p)):""}</small></button>`).join(""):twHtml?"":`<div class="sh">Chưa có dự án ${esc(KN[skind]||"")} khớp với "${esc(qq)}"</div>`)
     +(hid.length?`<button type="button" class="other" data-k=""><b>${hid.length} dự án khớp nhưng không phải ${esc(KN[skind])}: ${esc(hid.slice(0,3).map(nm0).join(", "))}</b><small>Bấm để tìm trong tất cả loại sản phẩm</small></button>`:"")
     +(weak?"":other);
@@ -1917,6 +1934,7 @@ $("lform").addEventListener("submit",e=>{
 /* ===== bảng thông tin khách để gửi Nguyễn Tâm ===== */
 function summary(){
   const c=contact||{};
+  if(!current&&!contact) return `Chào anh ${CONFIG.ADVISOR}, em muốn hỏi về dự án "${unknownQ}" (chưa có trên Điểm Xuống Tiền).`;
   const L=[`Chào anh ${CONFIG.ADVISOR}, em vừa xem bảng chấm điểm trên Điểm Xuống Tiền và muốn được tư vấn.`,
     `- Họ tên: ${c.name||""}`, c.phone?`- SĐT: ${c.phone}`:"", c.email?`- Email: ${c.email}`:"",
     `- Dự án đang xem: ${projName()}${current?` (${total(current)}/100, ${verdict(total(current)).toLowerCase()})`:" (chưa có trong dữ liệu)"}`,
