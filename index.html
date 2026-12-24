@@ -486,6 +486,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-vri.js"></script>
 <script src="data/profile-noido.js"></script>
 <script src="data/profile-hcm.js"></script>
+<script src="data/profile-tinh.js"></script>
 <script src="data/cpsh-ref.js"></script>
 <script src="data/alias-short.js"></script>
 <script>
@@ -1288,7 +1289,9 @@ const HO={
  vdb:[1,"Đã bàn giao"],
  hlx:[0,"Chưa bàn giao; trang môi giới ghi thấp tầng đợt đầu nhận nhà trong 2027, CĐT chưa công bố ngày"], srb:[0,"Chưa mở bán chính thức; dự kiến nhận nhà quý III/2028 theo trang môi giới"],
  oly:[0,"Chưa mở bán; giai đoạn 1 tới quý IV/2030, toàn khu tới 2036, CĐT chưa công bố ngày nhận nhà"], olc:[0,"Chưa mở bán, CĐT chưa công bố ngày nhận nhà"],
- vhvb:[0,"Chưa bàn giao; khởi công 6/2025, đợt đầu dự kiến khoảng cuối 2026–2027 (cần xác nhận)"],
+ vhvb:[0,"Chưa bàn giao; khởi công 6/2025, phân khu Bạch Vân dự kiến từ 1/2027 theo VietNamNet (cần xác nhận)"],
+ rvs:[1,"Đã bàn giao từ 2012, đã có cư dân ổn định"], vtl:[1,"Đã bàn giao, đã có cư dân ổn định"], imhp:[1,"Đã bàn giao từ 9/2018"], vmar:[1,"Đã bàn giao, nhiều tin ghi sẵn sổ đỏ"],
+ vsc:[2,"The Kyoto đã có người ở; K-Park Avenue dự kiến quý I/2027; The Sentosa, The Victoria chưa có mốc rõ (cần xác nhận)"], vscl:[1,"Thấp tầng đã bàn giao từ cuối 2018"],
  vgpd:[0,"Chưa bàn giao; trang đại lý ghi căn xây sẵn đợt đầu xong trong 2027, CĐT chưa công bố ngày"], igp:[0,"Đang nhận booking, chưa mở bán, chưa công bố ngày bàn giao"],
  vgc:[0,"Chưa bàn giao; nguồn ghi đợt đầu quý IV/2026, nguồn khác 2027–2028 (cần xác nhận)"]
 };
@@ -1419,7 +1422,7 @@ function renderReport(p){
     +(pr&&pr.center?tile("📍 Về trung tâm",esc(pr.center.v),esc(pr.center.s)):tile("📍 Về trung tâm",km?`${nf(km.km)} km`:"–",km?`khoảng ${km.min} phút đi xe`:""))
     +(d&&d.r&&wantRent()?tile("🏠 Giá thuê rao",`${rg(d.r)} tr`,"mỗi tháng"+(d.est?", ước tính":"")):"");
   const adv=p.big.replace(/^[^:]+:\s*/,"");
-  $("ctext").innerHTML = ptl(brTxt(`${p.text} Gợi ý chọn dòng: ${/^\p{Lu}{2}/u.test(adv)?adv:adv.charAt(0).toLowerCase()+adv.slice(1)}`));
+  $("ctext").innerHTML = ptl(brTxt(`${p.text} Gợi ý chọn dòng: ${/^\p{Lu}(\p{Lu}|\S*\s+\p{Lu})/u.test(adv)?adv:adv.charAt(0).toLowerCase()+adv.slice(1)}`));
   /* 1. nhận định theo mục đích, thời gian giữ, vốn vay của khách, dùng điểm của dòng đang xem */
   const fit=[], liq=(sc.S.tk||p.s.tk)[0], tang=(sc.S.tang||p.s.tang)[0];
   if(c.goal&&p.fit[c.goal]) fit.push(`<p style="margin:0 0 6px"><b>Mục đích "${esc(c.goal.toLowerCase())}":</b> ${esc(p.fit[c.goal])}</p>`);

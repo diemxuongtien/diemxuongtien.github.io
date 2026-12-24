@@ -218,6 +218,7 @@ const wait = c => ({
 });
 const HD = (t,o) => [76,t+" Tin rao và trang dự án ghi sở hữu lâu dài. Chưa có sổ: xem HĐMB, bảo lãnh ngân hàng.",[["Hình thức","HĐMB với CĐT hoặc chuyển nhượng HĐMB"],["Bàn giao",o]]];
 
+window.DXT_HCM = {wait, payDev};
 /* dự án mới trong khu: thêm vào danh sách trước khi dựng hồ sơ */
 const MPP = get("mpp"); MPP.parent = "tgc"; MPP.tag = "TGC"; get("tgc").tag = "TGC";
 for(const [id,name,alias] of [
