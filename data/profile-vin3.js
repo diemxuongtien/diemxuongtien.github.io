@@ -36,7 +36,7 @@ function payCdt(c){
 const lo = c => Object.assign({
  kinds:["lo"], updated:"23/12/2026", devWord:"của Vinhomes", twWord:"phân khu", handed:false,
  priceDate:"12/2026", priceLbl:"tin rao Batdongsan và bảng giá đại lý 12/2026", payNames:{cn:"giá rao"}, baseKey:"cn", cashKey:"cn", buyWord:"Mua", priceWord:"giá rao",
- nearbyNote:"Giá là giá rao trên Batdongsan (12/2026), đơn giá theo m² đất.", rentNote:"Batdongsan 12/2026", floors:FLO,
+ nearbyNote:"Giá là giá rao trên Batdongsan (12/2026), đơn giá theo m² đất. Quãng đường lái xe theo Google Maps 24/12/2026.", rentNote:"Batdongsan 12/2026", floors:FLO,
  cdt:PR.op1c.cdt, rrRate:PR.op1c.rrRate, cpshFee:null, cpshNote:"",
  cpsh:[60,"Thấp tầng: phí dịch vụ tính theo m² đất, CĐT chưa công bố biểu phí; chi phí lớn là tự hoàn thiện, bảo trì nhà."],
  bigHold:[0,"Căn lớn ở khu mới ít người mua lại, không giữ giá tốt hơn liền kề."],
@@ -77,8 +77,8 @@ PR.vgpd = lo({
   src:"Tin rao Vinhomes Green Paradise trên Batdongsan 12/2026; chính sách từ 19/11/2026 theo trang đại lý"}),
  fin:{loan:0.7, years:25, rates:[4.5,10,13], zeroTxt:"lãi cố định 3–9%/năm theo thời gian chọn, hoặc lãi 0% nhưng cộng vào giá (chỉ khi mua trực tiếp CĐT)", note:"Hết thời gian lãi cố định thì thả nổi: tính trước khoản trả hằng tháng."},
  nearbyArea:"thấp tầng Vinhomes phía Nam", nearby:[
-  {n:"The Global City", at:"Thủ Đức, TP.HCM", km:null, st:"Nhà phố đã bàn giao từ 2024", m:[317,495], p2:null, tip:"Gần trung tâm hơn nhiều, đơn giá cao hơn."},
-  {n:"Vinhomes Green City", at:"Hậu Nghĩa, Tây Ninh (Long An cũ)", km:null, st:"Chưa bàn giao", m:[50,113], p2:null, tip:"Giá mềm hơn, không có biển."}],
+  {n:"The Global City", at:"Thủ Đức, TP.HCM", km:64.2, st:"Nhà phố đã bàn giao từ 2024", m:[317,495], p2:null, tip:"Gần trung tâm hơn nhiều, đơn giá cao hơn."},
+  {n:"Vinhomes Green City", at:"Hậu Nghĩa, Tây Ninh (Long An cũ)", km:112, st:"Chưa bàn giao", m:[50,113], p2:null, tip:"Giá mềm hơn, không có biển."}],
  nbRead:"Đơn giá rao liền kề Green Paradise khoảng 150–200 tr/m² đất (12/2026), thấp hơn The Global City, cao hơn Green City.",
  zone:"Vinhomes Green Paradise rộng 2.870 ha lấn biển, chia 4 khu: Vịnh Tiên (771 ha), Vịnh Ngọc (587 ha), Mũi Danh Vọng (304 ha) và Đảo Mặt Trời (450 ha). Hiện chỉ Vịnh Tiên, Vịnh Ngọc có hàng thấp tầng; Mũi Danh Vọng, Đảo Mặt Trời chưa bán. Tổng quy mô trên 63.600 căn, trong đó khoảng 48.000 căn thấp tầng",
  pm:[150,200], pmCmp:[150,200], pmNote:"đơn giá rao liền kề Green Paradise khoảng 150–200 triệu/m² đất (Batdongsan 12/2026), chưa trừ voucher", pmTxt:"khoảng 150–200 tr/m² đất",
@@ -155,8 +155,8 @@ PR.hlx = lo({
   src:"Tin rao Vinhomes Global Gate Hạ Long trên Batdongsan 12/2026; bảng giá, chính sách từ 19/11/2026 theo trang đại lý"}),
  fin:{loan:0.7, years:25, rates:[4.5,10,13], zeroTxt:"lãi cố định 3–9%/năm theo thời gian chọn, hoặc lãi 0% nhưng cộng vào giá (chỉ khi mua trực tiếp CĐT)", note:"Hết thời gian lãi cố định thì thả nổi: tính trước khoản trả hằng tháng."},
  nearbyArea:"thấp tầng Vinhomes phía Bắc", nearby:[
-  {n:"Vinhomes Ocean Park 2", at:"Văn Giang, Hưng Yên", km:null, st:"Đã bàn giao", m:[110,185], p2:null, tip:"Gần Hà Nội, đã có cư dân."},
-  {n:"Vinhomes Wonder City", at:"Đan Phượng, Hà Nội", km:null, st:"Đã bàn giao từ 3/2026", m:[130,230], p2:null, tip:"Trong Hà Nội, tổng tiền cao hơn."}],
+  {n:"Vinhomes Ocean Park 2", at:"Văn Giang, Hưng Yên", km:124, st:"Đã bàn giao", m:[110,185], p2:null, tip:"Gần Hà Nội, đã có cư dân."},
+  {n:"Vinhomes Wonder City", at:"Đan Phượng, Hà Nội", km:160, st:"Đã bàn giao từ 3/2026", m:[130,230], p2:null, tip:"Trong Hà Nội, tổng tiền cao hơn."}],
  nbRead:"Đơn giá liền kề Hạ Long Xanh khoảng 102–149 tr/m² đất (bảng giá đại lý 12/2026), thấp hơn Ocean Park 2 và Wonder City.",
  zone:"Vinhomes Hạ Long Xanh rộng trên 6.200 ha, quy hoạch 3 vịnh, 6 đảo. Đang bán 2 phân khu thuộc Vịnh Thiên Đường: Thiên Đường Nhiệt Đới 1 (486 căn) và Vịnh Bình Minh 1 (658 căn). Thiên Đường Nhiệt Đới 2–3, Bình Minh 2 (thấp tầng), Hoàng Hôn, Vịnh Lễ Hội, Vịnh Năng Lượng Xanh và 6 đảo chưa bán",
  pm:[102,149], pmCmp:[102,149], pmNote:"đơn giá liền kề Hạ Long Xanh khoảng 102–149 triệu/m² đất (bảng giá đại lý 4/12/2026, gồm VAT)", pmTxt:"khoảng 102–149 tr/m² đất",
@@ -233,9 +233,10 @@ const gc = lo({
  pay:Object.assign(payCdt({coc:"theo luật không quá 5%", hand:36, ttsNote:"CĐT chưa công bố cách trả tiền.", vNote:"CĐT chưa công bố gói vay.", perks:["CĐT chưa công bố chính sách bán hàng"], src:"Chưa có chính sách bán hàng của CĐT (12/2026)"}),{foot:"CĐT chưa mở bán, chưa có giá và lịch đóng tiền."}),
  fin:{loan:0.7, years:25, rates:[8.5,10,13], zeroTxt:"CĐT chưa công bố gói vay", note:"Chờ chính sách chính thức rồi mới tính khoản vay."},
  nearbyArea:"thấp tầng Vinhomes quanh Hà Nội", nearby:[
-  {n:"Thấp tầng Vinhomes Global Gate", at:"Đông Anh, Hà Nội", km:null, st:"Đang bàn giao từ 2025", m:[235,380], p2:null, tip:"Gần trung tâm, đang có hàng."},
-  {n:"Vinhomes Ocean Park 2", at:"Văn Giang, Hưng Yên", km:null, st:"Đã bàn giao", m:[110,185], p2:null, tip:"Bên kia sông Hồng, đã có cư dân."},
-  {n:"Vinhomes Wonder City", at:"Đan Phượng, Hà Nội", km:null, st:"Đã bàn giao từ 3/2026", m:[130,230], p2:null, tip:"Khu mới phía Tây."}],
+  {n:"Thấp tầng Vinhomes Global Gate", at:"Đông Anh, Hà Nội", km:26.6, st:"Đang bàn giao từ 2025", m:[235,380], p2:null, tip:"Gần trung tâm, đang có hàng."},
+  {n:"Vinhomes Ocean Park 2", at:"Văn Giang, Hưng Yên", km:24.7, st:"Đã bàn giao", m:[110,185], p2:null, tip:"Bên kia sông Hồng, đã có cư dân."},
+  {n:"Vinhomes Wonder City", at:"Đan Phượng, Hà Nội", km:29.8, st:"Đã bàn giao từ 3/2026", m:[130,230], p2:null, tip:"Khu mới phía Tây."}],
+ nearbyNote:"Giá là giá rao trên Batdongsan (12/2026), đơn giá theo m² đất. Quãng đường lái xe theo Google Maps 24/12/2026, đo từ khu ga Văn Điển, sát phía Bắc phân khu A; các phân khu khác xa hơn.",
  nbRead:"Global Centre chưa có giá CĐT để so. Các khu Vinhomes quanh Hà Nội đang rao thấp tầng bình quân khoảng 211 tr/m² đất: dùng làm mốc khi CĐT ra giá.",
  zone:"Vinhomes Global Centre (tên cũ Vinhomes Olympic, Global Sportia) rộng khoảng 9.139 ha ở phía Nam Hà Nội, chia 4 phân khu A, B, C, D, quy mô khoảng 1,15 triệu dân. Khởi công 12/2025, toàn khu tới 2036. CĐT chưa mở bán, chưa có bảng giá",
  pm:[0,0], pmCmp:null, pmNote:"chưa có giá CĐT", pmTxt:"chưa có giá CĐT",
@@ -305,7 +306,7 @@ function hi(c){
  if(p) Object.assign(p,base,{q15}); else P.push(Object.assign({},base,{q15}));
  for(const k of ["cl","views","infra","adj"]) if(DEEP[k]&&DEEP[k][c.parent]) DEEP[k][c.id] = DEEP[k][c.parent];
  for(const a of Object.values(DEEP.city||{})) if(a.includes(c.parent)&&!a.includes(c.id)) a.push(c.id);
- const pay = clone(PA.pay);
+ const pay = clone((PR[c.payFrom]||PA).pay);
  pay.plans.tts.name = "Trả thẳng (dự kiến)"; pay.plans.v70.name = "Vay ngân hàng 70% (dự kiến)";
  pay.plans.tts.steps = [[0.05,"Đặt cọc theo luật không quá 5%"],[0.95,"Ký HĐMB và đóng theo tiến độ CĐT công bố"]]; pay.plans.v70.steps = [[0.05,"Đặt cọc theo luật không quá 5%"],[0.25,"Ký HĐMB: bạn đóng thêm khoảng 25%"],[0.70,"Ngân hàng giải ngân 70%",1]];
  pay.steps = clone(pay.plans.tts.steps); pay.hand = c.hand; pay.cap = 0.085;
@@ -314,9 +315,9 @@ function hi(c){
  pay.foot = "Giá là giá dự kiến môi giới đưa ra, có thể đổi khi mở bán. Vay ngân hàng 70%: giả định lãi 8,5%/năm 24 tháng đầu, sau đó thả nổi.";
  pay.src = `Tin rao và trang môi giới ${c.name} (12/2026)`;
  const pr = Object.assign(clone(PA), {
-  kinds:["hi"], short:c.short, devWord:c.dev, twWord:c.tw, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote, hoTxt:c.hoTxt, notSale:c.notSale, priceLbl:"giá dự kiến theo tin rao, trang môi giới 12/2026", priceWord:"giá dự kiến", nsLbl:"Giá dự kiến môi giới đưa ra", payNames:{cn:"giá dự kiến"},
+  kinds:["hi"], handed:false, short:c.short, devWord:c.dev, twWord:c.tw, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote, hoTxt:c.hoTxt, notSale:c.notSale, priceLbl:"giá dự kiến theo tin rao, trang môi giới 12/2026", priceWord:"giá dự kiến", nsLbl:"Giá dự kiến môi giới đưa ra", payNames:{cn:"giá dự kiến"},
   resale:c.resale, altTxt:c.alt, pay, fin:{loan:0.7, years:25, rates:[8.5,10,13], zeroTxt:"CĐT chưa công bố gói hỗ trợ lãi", note:"Chờ chính sách chính thức rồi mới tính khoản vay."},
-  nearbyArea:c.nbArea, nearby:c.nearby, nearbyNote:"Giá là giá rao trên Batdongsan (12/2026).", nbRead:c.nbRead, zone:c.zone, pm:c.pm, pmCmp:c.pm[1]?c.pm:null, pmNote:c.pmNote, pmTxt:c.pm[1]?`khoảng ${c.pm[0]}–${c.pm[1]} tr/m²`:"chưa có giá CĐT", giaMets:c.giaMets,
+  nearbyArea:c.nbArea, nearby:c.nearby, nearbyNote:"Giá là giá rao trên Batdongsan (12/2026)."+(c.kmNote||(c.nearby.some(x=>x.km!=null)?" Quãng đường lái xe theo Google Maps 24/12/2026.":"")), nbRead:c.nbRead, zone:c.zone, pm:c.pm, pmCmp:c.pm[1]?c.pm:null, pmNote:c.pmNote, pmTxt:c.pm[1]?`khoảng ${c.pm[0]}–${c.pm[1]} tr/m²`:"chưa có giá CĐT", giaMets:c.giaMets,
   towers:c.towers, facesNote:"Chưa có mặt bằng căn chính thức; xem bản vẽ khi CĐT mở bán.", floors:PR.lsb?PR.lsb.floors:PR.lop.floors,
   phap:c.phap, gate:c.gate, phapBadge:c.badge, cdt:c.cdt, xd:c.xd, noi:c.noi, cd:c.cd, lapnay:[24,"Chưa mở bán, chưa bàn giao nên chưa ở được."],
   cpsh:[60,"Căn hộ: phí quản lý tính theo m² thông thủy, CĐT chưa công bố biểu phí."], gia:c.gia, giaBig:"", tk:c.tk,
@@ -332,7 +333,7 @@ const HOI = ["Chưa mở bán: phiếu giữ chỗ phải ghi rõ hoàn tiền k
 hi({id:"igp", parent:"vgpd", name:"Imperia Green Paradise", short:"IGP", place:"Vịnh Ngọc, Cần Giờ, TP.HCM", dev:"của MIK Group", tw:"đợt", alias:["imperia green paradise","imperia can gio","mik can gio","igp"], hand:30,
  ho:"chưa công bố", hoShort:"đang nhận booking", hoTxt:"Đang nhận booking, chưa mở bán", hoNote:"MIK đang nhận booking, chưa mở bán, chưa công bố ngày bàn giao.", notSale:"MIK đang nhận booking, chưa mở bán nên chưa có căn để ký; giá là dự kiến",
  resale:"Dự án chưa mở bán: giá đang rao là giá dự kiến, chưa có HĐMB để ký.", alt:"liền kề Vịnh Ngọc cùng khu nếu đủ vốn, hoặc căn hộ Vinhomes Grand Park đã có cư dân",
- nbArea:"căn hộ khu Đông, Nam TP.HCM", nearby:[{n:"Vinhomes Grand Park", at:"Thủ Đức, TP.HCM", km:null, st:"Đã bàn giao", m:[40,80], p2:null, tip:"Ở được ngay, đã đông dân."}], nbRead:"Giá dự kiến Imperia Green Paradise 48–64 tr/m² ngang khoảng giá rao Vinhomes Grand Park (40–80 tr/m²) dù ở xa trung tâm hơn nhiều.",
+ nbArea:"căn hộ khu Đông, Nam TP.HCM", nearby:[{n:"Vinhomes Grand Park", at:"Thủ Đức, TP.HCM", km:71.1, st:"Đã bàn giao", m:[40,80], p2:null, tip:"Ở được ngay, đã đông dân."}], nbRead:"Giá dự kiến Imperia Green Paradise 48–64 tr/m² ngang khoảng giá rao Vinhomes Grand Park (40–80 tr/m²) dù ở xa trung tâm hơn nhiều.",
  zone:"Imperia Green Paradise (MIK Group) nằm ở Vịnh Ngọc, Vinhomes Green Paradise: quỹ đất khoảng 103 ha, 50 ha làm cao tầng, khoảng 25.000 căn, giai đoạn 1 khoảng 5.000 căn. Đang nhận booking, chưa mở bán",
  pm:[48,64], pmNote:"giá dự kiến khoảng 48–64 triệu/m² theo trang môi giới", giaMets:[["Giá dự kiến","khoảng 48–64 tr/m²"],["Batdongsan tham khảo (9/2026)","khoảng 57,6–73,9 tr/m²"],["Vinhomes Grand Park (rao)","khoảng 40–80 tr/m²"]],
  towers:{G1:{name:"Giai đoạn 1", per:0, short:"khoảng 5.000 căn, đang nhận booking", info:"Giai đoạn 1 khoảng 5.000 căn, chưa công bố tên tòa, mặt bằng.", nice2:"2PN 51–60 m² nhìn biển hồ, tầng trung", faces:HF, units:{
@@ -387,8 +388,8 @@ hi({id:"srb", parent:"hlx", name:"The Sunrise Bay", short:"SRB", place:"Vịnh B
 /* Căn hộ Vinhomes Global Centre: phiếu ẩn, câu 1 liệt kê thẳng 4 phân khu */
 hi({id:"olc", parent:"oly", hide:true, name:"Căn hộ Vinhomes Global Centre", short:"Global Centre", place:"Thanh Trì, Thường Tín, Thanh Oai, Hà Nội", dev:"của Vinhomes", tw:"phân khu", alias:["can ho global centre","can ho olympic","chung cu olympic","chung cu global centre"], hand:36,
  ho:"chưa công bố", hoShort:"CĐT chưa mở bán", hoTxt:gc.hoTxt, hoNote:gc.handoverNote, notSale:GC_NS, resale:gc.resale, alt:"căn hộ Vinhomes, Masterise đang bán ở khu khác",
- nbArea:"căn hộ trong các đại đô thị quanh Hà Nội", nearby:[{n:"Vinhomes Ocean Park 1", at:"Gia Lâm, Hà Nội", km:null, st:"Đã bàn giao", m:[47,73], p2:null, tip:"Đã đông dân, ở được ngay."},{n:"Masteri Grand Avenue", at:"Đông Anh, Hà Nội", km:null, st:"Chưa bàn giao", m:[92,122], p2:[5.5,6.9], tip:"Gần trung tâm hơn."}],
- nbRead:"Global Centre chưa có giá CĐT để so. Dùng giá rao các khu trên làm mốc khi CĐT ra giá.", zone:gc.zone, pm:[0,0], pmNote:"chưa có giá CĐT", giaMets:[["Giá CĐT","chưa công bố"],["Căn hộ Ocean Park 1 (rao)","khoảng 47–73 tr/m²"]],
+ nbArea:"căn hộ trong các đại đô thị quanh Hà Nội", nearby:[{n:"Vinhomes Ocean Park 1", at:"Gia Lâm, Hà Nội", km:18.7, st:"Đã bàn giao", m:[47,73], p2:null, tip:"Đã đông dân, ở được ngay."},{n:"Masteri Grand Avenue", at:"Đông Anh, Hà Nội", km:26.6, st:"Chưa bàn giao", m:[92,122], p2:[5.5,6.9], tip:"Gần trung tâm hơn."}],
+ kmNote:" Quãng đường lái xe theo Google Maps 24/12/2026, đo từ khu ga Văn Điển, sát phía Bắc phân khu A; các phân khu khác xa hơn.", nbRead:"Global Centre chưa có giá CĐT để so. Dùng giá rao các khu trên làm mốc khi CĐT ra giá.", zone:gc.zone, pm:[0,0], pmNote:"chưa có giá CĐT", giaMets:[["Giá CĐT","chưa công bố"],["Căn hộ Ocean Park 1 (rao)","khoảng 47–73 tr/m²"]],
  towers:gcTowers(false,()=>Object.fromEntries([["Studio","Studio"],["1BR","1PN"],["1BR+","1PN+"],["2BR","2PN"],["3BR","3PN"]].map(([k,t])=>[k,NO(t,GC_W(t),24)])),GC_FACES),
  phap:gc.phap, gate:gc.gate, badge:gc.phapBadge, cdt:PR.op1c.cdt, xd:gc.xd, noi:gc.noi, cd:gc.cd, gia:gc.gia, tk:gc.tk, khan:gc.khanTxt, nice2:"2PN phân khu A gần ga Ngọc Hồi, tầng trung", tang:gc.tang, rr:gc.rr,
  buy:[["warn","2BR phân khu A gần ga Ngọc Hồi: gần nội đô nhất, chờ bảng giá CĐT."],["warn","Studio, 1BR: căn nhỏ thường ra rất nhiều hàng, chờ bảng giá CĐT."]],
@@ -396,4 +397,5 @@ hi({id:"olc", parent:"oly", hide:true, name:"Căn hộ Vinhomes Global Centre", 
  s:get("oly").s, big:"CÂN NHẮC: chưa mở bán, chưa có giá CĐT; theo dõi 2PN phân khu A.", text:"Căn hộ trong đại đô thị thể thao phía Nam Hà Nội, tập trung nhiều nhất ở phân khu A quanh ga Ngọc Hồi. CĐT chưa mở bán, chưa có bảng giá.",
  fit:get("oly").fit, comp:[["Vinhomes Ocean Park 1","Chung cư","47–73 tr/m² sàn","tk","Đã đông dân, ở được ngay.","Gia Lâm, Hà Nội"]],
  u:{sale:0,rentN:0,units:{"Studio":{k:"warn"},"1PN":{k:"warn"},"2PN":{k:"warn"}}}});
+window.DXT_VIN3 = {U,NO,fit,lo,hi,S7,HOI,BDS,FLO};   /* dùng chung cho profile-vri.js */
 })();

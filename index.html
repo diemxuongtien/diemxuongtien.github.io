@@ -483,6 +483,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-smc.js"></script>
 <script src="data/profile-ocp23.js"></script>
 <script src="data/profile-vin3.js"></script>
+<script src="data/profile-vri.js"></script>
 <script src="data/cpsh-ref.js"></script>
 <script src="data/alias-short.js"></script>
 <script>
@@ -1269,7 +1270,7 @@ const HO={
  op2:[1,"Đã bàn giao từ 9/2022, 8 phân khu 2022–2024; Đảo Dừa hỏi rõ từng căn"],
  op3:[2,"Đã bàn giao phần lớn từ 10/2023; Đảo Ngọc bán đợt cuối, The Fullton đợt 1 dự kiến quý IV/2026 (cần xác nhận)"],
  ggcl:[2,"Thấp tầng bàn giao theo đợt từ 2025 (Tinh Hoa, Thịnh Vượng, Cát Tường), đã có cư dân; hỏi CĐT tình trạng sổ từng căn"],
- vri:[2,"Đang bàn giao theo phân khu"],
+ vri:[2,"Đang bàn giao theo phân khu: Tài Lộc hầu hết đã xong, Đảo Vua, Miyabi, Hoàng Gia một phần"], iri:[0,"Đang nhận booking, chưa đủ điều kiện bán, MIK chưa công bố ngày bàn giao"], smcl:[1,"Đã bàn giao; hỏi sổ từng căn"],
  vwc:[1,"Đã bàn giao từ 3–4/2026, cư dân còn thưa"],
  vdb:[1,"Đã bàn giao"],
  hlx:[0,"Chưa bàn giao; trang môi giới ghi thấp tầng đợt đầu nhận nhà trong 2027, CĐT chưa công bố ngày"], srb:[0,"Chưa mở bán chính thức; dự kiến nhận nhà quý III/2028 theo trang môi giới"],
@@ -1298,7 +1299,7 @@ function finStatus(p,pr,c,ud,label){
 }
 const ICON={phap:"⚖️",cdt:"🏢",von:"💳",vitri:"📍",cong:"📐",vtcan:"🧭",noi:"🏊",ngoai:"🏙️",xd:"🏗️",cd:"👥",lapnay:"🏘️",laptl:"🏘️",gia:"💰",cpsh:"🚗",tk:"🔄",rr:"🛡️",chuky:"⏳",tang:"📈",khanda:"💎",khancan:"💎",thue:"🏠",qh:"🛣️",kd:"🏪",giugia:"🔒"};
 /* mua để ở: bỏ mọi câu, vế câu nói về cho thuê trong phần chữ viết chung của dự án (phiếu, kết luận, rủi ro) */
-const RENTW = /cho thuê|giá thuê|tiền thuê|người thuê|khách thuê|dễ thuê|thuê lại|thị trường thuê|thuê nhanh|thuê tốt|lợi suất|dòng tiền thuê|mua để thuê/i;
+const RENTW = /cho thuê|giá thuê|tiền thuê|người thuê|khách thuê|dễ thuê|thuê lại|thị trường thuê|thuê nhanh|thuê tốt|lợi suất|dòng tiền thuê|mua để thuê|hợp đồng thuê|tin thuê|thuê thật/i;
 function noRent(s){
   s=s.replace(/ (?:và|hoặc|hay) cho thuê(?: ngay)?(?=[,.;:)]|$| được)/gi,"").replace(/cho thuê (?:và|hoặc|hay) (?=\S)/gi,"").replace(/, cho thuê(?=[,.;:)]|$)/gi,"")
     .replace(/((?:cho thuê|giá thuê|tiền thuê)[^,.;:()]*)\([^()]*\)/gi,"$1").replace(/(^|[.;:]\s+)lợi suất[^.;]*?\d(?:PN|BR)\+?, ?\d(?:PN|BR)[^.;]*/gi,"$1");
@@ -1471,6 +1472,9 @@ function renderReport(p){
   if(pr&&d&&d.p&&hg(p)){ const k0=hg(p).km;
     near=P.filter(q=>q.id!==p.id&&reg(q)===reg(p)&&!alt.some(o=>o.q.id===q.id)&&(DEEP.cl[q.id]===cl0||(hg(q)&&hg(q).km<=k0+1))).map(q=>{const x=unitData(q,L).d;return x&&x.p&&!x.proxy&&mid(x.p)<P0?{q,x,m:mid(x.p),near:true}:null}).filter(Boolean)
       .map(o=>Object.assign(o,{s:scoresOf(o.q,L).t})).sort((a,b)=>b.s-a.s).slice(0,3); }
+  /* không tìm được căn rẻ hơn của Masterise hay cùng khu vực: xét mọi dự án cùng thành phố, tránh báo nhầm là không có */
+  if(pr&&d&&d.p&&!alt.length&&(!near.length||pr.nearby)) alt=P.filter(q=>q.id!==p.id&&reg(q)===reg(p)).map(q=>{const x=unitData(q,L).d;return x&&x.p&&!x.proxy&&mid(x.p)<P0?{q,x,m:mid(x.p),near:false,fit:true}:null}).filter(Boolean)
+      .map(o=>Object.assign(o,{s:scoresOf(o.q,L).t})).sort((a,b)=>b.s-a.s).slice(0,3);
   /* khách thiếu nhiều tiền so với dòng đang xem: gợi ý dự án Masterise ở vị trí khác có dòng căn vừa số tiền (mọi dòng căn, cả 2 thành phố, ưu tiên cùng thành phố) */
   let fitH="";
   const ownF=BUDMAX[c.budget];
@@ -1846,7 +1850,7 @@ function buildQ1(p,fk){
     /* phân khu thấp tầng của dự án khác cùng đại đô thị (vd River, Park Quarter của Masteri Sky Quarter trong Wonder City): chọn là chuyển sang phiếu đó */
     const lk=fk!=="hi"?(pr.linkTw||[]).filter(([id,t])=>PROF[id]&&PROF[id].towers[t]&&P.some(x=>x.id===id)):[];
     if(hiSub){ if(other) $("kindNote").insertAdjacentHTML("beforeend",`<span>${other}</span>`); }
-    else $("kindNote").innerHTML=(par?ptl(`${nm0(p)} là khu căn hộ ${pr.devWord||"của Masterise"} trong đại đô thị ${nm0(par)}. ${pr.zone}.`)+(other?`<span>${other}</span>`:"")
+    else $("kindNote").innerHTML=(par?ptl(`${nm0(p)} là ${tk.every(k=>pr.towers[k].lo)?"khu thấp tầng":"khu căn hộ"} ${pr.devWord||"của Masterise"} trong đại đô thị ${nm0(par)}. ${pr.zone}.`)+(other?`<span>${other}</span>`:"")
       :ptl(`${p.id==="smc"?"Phiếu này chấm căn hộ do Vinhomes phát triển trong Smart City":tk.every(k=>pr.towers[k].lo)?"Phiếu này chấm khu thấp tầng của "+nm0(p):hasLo?"Phiếu này chấm cả căn hộ và thấp tầng của "+nm0(p):nm0(p)+" chỉ bán căn hộ chung cư (không có thấp tầng)"}. ${pr.zone}. Chọn ${pr.twWord||"tòa"}, rồi chọn ${tf.every(k=>pr.towers[k].lo)?"loại nhà":"loại căn"} của ${pr.twWord||"tòa"} đó.`)+(other?`<span>${other}</span>`:""));
     $("tower").innerHTML=[...tf.map(k=>{const x=pr.towers[k], lo=x.lo&&fk==="hi"&&!/thấp tầng/i.test(x.name); return [k,x.name+(lo?" (thấp tầng)":""),x.short];}),...lk.map(([id,t])=>["@"+id+"|"+t,PROF[id].towers[t].name.replace(/\s*\(thấp tầng\)/i,"")+" - "+nm0(P.find(x=>x.id===id)),PROF[id].towers[t].short]),...(tAll?[["",hasLo||pr.twWord?"Chưa chọn "+(pr.twWord||"phân khu"):"Chưa chọn tòa",""]]:[])].map(([v,n,s])=>`<label class="opt"><input type="radio" name="tower" value="${esc(v)}"${tf.length===1&&v===tf[0]?" checked":""}><span>${esc(n)}${s?`<small style="margin-left:5px;opacity:.75">, ${esc(s)}</small>`:""}</span></label>`).join("");
   } else { $("tower").innerHTML=""; if(!hiSub) $("kindNote").innerHTML=""; }

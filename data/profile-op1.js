@@ -10,7 +10,7 @@ const OC = window.DXT_PROFILE && window.DXT_PROFILE.op1c;
 if(!OC) return;
 const U = (a,cn,o) => Object.assign({a, g:{cn}}, o||{});
 const pay = JSON.parse(JSON.stringify(OC.pay));
-pay.perks = ["Không có ưu đãi CĐT: hỏi bên bán phần hoàn thiện, nội thất, hợp đồng thuê đang có"];
+pay.perks = ["Không có ưu đãi CĐT: hỏi bên bán phần hoàn thiện, nội thất. Căn đang có khách: xem hợp đồng thuê"];
 pay.foot = "Giá là giá rao bán lại (Batdongsan 12/2026), chưa phải giá giao dịch. Vay ngân hàng 70%: giả định lãi 8,5%/năm 24 tháng đầu kể từ giải ngân, sau đó thả nổi; nhận nhà ngay.";
 pay.src = "Tin rao bán lại biệt thự, liền kề, shophouse Vinhomes Ocean Park 1 trên Batdongsan 12/2026 (giá rao); lãi ưu đãi thị trường 12/2026 theo Dân Việt";
 pay.selfTxt = "Bạn tự vay ngân hàng phần còn thiếu, ngân hàng giải ngân khi công chứng sang tên, thế chấp sổ đỏ. Bên bán đang vay thì phải tất toán trước.";
