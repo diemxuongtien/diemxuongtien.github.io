@@ -113,7 +113,7 @@ own("vtl", {name:"Vinhomes Thăng Long", noi:"phía Tây Hà Nội", area:"thấ
 const F_I = [["Hồ, công viên trung tâm",90,"đẹp, giữ giá tốt nhất"],["Quảng trường, khu thương mại",82,"dễ kinh doanh, ồn hơn"],["Đường nội khu",74,"yên tĩnh, giá mềm hơn"]];
 const I_SL = "7 tin song lập 144–164 m² ở The Venice, The Manhattan: phần lớn 18–21,95 tỷ (119–152 tr/m² đất), rẻ nhất 17,2 tỷ. 2 tin cho thuê nguyên căn 144 m²: 35 và 60 triệu.";
 own("imhp", {name:"Vinhomes Imperia Hải Phòng", noi:"Hải Phòng", area:"thấp tầng Vinhomes ở Hải Phòng", alias:["the venice","the monaco","the paris","the manhattan","vinhomes thuong ly","vin thuong ly"],
- pr:Object.assign({short:"Imperia Hải Phòng", chuky:CHU("Giá rao Vinhomes Imperia giảm khoảng 13,2% trong 12 tháng (Batdongsan, xem 08/12/2026)."), altTxt:"liền kề Vinhomes Marina cách 8,4 km nếu cần tổng tiền dưới 13 tỷ", handover:"đã bàn giao từ 9/2018", handoverShort:"khởi công 3/2017",
+ pr:Object.assign({short:"Imperia Hải Phòng", chuky:CHU("Giá rao Vinhomes Imperia giảm khoảng 13,2% trong 12 tháng (Batdongsan, xem 08/12/2026)."), altTxt:"liền kề Vinhomes Marina cách 8,4 km nếu cần tổng tiền dưới 13 tỷ", handover:"đã bàn giao từ 9/2018", handoverShort:"khởi công 3/2016 (nguồn khác ghi 3/2017)",
  nearby:[{km:8.4,...NB.vmar},{km:11.8,...NB.vri}],
  nbRead:"Đơn giá rao Imperia khoảng 119–179 tr/m² đất, cao nhất nhóm Vinhomes Hải Phòng vì gần trung tâm cũ.",
  zone:"Khoảng 78,5 ha bên sông Cấm, mật độ xây 34,6%, khoảng 1.480 căn thấp tầng trong 4 phân khu The Venice, The Manhattan, The Paris, The Monaco. CĐT đã bán hết, chỉ còn mua lại",

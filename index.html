@@ -88,6 +88,22 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .altnote{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0c987;font-size:.95em;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .altnote[hidden]{display:none}
 .sumbox{background:#f3f8ef;border:1px solid #cfe3c2;border-radius:10px;padding:10px 12px}
+.pinfo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;font-size:15px}
+.pinfo dt,.pinfo dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+.pinfo{margin-bottom:12px}.pinfo dt{font-weight:700;white-space:nowrap;padding-right:14px}
+.pinfo dt:last-of-type,.pinfo dd:last-of-type{border-bottom:0}
+.pinfo .lead{margin:0 0 10px;font-size:16px;line-height:1.55}
+.pinfo h5{margin:16px 0 4px;font-size:15px;color:var(--brand,inherit)}
+.pst{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.pst div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+@media(max-width:600px){.pst{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pst div{padding:6px 7px}.pst small{font-size:12px!important}.pst b{font-size:14px!important}}
+.pst small{display:block;color:var(--mute);font-size:13px}.pst b{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.pml{margin:0;padding:0 0 0 4px;list-style:none}.pml li{position:relative;padding:0 0 10px 20px}
+.pml li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--line);border:2px solid var(--mute);box-sizing:border-box}
+.pml li:not(.last)::after{content:"";position:absolute;left:4px;top:18px;bottom:-5px;width:1px;background:var(--mute)}
+.pml li.last{padding-bottom:0}.pinfo details{margin-top:8px}
+@media(max-width:600px){.pinfo dt{padding-right:8px}.pinfo dl{font-size:14.5px}}
+.pinfo dl{margin-top:8px}.pinfo .pml{margin-top:8px}
 /* A: thẻ kết luận */
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .hero .dial{width:120px;height:120px}
@@ -488,6 +504,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-hcm.js"></script>
 <script src="data/profile-tinh.js"></script>
 <script src="data/cpsh-ref.js"></script>
+<script src="data/tongquan.js"></script>
 <script src="data/alias-short.js"></script>
 <script>
 {
@@ -663,7 +680,7 @@ function profRaw(p,pr,label){
   /* giá thuê rao theo từng tòa, phân khu (r trên dòng căn, tin rao thật đúng dòng): thay cho giá thuê chung của dự án */
   const xq=xs.filter(([,x])=>x.r);
   if(xq.length){ base.d.r=[Math.min(...xq.map(([,x])=>x.r[0])),Math.max(...xq.map(([,x])=>x.r[1]))];
-    base.d.rref=`giá rao cho thuê ${label} ${xq.every(([,x])=>x.rAll)?`cả ${xq[0][1].rAll} (${xq[0][1].rn} tin)`:xq.filter(([,x])=>!x.rAll||xq.length===1).map(([k,x])=>pr.towers[k].name+(x.rn?` (${x.rn} tin)`:"")).join(", ")+(xq.some(([,x])=>x.rAll)?`, cả ${xq.find(([,x])=>x.rAll)[1].rAll} (${xq.find(([,x])=>x.rAll)[1].rn} tin)`:"")}, ${pr.rentNote||"Batdongsan"}`; }
+    base.d.rref=`giá rao cho thuê ${label} ${xq.every(([,x])=>x.rAll)?`cả ${xq[0][1].rAll} (${xq[0][1].rn} tin)`:xq.length>1&&new Set(xq.map(([k,x])=>noteKey(k,x))).size===1?`cả dự án${xq[0][1].rn?` (${xq[0][1].rn} tin)`:""}`:xq.filter(([,x])=>!x.rAll||xq.length===1).map(([k,x])=>pr.towers[k].name+(x.rn?` (${x.rn} tin)`:"")).join(", ")+(xq.some(([,x])=>x.rAll)?`, cả ${xq.find(([,x])=>x.rAll)[1].rAll} (${xq.find(([,x])=>x.rAll)[1].rn} tin)`:"")}, ${pr.rentNote||"Batdongsan"}`; }
   /* có bảng giá theo dòng căn: khách vay thì lấy giá phương án vay hỗ trợ lãi suất, không vay thì giá tiến độ chuẩn; ghi đủ 3 phương án */
   const xg=xs.filter(([,x])=>x.g);
   if(xg.length&&pr.payNames){
@@ -1089,14 +1106,17 @@ const colorOf = t => t>=VTH.sel?"var(--ok)":t>=VTH.cons?"var(--brown)":t>=40?"va
 const vColor = t => t>=VTH.sel?"var(--ok)":t>=VTH.cons?"var(--brown)":"var(--bad)";
 /* tín hiệu dòng căn: hàng CĐT còn nhiều hay ít (bảng hàng Salepro ghi trong note: "còn khoảng X/Y căn"), số tin cắt lỗ (x.cut, Batdongsan) */
 const SUP_MANY = 25, SUP_FEW = 15, CUT_MANY = 3;
+/* tin rao đếm chung cả dự án được ghi lặp lại ở từng tòa (ghi chú giống nhau hoặc có chữ "cả dự án"): chỉ tính một lần, không cộng theo số tòa */
+const noteKey = (k,x) => /cả dự án/.test(x.note||"")?"*":(x.note||k);
 function lineSig(p,label){
   const pr=profOf(p); if(!pr) return null;
-  let left=null, tot=0, cut=null;
-  (profUnits(pr,towerOf(p))[label]||[]).forEach(([,x])=>{
+  let left=null, tot=0, cut=null; const cuts={}, seenL=new Set();
+  (profUnits(pr,towerOf(p))[label]||[]).forEach(([k,x])=>{
     const seg=String(x.note||"").split("Salepro")[1]||"", m=seg.match(/còn (?:khoảng )?(\d+)/), l=x.left!=null?x.left:m?+m[1]:/bán hết/.test(seg)?0:null;
-    if(l!=null){ left=(left||0)+l; tot+=x.tot||0; }
-    if(x.cut!=null) cut=(cut||0)+x.cut;
+    if(l!=null&&!(x.left==null&&x.note&&seenL.has(x.note))){ left=(left||0)+l; tot+=x.tot||0; seenL.add(x.note); }
+    if(x.cut!=null){ const c=noteKey(k,x); cuts[c]=Math.max(cuts[c]||0,x.cut); }
   });
+  if(Object.keys(cuts).length) cut=Object.values(cuts).reduce((a,b)=>a+b,0);
   return {left,tot,cut,many:left!=null&&left>=SUP_MANY,few:left!=null&&left<=SUP_FEW,cutMany:cut!=null&&cut>=CUT_MANY};
 }
 /* xếp hạng dòng căn: theo nhận định dòng nên mua, rồi hạ xuống "cần cân nhắc" khi hàng CĐT còn nhiều hoặc nhiều tin cắt lỗ */
@@ -1574,6 +1594,35 @@ function renderReport(p){
     :`<p class="small" style="margin:0">${pr?`Chưa có dự án ${devOf(p)==="mh"?"Masterise khác":"nào khác"} cùng thành phố có dòng ${esc(L)} rẻ hơn trong dữ liệu.`:`Chưa có dự án nào cùng thành phố có số liệu dòng ${esc(L)} trong dữ liệu.`}</p>${nearH}`;
   /* tóm tắt nhanh: 3 tiêu chí mạnh nhất, 3 việc phải kiểm tra */
   const top3=sorted.slice(0,3).map(k=>`${nmq(k)} (${sc.S[k][0]})`), chk3=(pr?pr.risk.map(x=>typeof x==="string"?x:(c.loan==="Không vay"?x.cash:x.loan)):p.risk.filter(x=>relevant(x,sel))).slice(0,3);
+  /* thông tin dự án: các dữ kiện chính, lấy từ hồ sơ (đã thay theo tòa đang xem) */
+  const few=(s,n)=>{ let a=""; for(const x of sents(s)){ if(a&&(a+" "+x).length>n) break; a+=(a?" ":"")+x; } return a; };
+  const tw0=pr&&towerOf(p), tInfo=tw0?few(pr.towers[tw0].info.replace(/Tin rao ít khi ghi rõ tòa[^.]*\./g,""),200).trim():"";
+  const nm1=p.name.replace(/\s*\(.*\)/,""), tq=(window.DXT_TQ||{})[p.id]||{}, up1=x=>x?x[0].toUpperCase()+x.slice(1):"", dot=x=>String(x).replace(/[.\s]*$/,"")+".", full=(t,ab,w)=>t.replace(new RegExp("(^|[.:!?] )?"+ab+"(?![\\p{L}])","gu"),(m,pre)=>pre===undefined?w:pre+w[0].toUpperCase()+w.slice(1)), oneL=x=>full(full(brTxt(x),"CĐT","chủ đầu tư"),"HĐMB","hợp đồng mua bán").replace(/tr\/m²/g,"triệu/m²").replace(/kick off/gi,"giới thiệu");
+  const dl=rows=>`<dl>${rows.filter(x=>x&&x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(dot(up1(oneL(b))))}</dd>`).join("")}</dl>`;
+  let infoH="";
+  if(pr){
+    const nTw=Object.keys(pr.towers).length, twN=pr.twWord||"tòa";
+    /* ô số liệu nhanh */
+    const hoS=pr.hoTxt?hoState(pr):up1(pr.handover||"Chưa công bố");
+    const stat=[...(tq.so||[]),tq.kc?["Khởi công",tq.kc[0]]:tq.rm?["Ra mắt",tq.rm[0]]:null,["Bàn giao",hoS]].filter(Boolean);
+    /* bản đọc lướt: mỗi mục một dòng ngắn; chi tiết đã có ở các tiêu chí bên dưới */
+    const clip=(x,n)=>{ let t=(sents(x)[0]||"").replace(/[.\s]+$/,""); if(t.length>n){ const k=t.slice(0,n), i=Math.max(k.lastIndexOf(", "),k.lastIndexOf("; ")); t=i>30?k.slice(0,i):k.replace(/\s+\S*$/,""); } const o=t.lastIndexOf("("); return (o>t.lastIndexOf(")")?t.slice(0,o):t).replace(/[\s,;:]+$/,""); };
+    const ut=Object.keys(profUnits(pr,towerOf(p))).map(k=>[k,profRaw(p,pr,k).d]).filter(x=>x[1]&&x[1].a), up=ut.filter(x=>x[1].p).map(x=>x[1].p);
+    const unitS=ut.length?ut.map(x=>x[0]).join(", ")+(up.length?`; ${pr.priceWord||"giá bán"} ${rg([Math.min(...up.map(x=>x[0])),Math.max(...up.map(x=>x[1]))])} tỷ`:""):"";
+    const sst=x=>up1(oneL(x).replace(/\s*\(.*?\)/g,"").split(/;|, /)[0].replace(/^khoảng /i,"~")), ntS=tq.n1!=null?tq.n1:(tq.nt||"").split(/ là | làm | thi công| có | và các | bàn giao |,|;| \(/)[0].replace(/\.$/,"");
+    const dev=(sents(pr.cdt[1])[0]||"").split(/:|;|,? thuộc | đã bàn giao| phát triển/)[0];
+    const miss=[!tq.kc&&"ngày khởi công",!tq.nt&&"nhà thầu",!tq.vh&&"đơn vị vận hành"].filter(Boolean);
+    const ms=[tq.kc?["Khởi công",tq.kc[1]]:null,tq.rm?["Ra mắt",tq.rm[1]]:null,tq.cn?["Cất nóc (xong phần thô)",tq.cn]:null,["Bàn giao",ASKHO(hoState(pr))]].filter(Boolean);
+    infoH=`<div class="u pinfo"><h4>${esc(nm1)} là dự án gì?</h4><p class="lead">${esc(sents(tq.gt||oneL(pr.zone))[0]||"")}</p>
+      <div class="pst">${stat.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(sst(b))}</b></div>`).join("")}</div>
+      ${dl([pr.center?["🚗 Vào trung tâm",pr.center.v]:null,["👷 Chủ đầu tư",dev.replace(/ cùng .*/,"")+(ntS&&!/^Nhiều/.test(ntS)?"; nhà thầu "+ntS:"")],["🏊 Tiện ích",tq.ti||clip(pr.noi[1],80)],["🏠 Loại căn",unitS]])}
+      <details class="more2"><summary>Xem thêm</summary>
+      <ol class="pml">${ms.map(([a,b],i)=>`<li${i===ms.length-1?' class="last"':""}><b>${a}</b>: ${esc(oneL(b))}</li>`).join("")}</ol>
+      ${dl([["🏗️ Nhà thầu",tq.nt],["📐 Thiết kế",tq.tk],["🧑‍💼 Vận hành",tq.vh],["👷 Pháp nhân",tq.cdt]])}
+      ${nTw>1?`<ul class="pts">${Object.values(pr.towers).map(t=>`<li><b>${esc(t.name)}</b>${t.short?`: ${esc(oneL(t.short))}`:""}</li>`).join("")}</ul>`:""}
+      ${miss.length?`<p class="small" style="margin:8px 0 0">Chưa có nguồn công bố: ${esc(miss.join(", "))}.</p>`:""}
+      ${(tq.src||[]).length?`<p class="small" style="margin:8px 0 0">Nguồn: ${tq.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("; ")}.</p>`:""}</details></div>`;
+  }
   const sumH=`<div class="u sumbox"><h4>Tóm tắt nhanh</h4><p style="margin:0"><b>3 điểm mạnh</b></p><div class="chips">${top3.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div><p style="margin:0"><b>3 việc phải kiểm tra trước</b></p><ul class="ilist warn">${chk3.map(x=>`<li>${esc(brTxt(x))}</li>`).join("")}</ul></div>`;
   const check=[pr&&pr.handed!==true?"Xem HĐMB hoặc thỏa thuận đặt cọc / ký quỹ, thư bảo lãnh ngân hàng, văn bản đủ điều kiện bán nhà hình thành trong tương lai của Sở Xây dựng.":"Xem sổ hồng hoặc hợp đồng mua bán bản gốc, tình trạng thế chấp của căn.",pr&&pr.handed===false?"Hỏi CĐT số chỗ ô tô trên mỗi căn, phí gửi xe dự kiến, có chỗ đỗ cố định không.":hi?"Hỏi ban quản lý phí dịch vụ, phí gửi xe thực tế của tòa.":"Kiểm tra cao độ lô, lịch sử ngập của tuyến đường, quy định xây dựng của phân khu.",
     "Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.","Tính lại khả năng tài chính: tiền mặt sẵn có, số phải đóng từng đợt, thu nhập mỗi tháng sau chi tiêu; giữ dự phòng ít nhất 6 tháng trả góp.",c.loan&&c.loan!=="Không vay"?"Hỏi 2–3 ngân hàng điều kiện vay: hạn mức, lãi ưu đãi bao lâu, lãi thả nổi sau ưu đãi, ân hạn gốc, phí trả trước hạn; xin thẩm định thu nhập trước khi cọc và thử lãi 16% trong 2 năm.":pr&&pr.handed===true?"Hỏi bên bán ai chịu thuế, phí sang tên và nội thất nào để lại.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.","Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở.",`Liên hệ ${CONFIG.ADVISOR} để nhận bảng hàng mới nhất, chính sách bán hàng đang áp dụng và danh sách căn còn trống đúng nhu cầu của bạn.`];
@@ -1591,7 +1640,7 @@ function renderReport(p){
         mtiles=tile("👛 Vốn tự có cần",`${nf(Pm*(1-lr))} tỷ`,`${pct(1-lr)} giá căn${sh?", nếu vay thêm":""}`)+tile("🏦 Khoản vay",`${nf(Lm)} tỷ`,`${pct(lr)} giá căn`)
           +tile(pr?"📆 Trả góp mỗi tháng":"📆 Tiền lãi mỗi tháng",`${Math.round(mo)} tr`,pr?`lãi 10%, ${pr.fin.years} năm, sau bàn giao`:"lãi 13%/năm, chưa gồm gốc")
           +(pr?tile("💼 Thu nhập nên có",`${Math.round(mo*2)} tr`,"mỗi tháng trở lên"):""); } } }
-  $("f0").innerHTML = sumH+`<h3 style="margin:0">Căn bạn đang xem: ${esc(L)} tại ${esc(p.name.replace(/\s*\(.*\)/,""))}: ${t}/100${sc.tu!==null?` <small>(điểm riêng dòng ${sc.tu}/100)</small>`:""}</h3>`
+  $("f0").innerHTML = infoH+sumH+`<h3 style="margin:0">Căn bạn đang xem: ${esc(L)} tại ${esc(p.name.replace(/\s*\(.*\)/,""))}: ${t}/100${sc.tu!==null?` <small>(điểm riêng dòng ${sc.tu}/100)</small>`:""}</h3>`
    +(sc.units.length>1?`<div class="ubar">${sc.units.map(x=>{const s=scoresOf(p,x);return `<button type="button" class="uchip${x===L?" on":""}" data-unit="${esc(x)}">${esc(x)}: ${s.t} điểm${s.tu!==null?` (riêng dòng ${s.tu})`:""}</button>`}).join("")}</div>`:"")
    +(rate?`<p style="margin:0">${pill(rate)}${esc(brTxt((V.lr.why.length?V.lr.why.join("; ")+". ":"")+(bl||RATE[rate][1]+".")))}</p>`:"");
   $("f0b").innerHTML = `<div class="u"><h4>👥 ${wantRent()?"Ai mua lại, ai thuê":"Ai mua lại khi bạn cần bán"}</h4>${ptl(who,x=>x)}</div>`
