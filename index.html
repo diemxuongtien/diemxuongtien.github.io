@@ -484,6 +484,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-ocp23.js"></script>
 <script src="data/profile-vin3.js"></script>
 <script src="data/profile-vri.js"></script>
+<script src="data/profile-noido.js"></script>
 <script src="data/cpsh-ref.js"></script>
 <script src="data/alias-short.js"></script>
 <script>
@@ -1264,6 +1265,7 @@ const HO={
  mwf:[1,"Đã bàn giao 2023–2024"],
  op1c:[2,"Sapphire, Zenpark, Pavilion đã bàn giao 2020–2021; Zurich, Beverly, London đã có cư dân; Paris dự kiến nhận nhà 4/2027 theo tin rao (CĐT chưa công bố)"],
  mwh:[1,"Đã bàn giao 2023–2024"],
+ tch:[1,"Đã bàn giao 2014–2017"], metro:[1,"Đã bàn giao, đã có cư dân ổn định"], skl:[1,"Đã bàn giao 2019"], wpt:[1,"Đã bàn giao từ 5/2020"], gbay:[1,"Đã bàn giao 2019"], gard:[1,"Đã bàn giao từ 11/2017"], symp:[1,"Đã bàn giao từ 9/2020"], gardl:[1,"Đã bàn giao từ 11/2017"], gbayl:[1,"Đã bàn giao, thấp tầng từ khoảng cuối 2017"],
  smc:[1,"Sapphire bàn giao 2020–2021; Miami, Sakura, Tonkin từ 2022; Canopy 2025"], isc:[1,"Đã bàn giao 2022–2024"], isp:[2,"Tòa G1, G2, G3 đang bàn giao từ 11/2026 theo tin rao; G5, G6 dự kiến 2027"], vic:[0,"Chưa bàn giao, dự kiến quý II/2027 theo tin rao; CĐT chưa công bố ngày chính thức"],
  lrs:[1,"Đã bàn giao 2023, đã có sổ hồng"],
  mcp:[1,"Đã bàn giao 2023, đã có sổ hồng"],
@@ -1559,8 +1561,8 @@ function renderReport(p){
   /* tóm tắt nhanh: 3 tiêu chí mạnh nhất, 3 việc phải kiểm tra */
   const top3=sorted.slice(0,3).map(k=>`${nmq(k)} (${sc.S[k][0]})`), chk3=(pr?pr.risk.map(x=>typeof x==="string"?x:(c.loan==="Không vay"?x.cash:x.loan)):p.risk.filter(x=>relevant(x,sel))).slice(0,3);
   const sumH=`<div class="u sumbox"><h4>Tóm tắt nhanh</h4><p style="margin:0"><b>3 điểm mạnh</b></p><div class="chips">${top3.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div><p style="margin:0"><b>3 việc phải kiểm tra trước</b></p><ul class="ilist warn">${chk3.map(x=>`<li>${esc(brTxt(x))}</li>`).join("")}</ul></div>`;
-  const check=[pr?"Xem HĐMB hoặc thỏa thuận đặt cọc / ký quỹ, thư bảo lãnh ngân hàng, văn bản đủ điều kiện bán nhà hình thành trong tương lai của Sở Xây dựng.":"Xem sổ hồng hoặc hợp đồng mua bán bản gốc, tình trạng thế chấp của căn.",pr&&pr.handed===false?"Hỏi CĐT số chỗ ô tô trên mỗi căn, phí gửi xe dự kiến, có chỗ đỗ cố định không.":hi?"Hỏi ban quản lý phí dịch vụ, phí gửi xe thực tế của tòa.":"Kiểm tra cao độ lô, lịch sử ngập của tuyến đường, quy định xây dựng của phân khu.",
-    "Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.","Tính lại khả năng tài chính: tiền mặt sẵn có, số phải đóng từng đợt, thu nhập mỗi tháng sau chi tiêu; giữ dự phòng ít nhất 6 tháng trả góp.",c.loan&&c.loan!=="Không vay"?"Hỏi 2–3 ngân hàng điều kiện vay: hạn mức, lãi ưu đãi bao lâu, lãi thả nổi sau ưu đãi, ân hạn gốc, phí trả trước hạn; xin thẩm định thu nhập trước khi cọc và thử lãi 16% trong 2 năm.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.","Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở.",`Liên hệ ${CONFIG.ADVISOR} để nhận bảng hàng mới nhất, chính sách bán hàng đang áp dụng và danh sách căn còn trống đúng nhu cầu của bạn.`];
+  const check=[pr&&pr.handed!==true?"Xem HĐMB hoặc thỏa thuận đặt cọc / ký quỹ, thư bảo lãnh ngân hàng, văn bản đủ điều kiện bán nhà hình thành trong tương lai của Sở Xây dựng.":"Xem sổ hồng hoặc hợp đồng mua bán bản gốc, tình trạng thế chấp của căn.",pr&&pr.handed===false?"Hỏi CĐT số chỗ ô tô trên mỗi căn, phí gửi xe dự kiến, có chỗ đỗ cố định không.":hi?"Hỏi ban quản lý phí dịch vụ, phí gửi xe thực tế của tòa.":"Kiểm tra cao độ lô, lịch sử ngập của tuyến đường, quy định xây dựng của phân khu.",
+    "Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.","Tính lại khả năng tài chính: tiền mặt sẵn có, số phải đóng từng đợt, thu nhập mỗi tháng sau chi tiêu; giữ dự phòng ít nhất 6 tháng trả góp.",c.loan&&c.loan!=="Không vay"?"Hỏi 2–3 ngân hàng điều kiện vay: hạn mức, lãi ưu đãi bao lâu, lãi thả nổi sau ưu đãi, ân hạn gốc, phí trả trước hạn; xin thẩm định thu nhập trước khi cọc và thử lãi 16% trong 2 năm.":pr&&pr.handed===true?"Hỏi bên bán ai chịu thuế, phí sang tên và nội thất nào để lại.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.","Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở.",`Liên hệ ${CONFIG.ADVISOR} để nhận bảng hàng mới nhất, chính sách bán hàng đang áp dụng và danh sách căn còn trống đúng nhu cầu của bạn.`];
   /* D: ô số tiền ở tab "Tiền và thanh toán" */
   let mtiles="";
   if(noFit) mtiles=tile("👛 Vốn tự có tối thiểu",`${nf(noFit.minO)} tỷ`,`dòng ${esc(L)}, kể cả vay tối đa 70%`)+tile("💼 Bạn đang có",`${nf(noFit.own)} tỷ`,"theo mức bạn chọn")+tile("➖ Còn thiếu",`${nf(noFit.minO-noFit.own)} tỷ`,noFit.fits.length?`có ${noFit.fits.length} dòng căn vừa tầm`:"xem dự án khác");
@@ -1809,7 +1811,7 @@ function drawPart(p){
   const both=lo.length&&hi.length, cur=partK==="hi"?hi:partK==="lo"?los:[];
   /* đã chọn cao/thấp tầng (ở ô này hoặc tab trên cùng) thì ẩn ô này: đổi loại bằng tab trên cùng */
   $("q1lg").textContent=both&&!partK?`1. Chọn cao tầng hay thấp tầng, rồi chọn dự án trong ${nm0(p)}`:`1. Chọn dự án ${partK==="hi"?"cao tầng":partK==="lo"?"thấp tầng":""} trong ${nm0(p)}`.replace("  "," ");
-  $("kindNote").innerHTML=`<span style="display:block;margin-bottom:6px">${esc(nm0(p))} có nhiều dự án của nhiều chủ đầu tư. Chọn dự án, sau đó chọn tòa (phân khu) và loại căn.</span>`
+  $("kindNote").innerHTML=`<span style="display:block;margin-bottom:6px">${esc(nm0(p))} ${P.some(x=>x.parent===p.id&&!x.hide)?"có nhiều dự án của nhiều chủ đầu tư":"có cả căn hộ và thấp tầng"}. Chọn ${P.some(x=>x.parent===p.id&&!x.hide)?"dự án":"cao tầng hay thấp tầng"}, sau đó chọn tòa (phân khu) và loại căn.</span>`
     +(both&&!partK?`<select id="partK" aria-label="Cao tầng hay thấp tầng" style="margin-bottom:8px"><option value=""${partK?"":" selected"}>Chọn cao tầng hay thấp tầng</option><option value="hi"${partK==="hi"?" selected":""}>Cao tầng (căn hộ) - ${hi.length} dự án</option><option value="lo"${partK==="lo"?" selected":""}>Thấp tầng (liền kề, biệt thự, shophouse)</option></select>`:"")
     +(partK?`<select id="partP" aria-label="Chọn dự án"><option value="" selected>Chọn dự án ${partK==="hi"?"cao tầng":"thấp tầng"}</option>${grp(cur)}</select>`:"");
   $("kindNote").classList.remove("hide"); ["kind","subTower","subLow","subHigh"].forEach(id=>$(id).classList.add("hide"));
@@ -1851,7 +1853,7 @@ function buildQ1(p,fk){
     const lk=fk!=="hi"?(pr.linkTw||[]).filter(([id,t])=>PROF[id]&&PROF[id].towers[t]&&P.some(x=>x.id===id)):[];
     if(hiSub){ if(other) $("kindNote").insertAdjacentHTML("beforeend",`<span>${other}</span>`); }
     else $("kindNote").innerHTML=(par?ptl(`${nm0(p)} là ${tk.every(k=>pr.towers[k].lo)?"khu thấp tầng":"khu căn hộ"} ${pr.devWord||"của Masterise"} trong đại đô thị ${nm0(par)}. ${pr.zone}.`)+(other?`<span>${other}</span>`:"")
-      :ptl(`${p.id==="smc"?"Phiếu này chấm căn hộ do Vinhomes phát triển trong Smart City":tk.every(k=>pr.towers[k].lo)?"Phiếu này chấm khu thấp tầng của "+nm0(p):hasLo?"Phiếu này chấm cả căn hộ và thấp tầng của "+nm0(p):nm0(p)+" chỉ bán căn hộ chung cư (không có thấp tầng)"}. ${pr.zone}. Chọn ${pr.twWord||"tòa"}, rồi chọn ${tf.every(k=>pr.towers[k].lo)?"loại nhà":"loại căn"} của ${pr.twWord||"tòa"} đó.`)+(other?`<span>${other}</span>`:""));
+      :ptl(`${p.id==="smc"?"Phiếu này chấm căn hộ do Vinhomes phát triển trong Smart City":(p.subs||[]).some(x=>x[0]==="lo")?"Phiếu này chấm căn hộ của "+nm0(p)+"; muốn xem liền kề, biệt thự thì bấm nút Thấp tầng ở trên":tk.every(k=>pr.towers[k].lo)?"Phiếu này chấm khu thấp tầng của "+nm0(p):hasLo?"Phiếu này chấm cả căn hộ và thấp tầng của "+nm0(p):nm0(p)+" chỉ bán căn hộ chung cư (không có thấp tầng)"}. ${pr.zone}. Chọn ${pr.twWord||"tòa"}, rồi chọn ${tf.every(k=>pr.towers[k].lo)?"loại nhà":"loại căn"} của ${pr.twWord||"tòa"} đó.`)+(other?`<span>${other}</span>`:""));
     $("tower").innerHTML=[...tf.map(k=>{const x=pr.towers[k], lo=x.lo&&fk==="hi"&&!/thấp tầng/i.test(x.name); return [k,x.name+(lo?" (thấp tầng)":""),x.short];}),...lk.map(([id,t])=>["@"+id+"|"+t,PROF[id].towers[t].name.replace(/\s*\(thấp tầng\)/i,"")+" - "+nm0(P.find(x=>x.id===id)),PROF[id].towers[t].short]),...(tAll?[["",hasLo||pr.twWord?"Chưa chọn "+(pr.twWord||"phân khu"):"Chưa chọn tòa",""]]:[])].map(([v,n,s])=>`<label class="opt"><input type="radio" name="tower" value="${esc(v)}"${tf.length===1&&v===tf[0]?" checked":""}><span>${esc(n)}${s?`<small style="margin-left:5px;opacity:.75">, ${esc(s)}</small>`:""}</span></label>`).join("");
   } else { $("tower").innerHTML=""; if(!hiSub) $("kindNote").innerHTML=""; }
   if(!$("kindNote").textContent.trim()) $("kindNote").classList.add("hide");
