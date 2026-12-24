@@ -49,11 +49,11 @@ const REF = {
  oly: {name: "Vinhomes Global Centre", none: "Khu đô thị chưa mở bán, chưa có phí để tham khảo."},
  vwc: {name: "Vinhomes Wonder City", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
  vri: {name: "Vinhomes Royal Island", none: "Chưa tìm được biểu phí của Royal Island: hỏi ban quản lý, CĐT."},
- tgc: {name: "The Global City", none: "Trong khu chưa có tòa căn hộ đang vận hành để tham khảo phí."}
+ tgc: {name: "The Global City", none: "Trong khu mới có tòa căn hộ đầu tiên nhận nhà, chưa có biểu phí để tham khảo."}
 };
 /* dự án nào thuộc khu nào */
 const GRP = {op1:"op1", op1c:"op1", mwf:"op1", mls:"op1", sen:"op1", lop:"op1", op2:"op2", lsb:"op2", mgc:"op2", mtq:"op2", loc:"op2", ioc:"op2", op3:"op3", mel:"op3", cto:"op3",
- smc:"smc", mwh:"smc", lev:"smc", isc:"smc", isp:"smc", vic:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", lph:"gg", lep:"gg", tcn:"gg", cos:"gg", vwc:"vwc", msq:"vwc", vgpd:"vgpd", igp:"vgpd", hlx:"hlx", srb:"hlx", oly:"oly", olc:"oly", vri:"vri", iri:"vri", smcl:"smc", tgc:"tgc", mpp:"tgc"};
+ smc:"smc", mwh:"smc", lev:"smc", isc:"smc", isp:"smc", vic:"smc", vgp:"vgp", mcp:"vgp", lbv:"vgp", ggcl:"gg", mga:"gg", lph:"gg", lep:"gg", tcn:"gg", cos:"gg", vwc:"vwc", msq:"vwc", vgpd:"vgpd", igp:"vgpd", hlx:"hlx", srb:"hlx", oly:"oly", olc:"oly", vri:"vri", iri:"vri", smcl:"smc", tgc:"tgc", mpp:"tgc", lmt:"tgc", mgv:"tgc", mcc:"tgc", ct2:"tgc"};
 const refTxt = id => { const g = REF[GRP[id]]; if(!g) return "";
   if(g.none) return ` ${g.none}`;
   const rows = g.rows.filter(([n]) => !(D.projects.find(p=>p.id===id)||{name:"-"}).name.startsWith(n));

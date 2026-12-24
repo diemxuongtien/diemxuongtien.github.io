@@ -485,6 +485,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-vin3.js"></script>
 <script src="data/profile-vri.js"></script>
 <script src="data/profile-noido.js"></script>
+<script src="data/profile-hcm.js"></script>
 <script src="data/cpsh-ref.js"></script>
 <script src="data/alias-short.js"></script>
 <script>
@@ -655,7 +656,7 @@ function profRaw(p,pr,label){
   if(!xs.length) return {g:label,d:null};
   const a=[Math.min(...xs.map(([,x])=>x.a[0])),Math.max(...xs.map(([,x])=>x.a[1]))], r1=v=>Math.round(v*10)/10;
   const rm=(pr.rentM||{})[label], rent=rm?[r1(a[0]*rm[0]),r1(a[1]*rm[1])]:(pr.rent||{})[label];
-  const sqm=xs.every(([k])=>pr.towers[k].lo)?"diện tích đất":"diện tích thông thủy";
+  const sqm=xs.every(([k])=>pr.towers[k].lo)?"diện tích đất":"diện tích "+(pr.dtWord||"thông thủy");
   const base={g:label,d:{p:[r1(a[0]*pr.pm[0]/1000),r1(a[1]*pr.pm[1]/1000)],a,k:xs.some(([,x])=>x.k==="ok")?"ok":"warn",r:rent||null,rref:rent?((pr.rentRef||{})[label]||pr.rentNote):"",
     ref:`khoảng, tính từ ${sqm} ${rg(a)} m² (${xs.map(([k])=>pr.towers[k].name).join(", ")}) × ${pr.pmNote}`}};
   /* giá thuê rao theo từng tòa, phân khu (r trên dòng căn, tin rao thật đúng dòng): thay cho giá thuê chung của dự án */
@@ -784,7 +785,7 @@ const two2 = (pr,t) => "2PN thường số lượng nhiều trong tòa nên khi 
 /* điểm theo hồ sơ riêng; trả null thì dùng cách chấm chung */
 function profScore(p,pr,k,label,us){
   const t=towerOf(p), tn=t?pr.towers[t].name:"cả "+Object.keys(pr.towers).length+" "+(pr.twWord||"tòa"), have=profUnits(pr,t)[label]||[], d=us.d, P=d&&d.p?mid(d.p):null;
-  const unitTxt=have.map(([tk,x])=>`${pr.towers[tk].name}: ${x.a?"khoảng "+rg(x.a)+(pr.towers[tk].lo?" m² đất. ":" m² thông thủy, "):""}${x.n?x.n+"/"+pr.towers[tk].per+" căn mỗi sàn điển hình. ":""}${x.note}`).join(" ");
+  const unitTxt=have.map(([tk,x])=>`${pr.towers[tk].name}: ${x.a?"khoảng "+rg(x.a)+(pr.towers[tk].lo?" m² đất. ":` m² ${pr.dtWord||"thông thủy"}, `):""}${x.n?x.n+"/"+pr.towers[tk].per+" căn mỗi sàn điển hình. ":""}${x.note}`).join(" ");
   switch(k){
     case "phap": return pr.phap;
     case "tang": { const f=infraOf(p); return [pr.tang[0],pr.tang[1],pr.tang[2],f?infraList(f.it):[]]; }
@@ -1260,13 +1261,23 @@ const HO={
  mls:[0,"Chưa bàn giao; tòa L1 dự kiến nhận nhà cuối 2026 theo tin rao, CĐT chưa công bố ngày bàn giao"],
  lop:[0,"Chưa bàn giao; đang xây thân tòa Palma 1, Palma 2, mọi nguồn ghi dự kiến bàn giao quý 3/2027, CĐT chưa công bố ngày bàn giao chính thức"],
  sen:[0,"Chưa bàn giao; 3 tòa đã cất nóc 5/2026, trang phân phối ghi tòa I dự kiến bàn giao quý 2/2027, CĐT chưa công bố ngày bàn giao chính thức"],
- mpp:[0,"Chưa bàn giao, dự kiến khoảng quý I/2028 (cần xác nhận)"],
- tgc:[2,"Nhà phố SOHO đã bàn giao từ đầu 2024; các tòa căn hộ bàn giao theo từng tòa, hỏi tòa cụ thể"],
+ mpp:[0,"Chưa bàn giao, dự kiến quý I/2028 theo trang dự án; CĐT chưa công bố ngày"],
+ tgc:[2,"Nhà phố SOHO đã bàn giao từ cuối 2023, có sổ; biệt thự SOLA dự kiến quý IV/2026 (cần xác nhận)"],
  mwf:[1,"Đã bàn giao 2023–2024"],
  op1c:[2,"Sapphire, Zenpark, Pavilion đã bàn giao 2020–2021; Zurich, Beverly, London đã có cư dân; Paris dự kiến nhận nhà 4/2027 theo tin rao (CĐT chưa công bố)"],
  mwh:[1,"Đã bàn giao 2023–2024"],
  tch:[1,"Đã bàn giao 2014–2017"], metro:[1,"Đã bàn giao, đã có cư dân ổn định"], skl:[1,"Đã bàn giao 2019"], wpt:[1,"Đã bàn giao từ 5/2020"], gbay:[1,"Đã bàn giao 2019"], gard:[1,"Đã bàn giao từ 11/2017"], symp:[1,"Đã bàn giao từ 9/2020"], gardl:[1,"Đã bàn giao từ 11/2017"], gbayl:[1,"Đã bàn giao, thấp tầng từ khoảng cuối 2017"],
  smc:[1,"Sapphire bàn giao 2020–2021; Miami, Sakura, Tonkin từ 2022; Canopy 2025"], isc:[1,"Đã bàn giao 2022–2024"], isp:[2,"Tòa G1, G2, G3 đang bàn giao từ 11/2026 theo tin rao; G5, G6 dự kiến 2027"], vic:[0,"Chưa bàn giao, dự kiến quý II/2027 theo tin rao; CĐT chưa công bố ngày chính thức"],
+ mgv:[2,"Đang bàn giao từ 12/2026 theo báo chí, tin rao; có tin ghi quý I/2027 (cần xác nhận)"],
+ lmt:[0,"Chưa bàn giao, dự kiến 10/2027 theo trang dự án; CĐT chưa công bố ngày"],
+ mcc:[0,"Chưa bàn giao, dự kiến 2028 theo trang môi giới; CĐT chưa công bố ngày"],
+ ct2:[0,"Mới ra mắt 12/2026, dự kiến 2029 theo trang môi giới; CĐT chưa công bố ngày"],
+ vgp:[2,"Rainbow, Origami, Beverly, Glory Heights đã bàn giao 2020–2024; The Opus One bàn giao từ 2026, hỏi tòa cụ thể"],
+ vgpl:[1,"Đã bàn giao, đã có cư dân; hỏi tình trạng sổ từng căn"],
+ lbv:[1,"Đã bàn giao, nhiều căn đã có sổ hồng"],
+ mtd:[1,"Đã bàn giao từ 2016, có sổ hồng từ 2017"],
+ vcp:[1,"Đã bàn giao 2016–2018"],
+ vgr:[1,"Đã bàn giao từ 2018"],
  lrs:[1,"Đã bàn giao 2023, đã có sổ hồng"],
  mcp:[1,"Đã bàn giao 2023, đã có sổ hồng"],
  op2:[1,"Đã bàn giao từ 9/2022, 8 phân khu 2022–2024; Đảo Dừa hỏi rõ từng căn"],
@@ -1279,7 +1290,7 @@ const HO={
  oly:[0,"Chưa mở bán; giai đoạn 1 tới quý IV/2030, toàn khu tới 2036, CĐT chưa công bố ngày nhận nhà"], olc:[0,"Chưa mở bán, CĐT chưa công bố ngày nhận nhà"],
  vhvb:[0,"Chưa bàn giao; khởi công 6/2025, đợt đầu dự kiến khoảng cuối 2026–2027 (cần xác nhận)"],
  vgpd:[0,"Chưa bàn giao; trang đại lý ghi căn xây sẵn đợt đầu xong trong 2027, CĐT chưa công bố ngày"], igp:[0,"Đang nhận booking, chưa mở bán, chưa công bố ngày bàn giao"],
- vgc:[0,"Chưa bàn giao; khởi công 3/2025, dự kiến 2027–2028 (cần xác nhận)"]
+ vgc:[0,"Chưa bàn giao; nguồn ghi đợt đầu quý IV/2026, nguồn khác 2027–2028 (cần xác nhận)"]
 };
 /* mốc chưa chắc (cần xác nhận, CĐT chưa công bố): kèm lời dặn liên hệ để được cập nhật */
 const ASKHO = t => /cần xác nhận|chưa công bố|chưa có ngày|không thống nhất|hỏi tòa/.test(t)?t+` - liên hệ ${CONFIG.ADVISOR} để được cập nhật mốc bàn giao`:t;
@@ -1811,7 +1822,7 @@ function drawPart(p){
   const both=lo.length&&hi.length, cur=partK==="hi"?hi:partK==="lo"?los:[];
   /* đã chọn cao/thấp tầng (ở ô này hoặc tab trên cùng) thì ẩn ô này: đổi loại bằng tab trên cùng */
   $("q1lg").textContent=both&&!partK?`1. Chọn cao tầng hay thấp tầng, rồi chọn dự án trong ${nm0(p)}`:`1. Chọn dự án ${partK==="hi"?"cao tầng":partK==="lo"?"thấp tầng":""} trong ${nm0(p)}`.replace("  "," ");
-  $("kindNote").innerHTML=`<span style="display:block;margin-bottom:6px">${esc(nm0(p))} ${P.some(x=>x.parent===p.id&&!x.hide)?"có nhiều dự án của nhiều chủ đầu tư":"có cả căn hộ và thấp tầng"}. Chọn ${P.some(x=>x.parent===p.id&&!x.hide)?"dự án":"cao tầng hay thấp tầng"}, sau đó chọn tòa (phân khu) và loại căn.</span>`
+  $("kindNote").innerHTML=`<span style="display:block;margin-bottom:6px">${esc(nm0(p))} ${P.some(x=>x.parent===p.id&&!x.hide)?(new Set([...lo,...kids].map(devName)).size>1?"có nhiều dự án của nhiều chủ đầu tư":`có nhiều dự án, cùng CĐT ${esc(devName(p))}`):"có cả căn hộ và thấp tầng"}. Chọn ${P.some(x=>x.parent===p.id&&!x.hide)?"dự án":"cao tầng hay thấp tầng"}, sau đó chọn tòa (phân khu) và loại căn.</span>`
     +(both&&!partK?`<select id="partK" aria-label="Cao tầng hay thấp tầng" style="margin-bottom:8px"><option value=""${partK?"":" selected"}>Chọn cao tầng hay thấp tầng</option><option value="hi"${partK==="hi"?" selected":""}>Cao tầng (căn hộ) - ${hi.length} dự án</option><option value="lo"${partK==="lo"?" selected":""}>Thấp tầng (liền kề, biệt thự, shophouse)</option></select>`:"")
     +(partK?`<select id="partP" aria-label="Chọn dự án"><option value="" selected>Chọn dự án ${partK==="hi"?"cao tầng":"thấp tầng"}</option>${grp(cur)}</select>`:"");
   $("kindNote").classList.remove("hide"); ["kind","subTower","subLow","subHigh"].forEach(id=>$(id).classList.add("hide"));

@@ -61,27 +61,31 @@ const RR = [86,"Đã bàn giao, đang vận hành: không còn rủi ro tiến �
 const RISK = ["Yêu cầu xem sổ, tình trạng thế chấp, phí quản lý còn nợ trước khi cọc.",{cash:"Trả thẳng: thanh toán theo mốc công chứng, giữ lại một phần tới khi nhận nhà và chốt điện nước, phí quản lý.",loan:"Vay ngân hàng: hết ưu đãi lãi thả nổi khoảng 13–16%/năm, thử tính trước khi cọc."},"So ít nhất 3–5 căn cùng loại; giá rao thường cao hơn giá giao dịch."];
 const CHU = [66,"Thị trường 12/2026: lãi vay thả nổi khoảng 13–16%/năm, căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE quý III/2026): người có tiền sẵn trả giá được. Không mặc định giá giảm là đáy."];
 
-function build(c){
+/* X: thông số theo thành phố (mặc định Hà Nội); data/profile-hcm.js gọi lại với TP.HCM. c.extra ghi đè từng mục của hồ sơ */
+const HN = {NB, at:", Hà Nội", city:"hn", cdt:CDT, chu:CHU, lowArea:"thấp tầng Vinhomes quanh Hà Nội"};
+function build(c, X){
+ X = X||HN;
  const p = get(c.id); if(!p) return;
- const near = c.km.map(([k,km])=>({km, ...NB[k]})), me = NB[c.id], mid = m => (m[0]+m[1])/2;
+ const near = c.km.map(([k,km])=>({km, ...X.NB[k]})), me = X.NB[c.id], mid = x => x.c||(x.m[0]+x.m[1])/2;
  p.u = {sale:c.sale, rentN:c.rentN, units:c.u}; p.big = c.big; p.text = c.text; p.fit = c.fit; p.buy = c.pbuy; p.risk = c.prisk; p.s = c.s; p.src = c.src;
  if(c.alias) p.alias = [...new Set([...(p.alias||[]), ...c.alias])];
- p.comp = near.slice(0,4).map(x=>{ const r = mid(x.m)/mid(me.m); return [x.n,"Chung cư bán lại",`${x.m[0]}–${x.m[1]} tr/m²`,r>1.08?"cao":r<0.92?"thap":"ngang",x.tip,x.at+", Hà Nội"]; });
+ p.comp = near.slice(0,4).map(x=>{ const r = mid(x)/mid(me); return [x.n,"Chung cư bán lại",`${x.m[0]}–${x.m[1]} tr/m²`,r>1.08?"cao":r<0.92?"thap":"ngang",x.tip,x.at+X.at]; });
  const B = clone(PR.op1c); B.pay.src = `Tin rao ${c.name} trên Batdongsan 24/12/2026 (giá rao); lãi ưu đãi thị trường 12/2026 theo Dân Việt`;
  const pr = Object.assign(B, {
-  kinds:["hi"], updated:"24/12/2026", short:c.short, twWord:c.tw||"tòa", devWord:"của Vinhomes", handed:true, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote,
+  kinds:["hi"], updated:"24/12/2026", short:c.short, twWord:c.tw||"tòa", devWord:c.dev||"của Vinhomes", handed:true, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote,
   priceDate:"12/2026", priceLbl:"tin rao bán lại Batdongsan 24/12/2026", altTxt:c.alt,
   nearbyArea:c.area, nearby:near, nearbyNote:"Giá là giá rao trên Batdongsan (12/2026), đơn giá theo diện tích ghi trên tin rao. Quãng đường lái xe theo Google Maps 24/12/2026.",
   nbRead:`Đơn giá rao ${c.name} so với các dự án cùng nhóm (bình quân khoảng {avg} tr/m²): từ {lo} tới {hi}.`,
   zone:c.zone, pm:me.m, pmCmp:me.m, pmNote:`đơn giá rao ${c.name} khoảng ${me.m[0]}–${me.m[1]} triệu/m² (Batdongsan 24/12/2026), tùy dòng căn, view`, pmTxt:`khoảng ${me.m[0]}–${me.m[1]} tr/m²`,
   giaMets:[[`${c.name} (rao)`,`khoảng ${me.m[0]}–${me.m[1]} tr/m²`], ...near.slice(0,3).map(x=>[x.n+" (rao)",`khoảng ${x.m[0]}–${x.m[1]} tr/m²`])],
   rentNote:"Batdongsan 24/12/2026", towers:c.towers, facesNote:"Hướng, view theo tin rao và bản đồ khu (chưa có mặt bằng từng tòa có số căn); xem thực tế căn.", floors:c.floors||FL,
-  phap:PHAP(c.so), cdt:CDT, xd:c.xd, vitri:c.vitri, center:c.center, infra:c.infra, ngoai:c.ngoai, qh:c.qh, noi:c.noi, cd:c.cd, lapnay:[88,"Đã bàn giao, cư dân ở ổn định; mua xong ở ngay hoặc cho thuê ngay."], laptl:c.laptl,
+  phap:PHAP(c.so), cdt:c.cdt||X.cdt, xd:c.xd, vitri:c.vitri, center:c.center, infra:c.infra, ngoai:c.ngoai, qh:c.qh, noi:c.noi, cd:c.cd, lapnay:[88,"Đã bàn giao, cư dân ở ổn định; mua xong ở ngay hoặc cho thuê ngay."], laptl:c.laptl,
   cpshFee:c.fee?c.fee[0]:null, cpsh:c.fee?c.fee[1]:[66,"Chi phí hằng tháng gồm phí quản lý, gửi xe, sửa chữa nội thất đã cũ."], cpshNote:c.fee?"Mức phí theo trang môi giới, chưa phải biểu phí chính thức, chưa VAT; hỏi ban quản lý tòa mức đang thu.":"Phí quản lý: chưa tìm được biểu phí chính thức. Liên hệ Nguyễn Tâm để được báo mức đang thu.",
   gia:c.gia, giaBig:c.giaBig, tk:c.tk, who:c.who, whoLive:c.whoLive, khanTxt:c.khan, bigHold:[4,"Căn lớn đa phần người mua để ở nên ít bị bán gấp, bù lại ít người đủ tiền mua."], nice2:c.nice2,
-  chuky:CHU, tang:c.tang, rr:RR, giugia:c.giugia, buy:c.buy, risk:[...c.risk, ...RISK], pick:c.pick, src:c.src
+  chuky:X.chu, tang:c.tang, rr:RR, giugia:c.giugia, buy:c.buy, risk:[...c.risk, ...RISK], pick:c.pick, src:c.src
  });
  delete pr.rentNear; delete pr.whoU;
+ Object.assign(pr, c.extra||{});
  PR[c.id] = pr;
 }
 const T = (name,short,info,nice2,units,faces,o) => Object.assign({name,per:0,short,info,nice2,units,faces},o||{});
@@ -305,14 +309,13 @@ build({id:"symp", name:"Vinhomes Symphony", short:"Symphony", alias:["vinhomes s
  sale:30, rentN:50, u:{"1PN":{p:[3.6,4],r:[8.5,10],k:"warn"},"2PN":{p:[5.25,7.28],r:[11,14],k:"ok"},"3PN":{p:[8.3,10.5],r:[19,22],k:"warn"}}});
 
 /* ========== THẤP TẦNG: GARDENIA (The Botanica), GREEN BAY – phiếu ẩn, mở từ ô chọn của dự án mẹ ========== */
-function low(c){
- const par = get(c.par), pp = PR[c.par]; if(!par||!pp) return;
+function lowPr(c, pp, X){
  const pay = clone(PR.op1.pay);
  pay.src = `Tin rao ${c.name} trên Batdongsan 24/12/2026 (giá rao)`;
  pay.foot = "Giá là giá rao (Batdongsan 24/12/2026), chưa phải giá giao dịch. Vay ngân hàng 70%: giả định lãi 8,5%/năm 24 tháng đầu kể từ giải ngân, sau đó thả nổi.";
- PR[c.id] = lo(Object.assign({
+ return lo(Object.assign({
   updated:"24/12/2026", handed:true, handover:"đã bàn giao", handoverShort:"hỏi tình trạng sổ từng căn", handoverNote:"Căn đã xây xong, mua lại từ chủ nhà.", priceLbl:"tin rao Batdongsan 24/12/2026", resale:PR.op1.resale, buyWord:"Mua lại", pay, fin:clone(PR.op1.fin),
-  nearbyArea:"thấp tầng Vinhomes quanh Hà Nội", facesNote:"Mặt nhà theo tin rao; xem thực tế căn.",
+  nearbyArea:X.lowArea, facesNote:"Mặt nhà theo tin rao; xem thực tế căn.",
   phap:[82,"Khu đã bàn giao nhiều năm. Mua lại từ chủ nhà: xem sổ, tình trạng thế chấp, giấy phép sửa chữa.",[["Hình thức","mua lại từ chủ nhà"],["Sổ","xem từng căn"]]], gate:"Pháp lý: xem sổ, tình trạng thế chấp trước khi đặt cọc", phapBadge:"Pháp lý: khu đã bàn giao, xem sổ từng căn",
   xd:[72,"Nhiều căn chủ đã tự hoàn thiện, cải tạo: xem chống thấm, thang máy, giấy phép sửa chữa."],
   vitri:pp.vitri, center:pp.center, infra:pp.infra, ngoai:pp.ngoai, qh:pp.qh, noi:pp.noi, cd:pp.cd, lapnay:pp.lapnay, laptl:pp.laptl, cdt:pp.cdt,
@@ -322,13 +325,19 @@ function low(c){
   tang:[64,"Đất trong khu nội đô đã kín nên giữ giá; tổng tiền lớn nên tăng chậm."], giugia:[76,"Nội đô gần như không còn khu thấp tầng mới cùng chuẩn: giữ giá tốt, nhưng bán lâu."],
   risk:["Yêu cầu xem sổ, tình trạng thế chấp.",{cash:"Trả thẳng: so ít nhất 3 tin cùng loại, cùng mặt đường trước khi trả giá.",loan:"Khoản vay rất lớn: thử tính với lãi thả nổi 13–16%/năm trước khi cọc."},"Giá rao chênh nhau hàng chục tỷ giữa các căn cùng diện tích: thuê người định giá độc lập."]
  }, c.pr));
+}
+function low(c, X){
+ X = X||HN;
+ const par = get(c.par), pp = PR[c.par]; if(!par||!pp) return;
+ PR[c.id] = lowPr(c, pp, X);
  P.push({id:c.id, parent:c.par, hide:true, name:c.name, tag:par.tag, place:par.place, conf:"Thấp", alias:c.alias, s:c.s, q15:clone(par.q15||{}), big:c.big, text:c.text,
   fit:fit("Giữ giá tốt nhưng tăng chậm, bán lâu.",c.thue,"Hợp gia đình nhiều thế hệ, tài chính rất mạnh.","Hợp nếu dùng vốn tự có."),
   buy:c.pr.buy, risk:["Tổng tiền rất lớn, ít người mua lại.","Giá rao chênh nhau nhiều."], comp:c.comp, src:c.pr.src, u:c.u});
  par.subs = [["lo",c.id]];
  for(const k of ["cl","views","infra","adj"]) if(DEEP[k]&&DEEP[k][c.par]) DEEP[k][c.id] = DEEP[k][c.par];
- if(DEEP.city&&DEEP.city.hn&&!DEEP.city.hn.includes(c.id)) DEEP.city.hn.push(c.id);
+ const ct = DEEP.city&&DEEP.city[X.city]; if(ct&&!ct.includes(c.id)) ct.push(c.id);
 }
+window.DXT_ND = {mk,build,low,lowPr,T,SB,SR,TV,FL,S,LAI,wh};
 const NL = {
  gbayl:{n:"Thấp tầng Vinhomes Green Bay",at:"Mễ Trì, Nam Từ Liêm",st:"Đã bàn giao",m:[458,614],p2:null,tip:"Có hồ 8 ha trong khu, đơn giá cao hơn."},
  gardl:{n:"Thấp tầng Vinhomes Gardenia",at:"Hàm Nghi, Nam Từ Liêm",st:"Đã bàn giao",m:[378,584],p2:null,tip:"Nhiều liền kề để chọn, gần metro."},
