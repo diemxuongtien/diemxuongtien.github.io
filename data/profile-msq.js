@@ -331,7 +331,7 @@ window.DXT_PROFILE.msq = {
   ["Vành đai", "Đường song hành Vành đai 4", null, "run", "đã thông xe kỹ thuật"],
   ["Trục chính", "Đại lộ Tây Thăng Long, Quốc lộ 32", 2, "run", "đi Bắc Từ Liêm, Cầu Giấy"],
   ["Metro", "Metro số 4 (ga gần dự án theo quy hoạch)", 0.5, "plan", "quy hoạch, chưa có mốc khởi công"],
-  ["Metro", "Metro số 5 Văn Cao – Hòa Lạc (dọc Đại lộ Thăng Long)", 6, "build:2030", "khởi công 12/2025, chưa có mốc chạy tàu chính thức"],
+  ["Metro", "Metro số 5 Văn Cao – Hòa Lạc (dọc Đại lộ Thăng Long)", 6, "build:2030", "khởi công 12/2025, mục tiêu hoàn thành 2030, chưa công bố ngày chạy tàu"],
   ["Cầu", "Cầu Thượng Cát", null, "plan", "theo CĐT: quy hoạch"],
   ["Vành đai", "Vành đai 3.5", null, "plan", "quy hoạch"],
   ["Công viên", "Bộ 4 công viên Wellness, Adventure, Athletic, Spring Park của Wonder City", 0.3, "run", "theo trang CĐT; hoàn thiện theo đại đô thị"],

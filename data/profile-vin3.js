@@ -44,7 +44,7 @@ const lo = c => Object.assign({
 }, c);
 
 /* ========== 1. VINHOMES GREEN PARADISE (CẦN GIỜ) ========== */
-const S_GP = [
+const S_GP = [["NDH – Vinhomes Green Paradise (11/2026)","http://ndh.vn/du-an/vinhomes-green-paradise/"],["Vinhomes Market – Vinhomes Green Paradise Cần Giờ","https://market.vinhomes.vn/du-an/vinhomes-green-paradise-can-gio"],
  ["Batdongsan – nhà đất bán Vinhomes Green Paradise (xem 23/12/2026)",BDS("nha-dat-ban-vinhomes-green-paradise")],
  ["Batdongsan – cho thuê Vinhomes Green Paradise",BDS("nha-dat-cho-thue-vinhomes-green-paradise")],
  ["Trang phân phối – Vinhomes Green Paradise, phân khu, giá dự kiến","https://vinhome.com.vn/vinhomes-green-paradise-can-gio/"],
@@ -67,8 +67,8 @@ const GP_DL = "Tin ít ghi phân khu nên dùng tin cả khu: 248–471 m² kho�
 const GP_SH = "Tin rao gọi chung là nhà phố, không tách được shophouse nên chưa có khoảng giá riêng.";
 
 PR.vgpd = lo({
- short:"VGP Cần Giờ", handover:"dự kiến từ 2027", handoverShort:"căn xây sẵn đợt đầu, theo trang đại lý",
- handoverNote:"Trang đại lý ghi khoảng 7.000 căn hoàn thành trong 3–8/2027, 20 căn nhà phố đầu tiên xong 12/2026. CĐT chưa công bố ngày bàn giao từng phân khu; căn mua giãn xây thì lâu hơn.",
+ short:"VGP Cần Giờ", handover:"dự kiến phần lớn trong 2027", handoverShort:"ndh.vn ghi những căn nhà phố đầu tiên đã giao quý III/2026",
+ handoverNote:"Trang Vinhomes ghi nhà phố đầu tiên giao từ 8/2026; ndh.vn (11/2026) ghi đã giao những căn đầu trong quý III/2026, CĐT chưa có thông cáo riêng. Trang đại lý ghi khoảng 7.000 căn hoàn thành trong 3–8/2027. CĐT chưa công bố ngày bàn giao từng phân khu; căn mua giãn xây thì lâu hơn.",
  resale:"Tin rao phần lớn là hàng CĐT bán qua đại lý: hỏi rõ giá đã gồm VAT, kinh phí bảo trì, đã trừ voucher nào.",
  altTxt:"căn hộ Imperia Green Paradise cùng khu khi mở bán, hoặc liền kề Vịnh Tiên thay cho Vịnh Ngọc",
  pay:payCdt({coc:"300 triệu", hand:8, ttsNote:"Chính sách từ 19/11/2026: đóng đủ 100% trong 30 ngày được giảm 7,5%; đóng sớm từng đợt hưởng 11%/năm. Giá trong bảng là giá rao, chưa trừ khoản này.",
@@ -123,7 +123,7 @@ PR.vgpd = lo({
 DEEP.infra.vgpd = GP_INFRA;
 
 /* ========== 2. VINHOMES HẠ LONG XANH ========== */
-const S_HL = [
+const S_HL = [["Người Quan Sát – Vịnh Bình Minh 1 cất nóc (22/12/2026)","https://nguoiquansat.vn/nha-thap-tang-vinh-binh-minh-1-dong-loat-cat-noc-san-sang-don-cu-dan-tu-dau-nam-2027-334668.html"],
  ["Batdongsan – nhà đất bán Vinhomes Global Gate Hạ Long (xem 23/12/2026)",BDS("nha-dat-ban-vinhomes-global-gate-ha-long")],
  ["Trang đại lý – bảng giá Vinhomes Hạ Long Xanh 4/12/2026","https://vinhomehalongxanh.com.vn/gia-ban-vinhomes-ha-long-xanh/"],
  ["Trang đại lý – mặt bằng các phân khu","https://vinhomehalongxanh.com.vn/mat-bang-vinhomes-ha-long-xanh/"],
@@ -145,8 +145,8 @@ const HL_VC = "Tin thấp hơn hẳn là giá đã trừ voucher 30% hoặc ch�
 const HL_SH = "Shophouse chưa mở bán ở phân khu này nên chưa có giá.";
 
 PR.hlx = lo({
- short:"Hạ Long Xanh", handover:"dự kiến 2027", handoverShort:"theo trang môi giới; Vịnh Bình Minh 1 trước",
- handoverNote:"Trang môi giới ghi nhận nhà quý I–III/2027; Thiên Đường Nhiệt Đới 1 bán kiểu giãn xây khoảng 24 tháng nên có nhà muộn hơn. CĐT chưa công bố ngày bàn giao.",
+ short:"Hạ Long Xanh", handover:"dự kiến đợt đầu quý I/2027", handoverShort:"Vịnh Bình Minh 1, theo Người Quan Sát 12/2026",
+ handoverNote:"Người Quan Sát 22/12/2026: Vịnh Bình Minh 1 nhiều dãy đã cất nóc, đợt đầu bàn giao quý I/2027. Trang môi giới ghi các căn khác quý I–III/2027; Thiên Đường Nhiệt Đới 1 bán kiểu giãn xây khoảng 24 tháng nên có nhà muộn hơn. CĐT chưa công bố ngày bàn giao.",
  resale:"Tin rao phần lớn là hàng CĐT bán qua đại lý: hỏi rõ giá đã gồm VAT, kinh phí bảo trì, đã trừ voucher nào.",
  altTxt:"liền kề Thiên Đường Nhiệt Đới 1 thay cho Vịnh Bình Minh 1",
  pay:payCdt({coc:"200 triệu (căn hoàn thiện 300 triệu)", hand:8, ttsNote:"Chính sách từ 19/11/2026: trả đủ sớm được giảm 7,5%. Voucher tới 30% chỉ cho khách đủ điều kiện, cọc trước 15/12 và ký HĐMB trước 31/12/2026. Giá trong bảng chưa trừ các khoản này.",

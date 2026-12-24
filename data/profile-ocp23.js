@@ -170,9 +170,9 @@ low("op2", {
  prisk:["Giá rao thấp tầng giảm khoảng 22,7% trong 12 tháng.","Nguồn cung rất lớn, Ocean Park 3 sát bên.","Cầu Ngọc Hồi, Vành đai 4 có thể trễ mốc 2027."]
 });
 
-const OV_FUL = {devWord:"của CapitaLand", handed:false, handover:"đợt 1 quý IV/2026, đợt 2 quý IV/2027", handoverShort:"mốc dự kiến, chưa xác nhận đã bàn giao - liên hệ Nguyễn Tâm để được cập nhật",
+const OV_FUL = {devWord:"của CapitaLand", handed:false, handover:"đợt 1 quý IV/2026, đợt 2 quý IV/2027", handoverShort:"mốc công bố; chưa có tin bàn giao chính thức, đợt 1 có thể sang quý I/2027",
  buyWord:"Mua", priceWord:"giá rao", priceLbl:"tin rao Batdongsan 12/2026",
- lapnay:[46,"Chưa xác nhận đã bàn giao: đợt 1 The Fullton Edition dự kiến quý IV/2026, đợt 2 The Fullton Regal dự kiến quý IV/2027."],
+ lapnay:[46,"Tới 24/12/2026 chưa có thông tin bàn giao chính thức: đợt 1 The Fullton Edition mốc quý IV/2026, có thể sang quý I/2027; đợt 2 The Fullton Regal dự kiến quý IV/2027."],
  phap:[74,"CĐT riêng (CapitaLand và Far East Organization), không phải Vinhomes. Sở Xây dựng Hưng Yên xác nhận 349 căn đủ điều kiện bán (7/2026); đất đang thế chấp VietinBank, phải giải chấp từng căn trước khi ký HĐMB. Thời hạn sở hữu xem đúng trong HĐMB.",[["Hình thức","mua CĐT hoặc chuyển nhượng HĐMB"],["Đủ điều kiện bán","349 căn (7/2026)"]]],
  cdt:[84,"CapitaLand (Singapore) và Far East Organization: đã bàn giao nhiều dự án ở Hà Nội, TP.HCM.",[["Phát triển","CapitaLand, Far East Organization"]]],
  xd:[80,"Một số nguồn ghi bàn giao hoàn thiện mặt ngoài, thô bên trong, nguồn khác ghi bán hoàn thiện: xem danh mục trong HĐMB.",[["Bàn giao","theo HĐMB"]]],
@@ -216,7 +216,7 @@ low("op3", {
   khanTxt:[30,"Khoảng 8.458 căn, Ocean Park 2 sát bên thêm khoảng 12.641 căn: nguồn cung cùng loại rất lớn."],
   nice2:"căn đã hoàn thiện, gần Paradise Bay hoặc công viên", tang:TANG(64,"Nhìn 3–5 năm: cùng hưởng hạ tầng 2027 với Ocean Park 2. Bù lại cư dân thưa hơn, nguồn cung lớn."),
   giugia:[48,"Giá rao giảm khoảng 17,9% trong 12 tháng: chưa giữ giá."],
-  buy:[["ok","Liền kề Vịnh Thiên Đường khoảng 9,3–21,5 tỷ: nhiều tin cho thuê nhất khu (10–24 triệu), gần Paradise Bay."],["ok","Liền kề Thời Đại khoảng 6,35–9,2 tỷ: bàn giao sớm nhất, tổng tiền thấp."],["ok","Tứ lập Ánh Dương 120 m² khoảng 12,8–13,5 tỷ: đơn giá khoảng 107–113 tr/m² đất."],["warn","Shophouse: 19 tin cho thuê khoảng 10–35 triệu, chỉ mua khi đã có khách thuê thật."],["warn","The Fullton: khu đóng cao cấp, nhưng nhiều tin cắt lỗ đợt 1, chưa xác nhận bàn giao."],["bad","Đơn lập: ít người mua lại, khó bán nhanh."]],
+  buy:[["ok","Liền kề Vịnh Thiên Đường khoảng 9,3–21,5 tỷ: nhiều tin cho thuê nhất khu (10–24 triệu), gần Paradise Bay."],["ok","Liền kề Thời Đại khoảng 6,35–9,2 tỷ: bàn giao sớm nhất, tổng tiền thấp."],["ok","Tứ lập Ánh Dương 120 m² khoảng 12,8–13,5 tỷ: đơn giá khoảng 107–113 tr/m² đất."],["warn","Shophouse: 19 tin cho thuê khoảng 10–35 triệu, chỉ mua khi đã có khách thuê thật."],["warn","The Fullton: khu đóng cao cấp, nhưng nhiều tin cắt lỗ đợt 1, chưa có tin bàn giao chính thức."],["bad","Đơn lập: ít người mua lại, khó bán nhanh."]],
   risk:["Hỏi văn bản: ai xác nhận chuyển nhượng, ai cấp sổ sau khi công ty sở hữu dự án đổi chủ 12/2025.",{cash:"Trả thẳng: chỉ thanh toán phần lớn khi công chứng sang tên hoặc CĐT đã xác nhận chuyển nhượng.",loan:"Mua lại không có hỗ trợ lãi của CĐT: bạn chịu lãi ngân hàng ngay; giá định giá có thể thấp hơn giá mua."},"Tính thêm tiền hoàn thiện bên trong: nhà thô và nhà đã làm 5 tầng có thang máy chênh nhau nhiều.","Lợi suất thuê thấp (khoảng 1–2%/năm): không mua thấp tầng để lấy dòng tiền."],
   pick:"Để ở: liền kề đã hoàn thiện ở Thời Đại hoặc Vịnh Thiên Đường, gần Paradise Bay. Thích khu đóng: song lập Vịnh Xanh. Trước khi cọc, so với căn cùng giá ở Ocean Park 2 vì bên đó tiện ích đủ hơn.",
   src:[["Batdongsan – bán biệt thự, liền kề Ocean Park 3 (xem 24/12/2026)",BDS("ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-3")],["Batdongsan – bán shophouse Ocean Park 3",BDS("ban-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-3")],["Batdongsan – cho thuê biệt thự, liền kề Ocean Park 3",BDS("cho-thue-nha-biet-thu-lien-ke-vinhomes-ocean-park-3")],["Batdongsan – cho thuê shophouse Ocean Park 3",BDS("cho-thue-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-3")],["Batdongsan – bán The Fullton",BDS("ban-nha-biet-thu-lien-ke-the-fullton")],S_PK3,S_PL3,S_TT,S_FUL,S_CH3,S_VE]
@@ -231,7 +231,7 @@ low("op3", {
 /* The Fullton: lời khuyên, rủi ro, cách trả riêng, không dùng chính sách của Vinhomes */
 Object.assign(OV_FUL, {
  pick:"Song lập đợt 2 (Fullton Regal) có tin từ 110–119 tr/m² đất, chờ tới quý IV/2027; đợt 1 (Fullton Edition) ưu tiên tin cắt lỗ thật, gần công viên nội khu. Luôn so với song lập Ngọc Trai, Vịnh Xanh trong Ocean City.",
- risk:["Đất đang thế chấp VietinBank: đòi thư giải chấp đúng căn trước khi ký HĐMB.","Căn bán lại: xem HĐMB gốc, số tiền bên bán đã đóng, xác nhận chuyển nhượng của CĐT.",{cash:"Trả thẳng: chỉ thanh toán phần lớn khi đã ký chuyển nhượng HĐMB có CĐT xác nhận.",loan:"Hỏi ngân hàng có nhận thế chấp HĐMB The Fullton không; tự vay thì chịu lãi ngay, chưa có tiền thuê."},"Mốc bàn giao đợt 1 quý IV/2026 chưa được xác nhận: hỏi tiến độ đúng căn.","Tệp người mua lại hẹp vì tổng tiền từ khoảng 16 tỷ."],
+ risk:["Đất đang thế chấp VietinBank: đòi thư giải chấp đúng căn trước khi ký HĐMB.","Căn bán lại: xem HĐMB gốc, số tiền bên bán đã đóng, xác nhận chuyển nhượng của CĐT.",{cash:"Trả thẳng: chỉ thanh toán phần lớn khi đã ký chuyển nhượng HĐMB có CĐT xác nhận.",loan:"Hỏi ngân hàng có nhận thế chấp HĐMB The Fullton không; tự vay thì chịu lãi ngay, chưa có tiền thuê."},"Mốc đợt 1 quý IV/2026, chưa có thông tin bàn giao chính thức: hỏi tiến độ đúng căn.","Tệp người mua lại hẹp vì tổng tiền từ khoảng 16 tỷ."],
  nice2:"song lập gần công viên nội khu", fin:Object.assign({}, PR.op3.fin, {zeroTxt:"hỗ trợ lãi (nếu có) theo chính sách CapitaLand, chỉ khi mua trực tiếp CĐT", note:"The Fullton chưa có sổ: vay thì thế chấp HĐMB, hỏi ngân hàng trước."}),
  rr:[66,"Chưa xác nhận đã bàn giao, đất đang thế chấp ngân hàng: rủi ro chính là tiến độ, giải chấp và phần tiền phải đóng trước khi nhận nhà."],
  pay:(() => { const y = clone(PR.op3.pay);
@@ -341,7 +341,7 @@ const S_THUE = ["Batdongsan – cho thuê Lumière SpringBay (giá thuê tham kh
 
 hi({id:"lsb", park:"op2", name:"Lumière SpringBay", short:"LSB", dev:"của Masterise Homes", paid:0.7, hand:1, pm:[63,86],
  alias:["lumiere springbay","springbay","spring bay","lumiere ocean park 2","toa vida","toa feliz","toa fira","toa amor"],
- ho:"đang nhận nhà từ 12/2026", hoShort:"theo tin rao; tài liệu bán hàng ghi quý I/2027", hoNote:"Nhiều tin rao 12/2026 ghi nhận nhà ngay hoặc nhận tháng 12/2026 ở tòa L1, L2, Z2, đã có 6 tin cho thuê; tài liệu bán hàng ghi quý I/2027. Liên hệ Nguyễn Tâm để được xác nhận mốc đúng căn.",
+ ho:"đang nhận nhà từ 12/2026", hoShort:"theo tin rao; tài liệu bán hàng ghi quý I/2027", hoNote:"Nhiều tin rao 12/2026 ghi nhận nhà ngay hoặc nhận tháng 12/2026 ở tòa L1, L2, Z2, đã có 6 tin cho thuê; mốc công bố quý I/2027, cất nóc 2/10/2025. Liên hệ Nguyễn Tâm để được xác nhận mốc đúng căn.",
  alt:"Masteri Trinity Square cùng Masterise, giá mềm hơn",
  zone:"Lumière SpringBay (Masterise Homes) gồm 4 tòa L1 Amor, L2 Vida, Z1 Fira, Z2 Feliz, 27 tầng, khoảng 1.800–1.900 căn, sát công viên sóng và K-Town. CĐT đã bán hết, chủ yếu mua lại",
  at:"Sát công viên sóng Royal Wave Park 18 ha và phố K-Town.",
@@ -501,7 +501,7 @@ hi({id:"ioc", park:"op2", name:"Imperia Ocean City", short:"IOC", dev:"của MIK
 
 hi({id:"mel", park:"op3", name:"Masteri Era Landmark", short:"Era", tw:"phân khu", dev:"của Masterise Homes", handed:false, fromCdt:true, paid:0.3, hand:12, pm:[57,73],
  alias:["masteri era landmark","era landmark","masteri era","masteri ocean park 3","masterise ocean park 3","the spark","the vision","the flow"],
- ho:"dự kiến quý IV/2027", hoShort:"trang môi giới 10/2026; CĐT chưa công bố", hoNote:"Trang môi giới (10/2026) ghi quý IV/2027; tòa C3Z3 cất nóc 17/10/2026. CĐT chưa công bố ngày chính thức.",
+ ho:"dự kiến quý IV/2027 – quý I/2028", hoShort:"theo các trang bán hàng; CĐT chưa công bố", hoNote:"Trang tổng hợp 11/2026 ghi quý IV/2027, nhiều trang bán hàng ghi quý I/2028; tòa C3Z3 cất nóc 17/10/2026. CĐT chưa công bố ngày chính thức.",
  alt:"Masteri Trinity Square ở Ocean Park 2 cùng Masterise, nhận nhà đầu 2027",
  zone:"Masteri Era Landmark (Masterise Homes) gồm 10 tòa khoảng 28 tầng trên 11,2 ha ở Ocean Park 3, 3 phân khu The Spark, The Vision, The Flow. Ra mắt 11/2025",
  at:"Khu căn hộ Masterise duy nhất trong Ocean Park 3.",

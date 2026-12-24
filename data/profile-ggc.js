@@ -74,7 +74,7 @@ function build(c){
  pay.src = `Tin rao ${c.name} trên Batdongsan 12/2026 (giá rao); phần đã đóng theo tiến độ HĐMB thường gặp, hỏi HĐMB gốc; lãi ưu đãi thị trường 12/2026`;
  const pr = Object.assign(clone(LOP), {
   updated: "24/12/2026", short: c.short, devWord: c.dev==="mik"?"của MIK Group":"của Masterise Homes", handed: false,
-  handover: c.ho, handoverShort: "đang xây; " + c.ho, handoverNote: c.hoNote,
+  handover: c.ho, handoverShort: c.hoS || "đang xây; " + c.ho, handoverNote: c.hoNote,
   priceLbl: "tin rao Batdongsan 12/2026",
   resale: `Giá chuyển nhượng là giá trọn gói: bạn trả bên bán phần họ đã đóng CĐT (khoảng ${Math.round(paid*100)}% HĐMB, trừ phần họ chịu lỗ), rồi tự đóng CĐT các đợt còn lại cộng bảo trì. Hỏi xem HĐMB gốc để biết mức giảm thật.`,
   altTxt: c.alt, pay,
@@ -139,7 +139,7 @@ const NBO = (except) => [
 /* ===== Masteri Grand Avenue ===== */
 build({id: "mga", name: "Masteri Grand Avenue", short: "MGA", short0: "Masteri Grand", dev: "ms", paid: 0.65, hand: 8,
  alias: ["masteri grand avenue","grand avenue","masteri co loa","masterise co loa","mga","the sunrise","the sunset","toa mas co loa"],
- ho: "dự kiến 2027", hoNote: "Theo trang môi giới: mở bán từ quý 4/2024, dự kiến bàn giao 2027. CĐT chưa công bố ngày bàn giao chính thức.",
+ ho: "dự kiến quý 3/2027", hoS: "đã cất nóc 16/12/2026, CĐT chưa công bố ngày", hoNote: "Đã cất nóc 16/12/2026 (Người Quan Sát). Trang tổng hợp 11/2026 ghi bàn giao quý 3/2027, một trang khác ghi quý 2/2027. CĐT chưa công bố ngày bàn giao chính thức.",
  alt: "The Continental (MIK) cùng khu giá thấp hơn, hoặc Lumière Prime Hills cùng Masterise",
  nearby: NBO("Masteri Grand"),
  zone: "Masteri Grand Avenue (Masterise Homes) nằm ở phân khu Thịnh Vượng, Vinhomes Global Gate: 2 tòa S1 The Sunrise, S2 The Sunset, khoảng 1.640 căn (trang môi giới). Dự kiến bàn giao 2027, sớm nhất các dự án căn hộ trong khu",
@@ -151,7 +151,7 @@ build({id: "mga", name: "Masteri Grand Avenue", short: "MGA", short0: "Masteri G
  giugia: [64, "Thương hiệu Masteri, bàn giao sớm nhất khu. Nhưng nhiều tin cắt lỗ: giá ngắn hạn chưa giữ được."],
  buy: [["ok", "2BR (2PN 56–60 m²) khoảng 5,5–6,9 tỷ: dòng nhiều tin, chọn view hồ, Triển lãm."], ["ok", "Studio 27–28 m² khoảng 2,9–3,75 tỷ, 1BR 34 m² khoảng 3,2–3,6 tỷ: tổng tiền thấp."], ["warn", "1BR+ khoảng 4,2–5,6 tỷ, 3BR 81–82 m² khoảng 7–9,9 tỷ: ít tin, giá lệch nhiều."]],
  pick: "Đẹp nhất là 2PN view hồ trung tâm hoặc Trung tâm Triển lãm, tầng trung trở lên. Tránh căn nhìn thẳng khu thấp tầng, đường lớn.",
- src: [["Batdongsan – bán căn hộ Masteri Grand Avenue (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-grand-avenue"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
+ src: [["Batdongsan – bán căn hộ Masteri Grand Avenue (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-grand-avenue"], ["Người Quan Sát – cất nóc 5 tòa 45 tầng (16/12/2026)", "https://nguoiquansat.vn/dong-loat-cat-noc-5-toa-thap-45-tang-tai-cua-ngo-thu-do-333942.html"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([54,"Giá rao 92–122 tr/m², nhiều tin cắt lỗ.",[["Giá rao 12/2026","khoảng 92–122 tr/m²"]]],[48,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 20 tin"]]],[50,"Bàn giao sớm nhất khu.",[["Bàn giao","dự kiến 2027"]]],[58,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[62,"Studio, 1PN tổng tiền thấp.",[["2PN","khoảng 5,5–6,9 tỷ"]]],[74,"Chuyển nhượng HĐMB, chưa bàn giao.",[["Hình thức","chuyển nhượng HĐMB"]]],[36,"Chưa có tiền thuê tới khi bàn giao.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC, chọn đúng căn: Masteri cùng khu bàn giao sớm nhất (2027), nhiều tin bán dưới giá HĐMB.",
  text: "Dự án căn hộ Masterise trong Vinhomes Global Gate (phân khu Thịnh Vượng), 2 tòa S1 The Sunrise, S2 The Sunset, dự kiến bàn giao 2027. Tin rao chuyển nhượng 12/2026 nhiều tin cắt lỗ.",
@@ -170,9 +170,9 @@ build({id: "mga", name: "Masteri Grand Avenue", short: "MGA", short0: "Masteri G
 });
 
 /* ===== Lumière Prime Hills ===== */
-build({id: "lph", name: "Lumière Prime Hills", short: "LPH", short0: "Prime Hills", dev: "ms", paid: 0.4, hand: 18,
+build({id: "lph", name: "Lumière Prime Hills", short: "LPH", short0: "Prime Hills", dev: "ms", paid: 0.4, hand: 20,
  alias: ["lumiere prime hills","prime hills","lumiere prime hill","lumiere co loa","cityline","skyline","toa a1","lph"],
- ho: "dự kiến 2028", hoNote: "Theo trang môi giới: mở bán từ quý 2/2025, dự kiến bàn giao 2028. CĐT chưa công bố ngày bàn giao chính thức.",
+ ho: "dự kiến quý 3/2028", hoS: "đã cất nóc 16/12/2026, CĐT chưa công bố ngày", hoNote: "Đã cất nóc 16/12/2026 (Người Quan Sát). Trang tổng hợp 11/2026 ghi bàn giao quý 3/2028. CĐT chưa công bố ngày bàn giao chính thức.",
  alt: "Masteri Grand Avenue cùng Masterise bàn giao sớm hơn, hoặc The Continental giá thấp hơn",
  nearby: NBO("Prime Hills"),
  zone: "Lumière Prime Hills (Masterise Homes) nằm ở phân khu Tinh Hoa, Vinhomes Global Gate: 2 tòa A1 Cityline, B1 Skyline (trang môi giới). Tin rao ghi view sông Hồng, bể bơi resort nội khu. Dự kiến bàn giao 2028",
@@ -184,7 +184,7 @@ build({id: "lph", name: "Lumière Prime Hills", short: "LPH", short0: "Prime Hil
  giugia: [62, "Thương hiệu Lumière; nhưng nhiều tin tặng voucher, chiết khấu: giá ngắn hạn chưa giữ được."],
  buy: [["ok", "Studio 25,7–29,6 m² khoảng 2,5–3 tỷ: tổng tiền thấp nhất khu, có tin ghi hỗ trợ lãi 0% tới 3/2028."], ["ok", "2BR 57–61 m² khoảng 5,7–6,9 tỷ: chọn view sông Hồng, hồ."], ["warn", "1BR+ khoảng 4,5–5,6 tỷ: tin ghi tặng voucher 1 tỷ, so giá sau voucher."], ["warn", "3BR 78–90 m² khoảng 8,65–9,5 tỷ: ít tin; Duplex, Penthouse chưa có giá đáng tin."]],
  pick: "Đẹp nhất là căn tầng trung trở lên view sông Hồng hoặc hồ trung tâm; tránh căn nhìn thẳng khu thấp tầng.",
- src: [["Batdongsan – bán căn hộ Lumière Prime Hills (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-prime-hills"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
+ src: [["Batdongsan – bán căn hộ Lumière Prime Hills (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-prime-hills"], ["Người Quan Sát – cất nóc 5 tòa 45 tầng (16/12/2026)", "https://nguoiquansat.vn/dong-loat-cat-noc-5-toa-thap-45-tang-tai-cua-ngo-thu-do-333942.html"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([52,"Giá rao 92–124 tr/m², nhiều tin tặng voucher.",[["Giá rao 12/2026","khoảng 92–124 tr/m²"]]],[48,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 20 tin"]]],[46,"Bàn giao 2028.",[["Bàn giao","dự kiến 2028"]]],[58,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[62,"Studio tổng tiền thấp.",[["Studio","khoảng 2,5–3 tỷ"]]],[72,"Chuyển nhượng HĐMB, bàn giao 2028.",[["Hình thức","chuyển nhượng HĐMB"]]],[32,"Chưa có tiền thuê tới 2028.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC, chọn đúng căn: dòng Lumière, bàn giao 2028, nhiều tin tặng voucher.",
  text: "Dự án căn hộ dòng Lumière của Masterise trong Vinhomes Global Gate (phân khu Tinh Hoa), 2 tòa A1 Cityline, B1 Skyline, dự kiến bàn giao 2028.",
@@ -241,7 +241,7 @@ build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence 
 /* ===== The Continental – Imperia Signature (MIK) ===== */
 build({id: "tcn", name: "The Continental (Imperia Signature)", short: "TCN", short0: "Continental", dev: "mik", paid: 0.5, hand: 12,
  alias: ["the continental","continental","imperia signature","imperia signature co loa","imperia co loa","mik co loa","atlantic","pacific","toa y4","toa y5","tcn"],
- ho: "dự kiến khoảng 2027–2028", hoNote: "CĐT MIK Group chưa công bố ngày bàn giao chính thức; nguồn môi giới cũ ghi khoảng quý 3/2027, một số tin rao ghi thanh toán giãn tới 2028. Hỏi CĐT mốc đúng tòa.",
+ ho: "dự kiến cuối 2027 – đầu 2028", hoNote: "Trang môi giới ghi cuối 2027 – đầu 2028; cuối 9/2026 công trường lên khoảng tầng 22. CĐT MIK Group chưa công bố ngày bàn giao chính thức. Hỏi CĐT mốc đúng tòa.",
  alt: "Masteri Grand Avenue (Masterise) bàn giao 2027, giá cao hơn",
  nearby: NBO("Continental"),
  zone: "The Continental (dòng Imperia Signature, MIK Group) nằm ở phân khu Thịnh Vượng, Vinhomes Global Gate: 2 tòa Y4 Atlantic, Y5 Pacific, khoảng 1.706 căn (trang môi giới). Tin rao ghi view hồ trung tâm, Trung tâm Triển lãm, bể bơi nội khu. Giá thấp nhất các dự án căn hộ trong khu",
@@ -273,7 +273,7 @@ build({id: "tcn", name: "The Continental (Imperia Signature)", short: "TCN", sho
 /* ===== The Cosmopolitan (MIK) ===== */
 build({id: "cos", name: "The Cosmopolitan", short: "COS", short0: "Cosmopolitan", dev: "mik", paid: 0.4, hand: 14,
  alias: ["the cosmopolitan","cosmopolitan","cosmopolitan co loa","cosmopolitan global residences","mayfair","monaco","madison","toa m1","toa m2","toa m3","cos"],
- ho: "dự kiến quý 1/2028", hoNote: "Theo trang môi giới: dự kiến bàn giao quý 1/2028. CĐT MIK Group chưa công bố ngày bàn giao chính thức.",
+ ho: "dự kiến quý 1/2028", hoNote: "Lịch thanh toán trên trang môi giới ghi bàn giao quý 1/2028, một trang khác ghi quý 2/2028. CĐT MIK Group chưa công bố ngày bàn giao chính thức.",
  alt: "The Continental cùng MIK nhiều tin hơn, hoặc Masteri Grand Avenue bàn giao 2027",
  nearby: NBO("Cosmopolitan"),
  zone: "The Cosmopolitan (MIK Group) nằm ở phân khu Cát Tường, Vinhomes Global Gate: 3 tòa M1 Mayfair, M2 Monaco, M3 Madison, khoảng 2.184 căn (trang môi giới), gần Vincom theo quy hoạch, view cầu Tứ Liên, Trung tâm Triển lãm. Dự kiến bàn giao quý 1/2028",

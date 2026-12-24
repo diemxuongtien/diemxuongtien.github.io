@@ -112,9 +112,9 @@ PR.ggcl = {
   ["Trục chính", "Đường Trường Sa (Quốc lộ 5 kéo dài)", null, "run", "đã vận hành"],
   ["Triển lãm", "Trung tâm Triển lãm Việt Nam khoảng 90 ha", 0.5, "run", "khánh thành 19/8/2025"]
  ],
- ngoai: [64, "Đã vận hành: Trung tâm Triển lãm Việt Nam khoảng 90 ha (khánh thành 19/8/2025, nơi tổ chức Triển lãm thành tựu 80 năm Quốc khánh). Theo trang môi giới (chưa xác nhận đã mở): hồ trung tâm khoảng 22–32 ha, công viên Xứ Sở Thần Tiên khoảng 5,6 ha, Vincom Mega Mall khoảng 3 ha, Vinschool, Brighton College, phòng khám đa khoa, khách sạn JW Marriott. "
+ ngoai: [64, "Đã vận hành: Trung tâm Triển lãm Việt Nam khoảng 90 ha (khánh thành 19/8/2025, nơi tổ chức Triển lãm thành tựu 80 năm Quốc khánh). Hồ trung tâm khoảng 22–32 ha và công viên Xứ Sở Thần Tiên khoảng 5,6 ha đã mở từ 30/4/2025 (trang tổng hợp 11/2026). Vincom Mega Mall khoảng 3 ha từng dự kiến khai trương 30/4/2026, tới 12/2026 chưa có công bố mở cửa. Theo quy hoạch, trang môi giới ghi: Vinschool, Brighton College, phòng khám đa khoa, khách sạn JW Marriott. "
   + "Chưa có: biển hồ tắm được, công viên nước như Ocean Park. Ngoài khu: 14 trường học địa phương trong bán kính 2 km (gần nhất Mầm non Thành Loa khoảng 160 m); di tích Cổ Loa; tới Hồ Tây qua cầu Nhật Tân.",
-  [["Trung tâm Triển lãm Việt Nam", "khoảng 90 ha, khánh thành 8/2025"], ["Hồ trung tâm", "khoảng 22–32 ha (nguồn môi giới lệch nhau)"], ["Vincom Mega Mall", "theo quy hoạch, chưa xác nhận đã mở"], ["Biển hồ, công viên nước", "chưa có"]]],
+  [["Trung tâm Triển lãm Việt Nam", "khoảng 90 ha, khánh thành 8/2025"], ["Hồ trung tâm", "khoảng 22–32 ha (nguồn môi giới lệch nhau)"], ["Xứ Sở Thần Tiên", "khoảng 5,6 ha, mở 30/4/2025"], ["Vincom Mega Mall", "chưa có công bố mở cửa (12/2026)"], ["Biển hồ, công viên nước", "chưa có"]]],
  qh: [80, "Phía Bắc Hà Nội đang được đầu tư: Trung tâm Triển lãm đã vận hành, cầu Tứ Liên đang làm, Đông Anh lên quận. Rủi ro: tiện ích trong khu còn đang hoàn thiện theo phân khu."],
  noi: [78, "Tiện ích chung đại đô thị theo CĐT, đang hoàn thiện theo khu: hồ điều hòa, công viên Xứ Sở Thần Tiên, bể bơi, đường dạo ven hồ, trung tâm thương mại, trường học. Thấp tầng có tiểu khu biệt thự đóng ở Tinh Hoa."],
  cd: [70, "Cư dân thấp tầng: gia đình khá giả phía Bắc Hà Nội, người kinh doanh trên trục đối diện chung cư, Trung tâm Triển lãm; khu đang về dân."],
@@ -158,7 +158,7 @@ PR.ggcl = {
   "Lợi suất thuê thấp (liền kề khoảng 1%/năm): không mua thấp tầng Global Gate để lấy dòng tiền."
  ],
  pick: "Để ở: liền kề gần hồ, công viên ở Tinh Hoa nếu đủ tiền, Cát Tường nếu cần giá mềm và gần Vincom, trường học. Kinh doanh: trục đối diện chung cư, Trung tâm Triển lãm, nhưng xem khách thuê thật trước.",
- src: [
+ src: [["Trang tổng hợp – tiện ích Vinhomes Global Gate (11/2026)","https://duanvinhomes.vn/tin-tuc/tien-ich-vinhomes-global-gate/"],
   ["Batdongsan – dự án Vinhomes Global Gate (xem 22/12/2026)", "https://batdongsan.com.vn/du-an-khu-do-thi-moi-dong-anh/vinhomes-global-gate-pj4826"],
   ["Batdongsan – bán biệt thự, liền kề Vinhomes Global Gate", "https://batdongsan.com.vn/ban-nha-biet-thu-lien-ke-vinhomes-global-gate"],
   ["Batdongsan – bán shophouse Vinhomes Global Gate", "https://batdongsan.com.vn/ban-shophouse-nha-pho-thuong-mai-vinhomes-global-gate"],

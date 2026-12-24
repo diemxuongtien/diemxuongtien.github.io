@@ -45,7 +45,7 @@ const SB = (n,s) => [`Batdongsan – bán ${n} (xem 24/12/2026)`, BDS("ban-can-h
 
 /* ===== phần dùng chung cả khu ===== */
 const INFRA = [
- ["Metro", "Metro số 5 Văn Cao – Hòa Lạc (dọc Đại lộ Thăng Long)", 1, "build:2030", "khởi công 12/2025, chưa có mốc chạy tàu chính thức"],
+ ["Metro", "Metro số 5 Văn Cao – Hòa Lạc (dọc Đại lộ Thăng Long)", 1, "build:2030", "khởi công 12/2025, mục tiêu hoàn thành 2030, chưa công bố ngày chạy tàu"],
  ["Đường lớn", "Đại lộ Thăng Long, Vành đai 3 trên cao", null, "run", "đang khai thác"],
  ["Vành đai", "Đường song hành Vành đai 4", null, "run", "thông xe kỹ thuật 6/2026"],
  ["Thể thao", "Sân vận động Quốc gia Mỹ Đình, Trung tâm Hội nghị Quốc gia", 4, "run", "đang hoạt động"],

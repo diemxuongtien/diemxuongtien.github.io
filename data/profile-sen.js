@@ -54,7 +54,7 @@ window.DXT_PROFILE.sen = {
  handed: false,
  handover: "dự kiến quý 2/2027",
  handoverShort: "3 tòa đã cất nóc 5/2026; dự kiến quý 2/2027",
- handoverNote: "Theo trang tiến độ CapitaLand: khởi công 10/2024, cất nóc cả 3 tòa 5/2026, tháng 10/2026 đang hoàn thiện căn hộ, sơn ngoài, cảnh quan; nhà để xe dự kiến hoạt động 2027. Trang phân phối ghi tòa The Senique I bàn giao dự kiến quý 2/2027; một số nguồn ghi 8/2027. CĐT chưa công bố ngày bàn giao chính thức từng tòa.",
+ handoverNote: "Theo trang tiến độ CapitaLand: khởi công 10/2024, cất nóc cả 3 tòa 5/2026, tháng 10/2026 đang hoàn thiện căn hộ, sơn ngoài, cảnh quan; nhà để xe dự kiến hoạt động 2027. Trang phân phối ghi tòa The Senique I bàn giao dự kiến quý 2/2027; một số nguồn ghi 8/2027. CapitaLand công bố khi khởi công: hoàn thành năm 2027. CĐT chưa công bố ngày bàn giao chính thức từng tòa.",
  priceDate: "12/2026",
  priceLbl: "tin rao chuyển nhượng Batdongsan 12/2026",
  payNames: {cn: "giá chuyển nhượng"},
@@ -243,7 +243,7 @@ window.DXT_PROFILE.sen = {
   "Hỏi ai chịu thuế TNCN 2%, phí công chứng, phí chuyển nhượng; kinh phí bảo trì 2% đóng khi nhận nhà."
  ],
  pick: "Đẹp nhất là 3PN hoặc 2PN 64 m² góc, ban công Đông Nam nhìn biển hồ, từ tầng trung trở lên. Tránh căn sát đường Đại Tây Dương và 2PN 54 m² đang bị cắt lỗ nhiều nếu không trả được giá thấp.",
- src: [
+ src: [["CapitaLand – khởi công The Senique Hanoi (17/10/2024)","https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2024/capitaland-development-khi-cong-the-senique-hanoi--d-an-th-ba-c-.html"],
   ["CapitaLand – trang chính thức The Senique Hanoi", "https://www.capitaland.com/sites/theseniquehanoi/vn/index.html"],
   ["CapitaLand – tiến độ xây dựng The Senique Hanoi (tới 10/2026)", "https://www.capitaland.com/sites/theseniquehanoi/vn/progress.html"],
   ["Báo Đầu tư – CapitaLand khởi công dự án 2.150 căn hộ tại Gia Lâm (10/2024)", "https://baodautu.vn/capitaland-khoi-cong-du-an-2150-can-ho-tai-gia-lam-d227696.html"],

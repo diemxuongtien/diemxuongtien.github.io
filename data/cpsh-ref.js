@@ -48,7 +48,7 @@ const REF = {
  hlx: {name: "Vinhomes Hạ Long Xanh", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
  oly: {name: "Vinhomes Global Centre", none: "Khu đô thị chưa mở bán, chưa có phí để tham khảo."},
  vwc: {name: "Vinhomes Wonder City", none: "Khu đô thị mới, chưa có dự án nào đang vận hành để tham khảo phí."},
- vri: {name: "Vinhomes Royal Island", none: "Chưa tìm được biểu phí của Royal Island: hỏi ban quản lý, CĐT."},
+ vri: {name: "Vinhomes Royal Island", src: "trang Vinhomes Market của Vinhomes, chưa VAT", rows: [["Thấp tầng Royal Island", "16.000 đ/m²/tháng với chủ nhà, 30.000 đ/m²/tháng với khách thuê shophouse"]]},
  tgc: {name: "The Global City", none: "Trong khu mới có tòa căn hộ đầu tiên nhận nhà, chưa có biểu phí để tham khảo."}
 };
 /* dự án nào thuộc khu nào */
@@ -120,13 +120,24 @@ if(op1&&op1.towers){
 /* Ocean Park 2, 3: thấp tầng theo phân khu đóng / mở; căn hộ chưa có biểu phí */
 for(const [id, closed, txt] of [["op2",["NT","DD"],"Ngọc Trai, Đảo Dừa"],["op3",["VX","DN"],"Vịnh Xanh, Đảo Ngọc"]]){
   set(id, {cpshFee: [14000, 16000], cpsh: [68, `Phí dịch vụ thấp tầng tính theo m² đất: phân khu mở 14.000 đ/m² đất/tháng, phân khu đóng ${txt} 16.000 (chưa VAT); thêm hoàn thiện, bảo trì, sửa chữa nhà.`],
-   cpshNote: "Mức phí theo " + SRC_OP + ", khớp bài của Vinhomes Market 9/2024; hỏi ban quản lý mức đang thu."});
+   cpshNote: "Mức phí theo " + SRC_OP + ", khớp trang Vinhomes Market của Vinhomes; hỏi ban quản lý mức đang thu."});
   if(PR[id]&&PR[id].towers) for(const [k,t] of Object.entries(PR[id].towers)) if(k!=="FUL") t.cpshFee = closed.includes(k) ? [16000,16000] : [14000,14000];
 }
 if(PR.op3&&PR.op3.towers&&PR.op3.towers.FUL&&PR.op3.towers.FUL.ov) Object.assign(PR.op3.towers.FUL.ov, {cpshFee: null, cpsh: [58, "The Fullton do CapitaLand vận hành riêng: chưa công bố biểu phí."], cpshNote: ASK});
 for(const id of ["lsb","mtq","mgc","loc","ioc","mel","cto"]) set(id, {cpshFee: null, cpshNote: "Phí quản lý: chưa công bố biểu phí chính thức. " + ASK + refTxt(id)});
+/* Royal Island: phí theo trang Vinhomes Market */
+set("vri", {cpshFee: [16000, 16000], cpsh: [66, "Phí dịch vụ thấp tầng 16.000 đ/m²/tháng với chủ nhà, 30.000 đ/m²/tháng với khách thuê shophouse (chưa VAT); thêm hoàn thiện, bảo trì, sửa chữa nhà."],
+ cpshNote: "Mức phí theo trang Vinhomes Market của Vinhomes, có thể đổi theo thời điểm; hỏi ban quản lý mức đang thu."});
+set("vtl", {cpsh: [62, "Một cư dân nhà song lập 130 m² đất kể phí dịch vụ 1,7 triệu/tháng, tức khoảng 13.000 đ/m² đất (Afamily 4/2024). Khách mua đợt đầu năm 2016 từng được tặng 10 năm phí quản lý: hỏi căn đó còn ưu đãi không. Chi phí lớn là bảo trì, sửa nhà."],
+ cpshNote: "Mức của năm 2024, chưa phải biểu phí chính thức. " + ASK});
+set("vmar", {cpsh: [62, "Chưa tìm được đơn giá phí quản lý riêng của Marina; tin cho thuê thường ghi giá đã gồm phí quản lý. Tham khảo thấp tầng Vinhomes khác ở Hải Phòng: Royal Island 16.000 đ/m²/tháng (trang Vinhomes), Imperia 11.500–13.500 đ/m²/tháng (trang môi giới). Chi phí lớn là bảo trì, sửa nhà."],
+ cpshNote: ASK});
+set("rvs", {cpsh: [62, "Trang môi giới (12/2026) ghi phí dịch vụ khoảng 14.000 đ/m² đất/tháng; bài cũ 2022 ghi 12.300. Chi phí lớn là bảo trì, sửa nhà."],
+ cpshNote: "Chưa phải biểu phí chính thức. " + ASK});
+set("imhp", {cpsh: [62, "Một trang môi giới ghi phí quản lý biệt thự 13.500, liền kề 12.500, shophouse 11.500 đ/m²/tháng; gửi ô tô 800.000, xe máy 120.000 đ/tháng. Thêm bảo trì, sửa nhà."],
+ cpshNote: "Bài không ghi ngày, chưa phải biểu phí chính thức. " + ASK});
 /* Smart City: mức phí theo trang cư dân (T11/2026), đã gồm VAT; riêng The Sapphire một nguồn khác ghi thực đóng 8.000–8.800 */
-const SM = "Mức phí theo " + REF.smc.src + "; các nguồn lệch nhau, liên hệ Nguyễn Tâm để được báo mức đang thu.";
+const SM = "Mức phí theo " + REF.smc.src + ". Trang Vinhomes Market 9/2024 ghi (cộng trong và ngoài nhà, có vẻ chưa VAT): Sapphire S1–S4, Miami GS1–GS3 13.000; GS5, GS6 18.000; Sakura SA2, SA3, SA5 16.000, SA1 18.500; Tonkin TK1 18.000, TK2 19.500 đ/m²/tháng. Các nguồn lệch nhau, liên hệ Nguyễn Tâm để được báo mức đang thu.";
 const smF = (id, f, v, t) => set(id, {cpshFee: f, cpsh: [v, t + " Thêm gửi xe (ô tô khoảng 1,25 triệu/tháng theo nguồn 10/2024), nội thất, sửa chữa."], cpshNote: SM});
 smF("smc", [8800, 19250], 72, "Phí quản lý theo phân khu, đã gồm VAT: Sapphire, Miami khoảng 8.800 khi còn hỗ trợ, 14.300 khi hết 5 năm; Sakura, Canopy 17.600 (đang có thời gian miễn phí); Tonkin 17.600–19.250 đ/m²/tháng.");
 smF("mwh", [25520, 25520], 58, "Phí quản lý khoảng 25.520 đ/m²/tháng (Masterise Property Management), miễn phí tới 9/2026 – 9/2027 tùy tòa.");
@@ -136,5 +147,5 @@ smF("isp", [17600, 17600], 72, "Phí quản lý khoảng 17.600 đ/m²/tháng, m
 smF("vic", [17600, 17600], 70, "Phí quản lý khoảng 17.600 đ/m²/tháng, miễn phí khoảng 2 năm từ bàn giao: dự kiến, dự án chưa bàn giao.");
 if(PR.smc&&PR.smc.towers) for(const [k,f] of Object.entries({SP:[8800,14300], MI:[8800,14300], SK:[17600,17600], TK:[17600,19250], CP:[17600,17600]})) if(PR.smc.towers[k]) PR.smc.towers[k].cpshFee = f;
 /* bảng phí tham khảo trong khu cho mọi hồ sơ thuộc khu có số liệu */
-for(const id of Object.keys(PR)){ const r = near(id); if(r) PR[id].cpshNear = r; }
+for(const id of Object.keys(PR)){ const r = near(id); if(r&&id!=="vri") PR[id].cpshNear = r; }
 })();

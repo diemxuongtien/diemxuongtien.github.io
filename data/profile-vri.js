@@ -11,7 +11,7 @@ const P = D.projects, get = id => P.find(p=>p.id===id), clone = o => JSON.parse(
 const up = (id,o,s) => { const p = get(id); if(!p) return; Object.assign(p,o); if(s) p.s = Object.assign({},p.s,s); };
 
 /* ========== 1. VINHOMES ROYAL ISLAND ========== */
-const S_RI = [
+const S_RI = [["Vinhomes Market – Vinhomes Royal Island (phí dịch vụ, sở hữu)","https://market.vinhomes.vn/du-an/vinhomes-royal-island"],["Trang tổng hợp – bàn giao từng phân khu Royal Island (11/2026)","https://duanvinhomes.vn/tin-tuc/ban-giao-vinhomes-royal-island/"],
  ["Trang CĐT – Vinhomes Royal Island","https://royalisland.vinhomes.vn"],
  ["Batdongsan – biệt thự, liền kề Royal Island (xem 24/12/2026)",BDS("ban-nha-biet-thu-lien-ke-vinhomes-royal-island")],
  ["Batdongsan – shophouse Royal Island",BDS("ban-shophouse-nha-pho-thuong-mai-vinhomes-royal-island")],
@@ -97,8 +97,8 @@ PR.vri = lo({
     "Song lập":U([189,200],[11.6,12.5],"warn","Tin không ghi phân khu: 189–200 m² khoảng 11,55–12,5 tỷ. Hỏi đúng phân khu, tình trạng bàn giao trước khi so."+RN_BT,R_BT),
     "Đơn lập":NO("Đơn lập","Chưa thấy tin đơn lập có giá.",74)}, faces:RF}},
  facesNote:"Mặt nhà theo tin rao và quy hoạch phân khu; xem thực tế căn.",
- phap:[76,"Vinhomes là CĐT, trang CĐT ghi sở hữu lâu dài. Đã bàn giao một phần. Tình trạng sổ hồng từng phân khu chưa có nguồn xác nhận: hỏi CĐT đúng căn.",[["Hình thức","mua CĐT hoặc chuyển nhượng HĐMB"],["Sổ hồng","hỏi từng căn"]]],
- gate:"Pháp lý: kiểm tra căn đã có sổ chưa, HĐMB gốc, xác nhận của CĐT và khoản vay của bên bán", phapBadge:"Pháp lý: đang bàn giao, hỏi sổ từng căn",
+ phap:[76,"Vinhomes là CĐT, trang CĐT ghi người Việt sở hữu lâu dài; sổ làm sau khi bàn giao và đóng đủ tiền. Đã bàn giao một phần. Trong 36 tin rao bán đọc trên Batdongsan 24/12/2026: 21 tin ghi có sổ đỏ, sổ hồng (nhiều nhất ở Tài Lộc, 8 tin; có cả Hoàng Gia, Kinh Đô, Miyabi, Komorebi, Đảo Vua), 6 tin ghi đang chờ sổ, 4 tin ghi HĐMB, 5 tin không ghi. Đây là lời người rao, chưa có văn bản CĐT: đòi xem sổ gốc đúng căn.",[["Hình thức","mua CĐT hoặc bán lại (có sổ hoặc HĐMB)"],["Tin ghi có sổ","21/36 tin"],["Tin ghi chờ sổ","6/36 tin"]]],
+ gate:"Pháp lý: kiểm tra căn đã có sổ chưa, HĐMB gốc, xác nhận của CĐT và khoản vay của bên bán", phapBadge:"Pháp lý: có căn đã ghi có sổ, xem sổ từng căn",
  xd:[74,"Có căn thô và căn hoàn thiện sẵn, giá khác nhau nhiều. Nhà trên đảo, gần sông biển: xem kỹ chống thấm, gỉ sét, cao độ nền.",[["Bàn giao","thô hoặc hoàn thiện, tùy căn"]]],
  vitri:[75,"Đảo Vũ Yên, Hải Phòng. Tới Nhà hát Lớn Hải Phòng 5,9 km, khoảng 12 phút lái xe qua cầu; sân bay Cát Bi 13,4 km, khoảng 28 phút; Hồ Gươm 123 km, khoảng 1 giờ 59 phút (Google Maps 24/12/2026).",[["Tới Nhà hát Lớn","5,9 km, khoảng 12 phút"],["Tới sân bay Cát Bi","13,4 km, khoảng 28 phút"]]],
  center:{v:"Trung tâm Hải Phòng khoảng 12 phút", s:"5,9 km tới Nhà hát Lớn, theo Google Maps 24/12/2026"},

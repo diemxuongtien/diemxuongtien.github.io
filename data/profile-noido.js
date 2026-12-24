@@ -38,7 +38,7 @@ const S_M3 = ["Tiền Phong – metro Nhổn – Ga Hà Nội, yêu cầu xong �
 const S_M5 = ["Việt Nam News – khởi công metro số 5","https://vietnamnews.vn/society/1732292/ha-noi-launches-construction-of-metro-line-5-to-boost-westward-urban-growth.html"];
 const S_AH = ["Tiền Phong – công viên An Hòa khoảng 28 ha (01/08/2026)","https://tienphong.vn/dien-mao-cong-vien-28-ha-giua-long-ha-noi-vua-thay-ten-doi-ho-post1864334.tpo"];
 const M3 = ["Metro","Metro số 3, đoạn ngầm Kim Mã – Ga Hà Nội",null,"build:2027","hầm số 1 đào xong 12/2025, mục tiêu chạy cuối 2027; tuyến này từng lùi tiến độ nhiều lần"];
-const M5 = ["Metro","Metro số 5 Văn Cao – Hòa Lạc",null,"build:2030","khởi công 12/2025, chưa có mốc chạy tàu chính thức"];
+const M5 = ["Metro","Metro số 5 Văn Cao – Hòa Lạc",null,"build:2030","khởi công 12/2025, mục tiêu hoàn thành 2030, chưa công bố ngày chạy tàu"];
 
 /* giá so sánh giữa các dự án (tin rao 24/12/2026) */
 const NB = {
@@ -201,7 +201,7 @@ build({id:"wpt", name:"Vinhomes West Point", short:"West Point", alias:["westpoi
  infra:[["Văn phòng","Keangnam Landmark 72",1.1,"run","4 phút lái xe"],["Công trình","Trung tâm Hội nghị Quốc gia",1.2,"run","4 phút lái xe"],["Thể thao","Sân vận động Quốc gia Mỹ Đình",5.3,"run","11 phút lái xe"],M5,["Đường lớn","Vành đai 3 trên cao, Đại lộ Thăng Long",null,"run","đang khai thác"]],
  ngoai:[86,"Sát trục văn phòng: Keangnam 1,1 km, Trung tâm Hội nghị Quốc gia 1,2 km. Vinschool mầm non, siêu thị, khu mua sắm ở khối đế 4 tầng giữa W1 và W2. Sân vận động Mỹ Đình 5,3 km. Công viên lớn gần nhất là An Hòa khoảng 28 ha, hồ khoảng 19 ha.",
   [["Keangnam","1,1 km, 4 phút"],["Trung tâm Hội nghị Quốc gia","1,2 km, 4 phút"],["Khối đế thương mại","4 tầng, có Vinschool mầm non"],["Công viên An Hòa","khoảng 28 ha, hồ khoảng 19 ha"],["Sân Mỹ Đình","5,3 km, 11 phút"]]],
- qh:[75,"Metro số 5 Văn Cao – Hòa Lạc khởi công 12/2025, chưa có mốc chạy tàu chính thức."],
+ qh:[75,"Metro số 5 Văn Cao – Hòa Lạc khởi công 12/2025, mục tiêu hoàn thành 2030, chưa công bố ngày chạy tàu."],
  noi:[78,"Bể bơi bốn mùa trong nhà, vườn trên tầng 4 với khu yoga, sân chơi, gym ngoài trời."],
  cd:[82,"Cư dân: nhân viên văn phòng, chuyên gia khu Phạm Hùng, gia đình trẻ."], laptl:[84,"Sát khu văn phòng lớn nhất phía Tây nên nhu cầu ở và thuê ổn định."],
  gia:[58,"Giá rao 12/2026 khoảng 83–111 triệu/m², thấp hơn Skylake khoảng 10%, cao hơn Green Bay một chút."], giaBig:"4PN khoảng 87–99 tr/m², đơn giá thấp hơn 3PN.",
@@ -231,7 +231,7 @@ build({id:"gbay", name:"Vinhomes Green Bay", short:"Green Bay", alias:["green ba
  infra:[["Công trình","Trung tâm Hội nghị Quốc gia",1.3,"run","10 phút lái xe do phải vòng đường"],["Đại học","Trường Đại học Hà Nội",3,"run","13 phút lái xe"],["Văn phòng","Keangnam Landmark 72",4.3,"run","11 phút lái xe"],["Thương mại","Aeon Mall Hà Đông",6.2,"run","18 phút lái xe"],M5,["Đường lớn","Đại lộ Thăng Long, Vành đai 3 trên cao",null,"run","sát dự án"]],
  ngoai:[84,"Trong khu: hồ điều hòa khoảng 8 ha (một trang ghi mặt nước chiếm 35% dự án), công viên khoảng 2,6 ha; hồ cảnh quan, chưa thấy nguồn nào ghi được tắm. Quanh khu: Trung tâm Hội nghị Quốc gia 1,3 km, Đại học Hà Nội 3 km, Keangnam 4,3 km, Aeon Mall Hà Đông 6,2 km.",
   [["Hồ điều hòa trong khu","khoảng 8 ha"],["Công viên trong khu","khoảng 2,6 ha"],["Trung tâm Hội nghị Quốc gia","1,3 km"],["Keangnam","4,3 km, 11 phút"],["Aeon Mall Hà Đông","6,2 km, 18 phút"]]],
- qh:[75,"Metro số 5 chạy dọc Đại lộ Thăng Long, khởi công 12/2025, chưa có mốc chạy tàu chính thức."],
+ qh:[75,"Metro số 5 chạy dọc Đại lộ Thăng Long, khởi công 12/2025, mục tiêu hoàn thành 2030, chưa công bố ngày chạy tàu."],
  noi:[82,"Hồ 8 ha, công viên, bể bơi bốn mùa, 3 sân thể thao, đường chạy bộ, sân chơi, vườn BBQ, Vinschool."],
  cd:[84,"Khu yên tĩnh, mật độ xây dựng khoảng 19%; cư dân: gia đình trẻ, chủ biệt thự."], laptl:[80,"Khu đã ổn định; ngay trong khu ít căn hộ nên ít cạnh tranh."],
  fee:[[17000,17000],[66,"Phí quản lý căn hộ khoảng 17.000 đ/m²/tháng, cộng gửi xe, sửa chữa."]],
