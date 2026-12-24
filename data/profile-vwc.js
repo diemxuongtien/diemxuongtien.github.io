@@ -1,9 +1,9 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 23/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
+/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 24/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
    Căn hộ trong Wonder City là Masteri Sky Quarter (Masterise, phiếu riêng msq). Vinhomes chưa ra mắt cao tầng ở dự án này.
    - Phân khu: trang dự án Batdongsan (2 phân khu Hừng Đông, Bình Minh); Hừng Đông (Wonder Avenue) khu mở, mở bán 10/3/2025, bàn giao theo đợt từ cuối 3/2026;
      Bình Minh (Wonder Bay) khu đóng, mở bán cuối 3/2025, bàn giao theo đợt trong 2026 (duanvinhomes.vn, 10/2026). Sở Xây dựng xác nhận 2.279 căn thấp tầng đủ điều kiện bán.
      Bàn giao thô, hoàn thiện mặt ngoài.
-   - Giá bán, giá thuê: tin rao Batdongsan (xem 23/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
+   - Giá bán, giá thuê: tin rao Batdongsan (xem 24/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
      và tin chuyển nhượng cắt lỗ. Phân khu lấy theo tên ghi trong tin (khoảng 60/165 tin thấp tầng ghi rõ); loại nhà theo tin, không ghi thì theo diện tích đất.
      Lấy khoảng giữa (bỏ 15% tin rẻ nhất, 15% tin đắt nhất).
    - Giá thuê: tin cho thuê hầu hết không ghi phân khu: dùng tin cả khu cùng loại nhà, ghi rõ trong note. Không tự ước theo công thức.
@@ -22,7 +22,7 @@ const LK_R = {r: [7, 18], rn: 8}, SH_R = {r: [8, 20], rn: 6};
 
 PR.vwc = {
  kinds: ["lo"],
- updated: "23/12/2026",
+ updated: "24/12/2026",
  short: "VWC",
  devWord: "của Vinhomes",
  twWord: "phân khu",
@@ -69,7 +69,7 @@ PR.vwc = {
    info: "Wonder Bay, khu đóng, riêng tư hơn; có dãy song lập, biệt thự ven sông và liền kề view công viên, bể bơi. Mở bán cuối 3/2025, bàn giao theo đợt 2026. Tin rao 12/2026: khoảng 25 tin ghi rõ Bình Minh.",
    nice2: "liền kề view công viên hoặc song lập ven sông",
    units: {
-    "Liền kề": U([96, 136], [15, 28.7], Object.assign({k: "ok", cut: 1, note: "Khoảng 15 tin ghi Bình Minh: 96–136 m² khoảng 15–28,7 tỷ (125–239 tr/m²); căn view công viên, bể bơi rao tới 32,7 tỷ; có tin 129 m² 17 tỷ ghi cắt lỗ 7,3 tỷ, 120 m² 15 tỷ (mua 22 tỷ). Giá thuê: dùng tin cả khu, liền kề thuê nguyên căn 7–18 triệu/tháng (8 tin)."}, LK_R)),
+    "Liền kề": U([96, 136], [15, 28.7], Object.assign({k: "ok", cut: 3, note: "Khoảng 15 tin ghi Bình Minh: 96–136 m² khoảng 15–28,7 tỷ (125–239 tr/m²); căn view công viên, bể bơi rao tới 32,7 tỷ; có tin 129 m² 17 tỷ ghi cắt lỗ 7,3 tỷ, 120 m² 15 tỷ (mua 22 tỷ), căn góc 120 m² 20,2 tỷ ghi cắt lỗ: 3 tin cắt lỗ trong 30 ngày. Giá thuê: dùng tin cả khu, liền kề thuê nguyên căn 7–18 triệu/tháng (8 tin)."}, LK_R)),
     "Song lập": U([228, 228], [26, 51], {k: "warn", cut: 1, note: "6 tin song lập, biệt thự 228 m²: khoảng 26–51 tỷ (tin bán hàng CĐT căn mặt sông 51 tỷ, ghi chiết khấu tới 13%); 1 tin view sông rao 84 tỷ. Chưa có tin cho thuê song lập."}),
     "Đơn lập": {a: null, k: "warn", t: "Đơn lập", kh: [86, "Đơn lập Bình Minh rất ít tin (1 tin căn góc 265 m² view hồ, giá thỏa thuận).", "0 tin có giá"], note: "Chưa có tin đơn lập Bình Minh có giá."},
     "Shophouse": {a: null, k: "warn", t: "Shophouse", kh: [80, "Chưa có tin shophouse ghi rõ Bình Minh có giá.", "0 tin rao 12/2026"], note: "Chưa có tin shophouse ghi rõ phân khu Bình Minh."}

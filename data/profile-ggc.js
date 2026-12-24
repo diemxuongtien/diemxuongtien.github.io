@@ -1,4 +1,4 @@
-/* Hồ sơ riêng các dự án căn hộ trong Vinhomes Global Gate (Cổ Loa, Đông Anh), cập nhật 23/12/2026.
+/* Hồ sơ riêng các dự án căn hộ trong Vinhomes Global Gate (Cổ Loa, Đông Anh), cập nhật 24/12/2026.
    Dự án: Masteri Grand Avenue (mga, Masterise, tòa S1 The Sunrise, S2 The Sunset), Lumière Prime Hills (lph, Masterise, tòa A1 Cityline, B1 Skyline),
    Lumière Essence Peak (lep, Masterise, tòa Peak 1, Peak 2, 45 tầng), The Continental – Imperia Signature (tcn, MIK Group, tòa Y4 Atlantic, Y5 Pacific),
    The Cosmopolitan (cos, MIK Group, tòa M1 Mayfair, M2 Monaco, M3 Madison). Danh sách theo trang môi giới (duanvinhomecoloa.com) và tên tòa ghi trong tin rao.
@@ -73,7 +73,7 @@ function build(c){
  pay.foot = "Giá căn là giá rao chuyển nhượng (Batdongsan 12/2026), chưa phải giá giao dịch; nhiều tin cắt lỗ nên trả giá thấp hơn. Vay ngân hàng 70%: giả định lãi 8,5%/năm 24 tháng đầu kể từ giải ngân, sau đó thả nổi.";
  pay.src = `Tin rao ${c.name} trên Batdongsan 12/2026 (giá rao); phần đã đóng theo tiến độ HĐMB thường gặp, hỏi HĐMB gốc; lãi ưu đãi thị trường 12/2026`;
  const pr = Object.assign(clone(LOP), {
-  updated: "23/12/2026", short: c.short, devWord: c.dev==="mik"?"của MIK Group":"của Masterise Homes", handed: false,
+  updated: "24/12/2026", short: c.short, devWord: c.dev==="mik"?"của MIK Group":"của Masterise Homes", handed: false,
   handover: c.ho, handoverShort: "đang xây; " + c.ho, handoverNote: c.hoNote,
   priceLbl: "tin rao Batdongsan 12/2026",
   resale: `Giá chuyển nhượng là giá trọn gói: bạn trả bên bán phần họ đã đóng CĐT (khoảng ${Math.round(paid*100)}% HĐMB, trừ phần họ chịu lỗ), rồi tự đóng CĐT các đợt còn lại cộng bảo trì. Hỏi xem HĐMB gốc để biết mức giảm thật.`,
@@ -125,7 +125,7 @@ function build(c){
  PR[c.id] = pr;
 }
 
-const SRC_GG = ["Batdongsan – bán căn hộ Vinhomes Global Gate (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-vinhomes-global-gate"];
+const SRC_GG = ["Batdongsan – bán căn hộ Vinhomes Global Gate (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-vinhomes-global-gate"];
 const SRC_EW = ["Batdongsan – cho thuê căn hộ (Eurowindow River Park, Đông Hội)", "https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-masteri-grand-avenue"];
 const S = (gia, khan, tk, tang, sp, phap, dong) => ({gia, khan, tk, tang, sp, phap, dong});
 const fit = (a,b,c2,d) => ({"Đầu tư tăng giá": a, "Mua cho thuê": b, "Mua để ở": c2, "Tích lũy dài hạn": d});
@@ -151,21 +151,21 @@ build({id: "mga", name: "Masteri Grand Avenue", short: "MGA", short0: "Masteri G
  giugia: [64, "Thương hiệu Masteri, bàn giao sớm nhất khu. Nhưng nhiều tin cắt lỗ: giá ngắn hạn chưa giữ được."],
  buy: [["ok", "2BR (2PN 56–60 m²) khoảng 5,5–6,9 tỷ: dòng nhiều tin, chọn view hồ, Triển lãm."], ["ok", "Studio 27–28 m² khoảng 2,9–3,75 tỷ, 1BR 34 m² khoảng 3,2–3,6 tỷ: tổng tiền thấp."], ["warn", "1BR+ khoảng 4,2–5,6 tỷ, 3BR 81–82 m² khoảng 7–9,9 tỷ: ít tin, giá lệch nhiều."]],
  pick: "Đẹp nhất là 2PN view hồ trung tâm hoặc Trung tâm Triển lãm, tầng trung trở lên. Tránh căn nhìn thẳng khu thấp tầng, đường lớn.",
- src: [["Batdongsan – bán căn hộ Masteri Grand Avenue (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-grand-avenue"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
+ src: [["Batdongsan – bán căn hộ Masteri Grand Avenue (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-grand-avenue"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([54,"Giá rao 92–122 tr/m², nhiều tin cắt lỗ.",[["Giá rao 12/2026","khoảng 92–122 tr/m²"]]],[48,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 20 tin"]]],[50,"Bàn giao sớm nhất khu.",[["Bàn giao","dự kiến 2027"]]],[58,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[62,"Studio, 1PN tổng tiền thấp.",[["2PN","khoảng 5,5–6,9 tỷ"]]],[74,"Chuyển nhượng HĐMB, chưa bàn giao.",[["Hình thức","chuyển nhượng HĐMB"]]],[36,"Chưa có tiền thuê tới khi bàn giao.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC, chọn đúng căn: Masteri cùng khu bàn giao sớm nhất (2027), nhiều tin bán dưới giá HĐMB.",
  text: "Dự án căn hộ Masterise trong Vinhomes Global Gate (phân khu Thịnh Vượng), 2 tòa S1 The Sunrise, S2 The Sunset, dự kiến bàn giao 2027. Tin rao chuyển nhượng 12/2026 nhiều tin cắt lỗ.",
  fit: fit("Có biên nếu mua dưới giá HĐMB và giá hồi sau bàn giao; cần giữ qua 2027.", "Chỉ có tiền thuê sau bàn giao; chưa có tin cho thuê thật.", "Hợp nếu cần nhà từ 2027 ở phía Bắc Hà Nội.", "Thương hiệu Masteri trong đại đô thị gần trung tâm: giữ giá dài hạn nếu mua được giá thấp."),
  pbuy: [["ok","2PN 56–60 m² view hồ, Triển lãm."],["warn","Studio, 1PN+: nhiều tin cắt lỗ."]],
  prisk: ["Mua chuyển nhượng HĐMB: kiểm tra HĐMB gốc, số tiền đã đóng, khoản vay, xác nhận của CĐT.","Khoảng 11 tòa căn hộ bàn giao gần nhau."],
- sale: 20, u: {"Studio": {p: [2.9, 3.75], k: "ok"}, "2PN": {p: [5.5, 6.9], k: "ok"}, "3PN": {p: [7, 9.9], k: "ok"}},
+ sale: 20, u: {"Studio": {p: [2.9, 3.75], k: "ok"}, "2PN": {p: [5.5, 6.9], k: "ok"}, "3PN": {p: [7, 8.21], k: "ok"}},
  towers: {S1: ["Tòa S1 The Sunrise", "Masterise, dự kiến 2027", "Tòa S1 The Sunrise. Tin rao ít ghi rõ tòa: dùng chung khoảng giá cả dự án."], S2: ["Tòa S2 The Sunset", "Masterise, dự kiến 2027", "Tòa S2 The Sunset. Tin rao ít ghi rõ tòa: dùng chung khoảng giá cả dự án."]},
  units: () => ({
   "Studio": {a: [27, 28], k: "ok", t: "Studio", g: {cn: [2.9, 3.75]}, cut: 0, note: "5 tin rao 12/2026: 27–28 m² khoảng 2,9–3,75 tỷ (107–134 tr/m²); 1 tin cắt lỗ đăng từ giữa 11/2026."},
   "1BR": {a: [34, 34], k: "ok", t: "1PN", g: {cn: [3.2, 3.62]}, cut: 1, note: "3 tin: 34 m² khoảng 3,2–3,62 tỷ; 1 tin ghi giảm thẳng vào HĐMB."},
   "1BR+": {a: [47, 47.5], k: "warn", t: "1PN+", g: {cn: [4.18, 5.6]}, cut: 0, note: "2 tin: 47–47,5 m² khoảng 4,18–5,6 tỷ. Ít tin, cần so thêm."},
-  "2BR": {a: [52.4, 62.5], k: "ok", t: "2PN", g: {cn: [5.5, 6.9]}, cut: 4, note: "7 tin: 52–62,5 m² khoảng 5,5–6,9 tỷ, 4 tin ghi cắt lỗ (giảm 600–840 triệu)."},
-  "3BR": {a: [75, 82.1], k: "ok", t: "3PN", g: {cn: [7, 9.9]}, cut: 0, note: "4 tin: 75–82 m² khoảng 7–9,9 tỷ. Giá lệch nhiều, cần so thêm."}
+  "2BR": {a: [52.4, 62.5], k: "ok", t: "2PN", g: {cn: [5.5, 6.9]}, cut: 3, note: "7 tin: 52–62,5 m² khoảng 5,5–6,9 tỷ, 3 tin ghi cắt lỗ (giảm 600–840 triệu)."},
+  "3BR": {a: [75, 82.1], k: "ok", t: "3PN", g: {cn: [7, 8.21]}, cut: 1, note: "4 tin: 75–82 m² khoảng 7–8,2 tỷ, 1 tin cắt lỗ. Giá lệch nhiều, cần so thêm."}
  })
 });
 
@@ -184,7 +184,7 @@ build({id: "lph", name: "Lumière Prime Hills", short: "LPH", short0: "Prime Hil
  giugia: [62, "Thương hiệu Lumière; nhưng nhiều tin tặng voucher, chiết khấu: giá ngắn hạn chưa giữ được."],
  buy: [["ok", "Studio 25,7–29,6 m² khoảng 2,5–3 tỷ: tổng tiền thấp nhất khu, có tin ghi hỗ trợ lãi 0% tới 3/2028."], ["ok", "2BR 57–61 m² khoảng 5,7–6,9 tỷ: chọn view sông Hồng, hồ."], ["warn", "1BR+ khoảng 4,5–5,6 tỷ: tin ghi tặng voucher 1 tỷ, so giá sau voucher."], ["warn", "3BR 78–90 m² khoảng 8,65–9,5 tỷ: ít tin; Duplex, Penthouse chưa có giá đáng tin."]],
  pick: "Đẹp nhất là căn tầng trung trở lên view sông Hồng hoặc hồ trung tâm; tránh căn nhìn thẳng khu thấp tầng.",
- src: [["Batdongsan – bán căn hộ Lumière Prime Hills (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-prime-hills"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
+ src: [["Batdongsan – bán căn hộ Lumière Prime Hills (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-prime-hills"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([52,"Giá rao 92–124 tr/m², nhiều tin tặng voucher.",[["Giá rao 12/2026","khoảng 92–124 tr/m²"]]],[48,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 20 tin"]]],[46,"Bàn giao 2028.",[["Bàn giao","dự kiến 2028"]]],[58,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[62,"Studio tổng tiền thấp.",[["Studio","khoảng 2,5–3 tỷ"]]],[72,"Chuyển nhượng HĐMB, bàn giao 2028.",[["Hình thức","chuyển nhượng HĐMB"]]],[32,"Chưa có tiền thuê tới 2028.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC, chọn đúng căn: dòng Lumière, bàn giao 2028, nhiều tin tặng voucher.",
  text: "Dự án căn hộ dòng Lumière của Masterise trong Vinhomes Global Gate (phân khu Tinh Hoa), 2 tòa A1 Cityline, B1 Skyline, dự kiến bàn giao 2028.",
@@ -219,7 +219,7 @@ build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence 
  giugia: [66, "Dòng cao nhất khu, ít tin cắt lỗ nhất; nhưng đơn giá đã ngang nội đô nên dư địa tăng hẹp."],
  buy: [["ok", "1BR 36–51 m² khoảng 5,8–6,9 tỷ: dòng nhiều tin nhất (13 tin)."], ["warn", "2BR 57–112 m² khoảng 7,8–12,5 tỷ: đơn giá 126–156 tr/m², ngang căn hộ cao cấp nội đô."], ["warn", "3BR khoảng 12,7–25 tỷ, 4BR 181,6 m² khoảng 32,8–33,7 tỷ: vốn lớn, tệp mua hẹp."], ["warn", "Duplex, Penthouse: rất ít tin (1 tin 332 m² 49,8 tỷ)."]],
  pick: "Đẹp nhất là căn tầng cao view hồ trung tâm, Trung tâm Triển lãm, nhìn xa Hồ Tây; tránh căn tầng thấp nhìn khu thấp tầng.",
- src: [["Batdongsan – bán căn hộ Lumière Essence Peak (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-essence-peak"], ["Batdongsan – dự án Lumière Essence Peak", "https://batdongsan.com.vn/du-an-can-ho-chung-cu-dong-anh/lumiere-essence-peak-pj6544"], ["Báo Hà Tĩnh – Lumière Essence Peak, kiến trúc hoa sen", "https://baohatinh.vn/lumiere-essence-peak-kien-truc-hoa-sen-giua-long-dai-do-thi-co-loa-post307691.html"], SRC_EW],
+ src: [["Batdongsan – bán căn hộ Lumière Essence Peak (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-essence-peak"], ["Batdongsan – dự án Lumière Essence Peak", "https://batdongsan.com.vn/du-an-can-ho-chung-cu-dong-anh/lumiere-essence-peak-pj6544"], ["Báo Hà Tĩnh – Lumière Essence Peak, kiến trúc hoa sen", "https://baohatinh.vn/lumiere-essence-peak-kien-truc-hoa-sen-giua-long-dai-do-thi-co-loa-post307691.html"], SRC_EW],
  s: S([44,"Giá rao 126–172 tr/m², cao nhất khu.",[["Giá rao 12/2026","khoảng 126–172 tr/m²"]]],[48,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 36 tin"]]],[44,"Đơn giá cao, bàn giao 2028.",[["Bàn giao","dự kiến quý 3/2028"]]],[54,"Dư địa tăng hẹp vì giá đã cao.",[["Cầu Tứ Liên","đang thi công"]]],[56,"1PN nhiều tin nhất.",[["1PN","khoảng 5,8–6,9 tỷ"]]],[72,"Chuyển nhượng HĐMB, bàn giao 2028.",[["Hình thức","chuyển nhượng HĐMB"]]],[30,"Chưa có tiền thuê tới 2028.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC: dòng cao nhất Global Gate, đơn giá ngang nội đô, bàn giao quý 3/2028.",
  text: "Dự án căn hộ cao nhất Vinhomes Global Gate của Masterise: 2 tòa Peak 1, Peak 2 cao 45 tầng, dự kiến bàn giao quý 3/2028. Giá rao 12/2026 khoảng 126–172 triệu/m².",
@@ -229,7 +229,7 @@ build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence 
  sale: 36, u: {"1PN": {p: [5.84, 6.9], k: "ok"}, "2PN": {p: [7.8, 12.52], k: "warn"}, "3PN": {p: [12.74, 25], k: "warn"}},
  towers: {P1: ["Tòa Peak 1", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 1, 45 tầng. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."], P2: ["Tòa Peak 2", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 2, 45 tầng. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."]},
  units: () => ({
-  "1BR": {a: [36.3, 51], k: "ok", t: "1PN", g: {cn: [5.84, 6.9]}, note: "13 tin rao 12/2026: 36–51 m² khoảng 5,84–6,9 tỷ (131–140 tr/m²); có tin 1PN 41,7 m² 5,84 tỷ trả thẳng."},
+  "1BR": {a: [36.3, 51], k: "ok", t: "1PN", g: {cn: [5.84, 6.51]}, note: "14 tin rao 12/2026: 36–51 m² khoảng 5,84–6,5 tỷ (131–140 tr/m²); có tin 1PN 41,7 m² 5,84 tỷ trả thẳng."},
   "2BR": {a: [57.1, 112], k: "warn", t: "2PN", g: {cn: [7.8, 12.52]}, cut: 1, note: "11 tin: 57–112 m² khoảng 7,8–12,5 tỷ (126–156 tr/m²), 1 tin ghi cắt lỗ."},
   "3BR": {a: [79.3, 147], k: "warn", t: "3PN", g: {cn: [12.74, 25]}, note: "9 tin: 79–147 m² khoảng 12,7–25 tỷ (131–172 tr/m²)."},
   "4BR": {a: [181.6, 181.6], k: "warn", t: "4PN", g: {cn: [32.78, 33.72]}, note: "2 tin: 181,6 m² khoảng 32,8–33,7 tỷ. Ít tin, tệp mua rất hẹp."},
@@ -253,7 +253,7 @@ build({id: "tcn", name: "The Continental (Imperia Signature)", short: "TCN", sho
  giugia: [54, "Phần lớn tin cắt lỗ 0,5–1,6 tỷ: giá chưa giữ được; thương hiệu MIK yếu hơn Masterise."],
  buy: [["ok", "3BR 90–91 m² khoảng 7,3–8,3 tỷ: nhiều tin nhất, trả giá được (cắt lỗ khoảng 1 tỷ), đơn giá thấp nhất khu."], ["ok", "2BR 61–73 m² khoảng 5–6,8 tỷ: căn góc view vườn hoa nhiều tin."], ["warn", "4BR, cặp căn 134–135 m² khoảng 11,1–11,5 tỷ: tệp mua hẹp."]],
  pick: "Đẹp nhất là 3PN góc hướng Đông Nam view hồ trung tâm, Trung tâm Triển lãm; tránh căn tầng thấp nhìn đường.",
- src: [["Batdongsan – bán căn hộ Imperia Signature Cổ Loa (xem 23/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-imperia-signature-co-loa"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
+ src: [["Batdongsan – bán căn hộ Imperia Signature Cổ Loa (xem 24/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-imperia-signature-co-loa"], SRC_GG, SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([58,"Giá rao 76–93 tr/m², thấp nhất khu.",[["Giá rao 12/2026","khoảng 76–93 tr/m²"]]],[46,"Khoảng 11 tòa căn hộ trong khu, nhiều tin cắt lỗ.",[["Tin rao bán","khoảng 33 tin"]]],[44,"Nhiều người bán cùng lúc.",[["Tin ghi cắt lỗ","phần lớn"]]],[56,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[62,"3PN tổng tiền vừa.",[["3PN","khoảng 7,3–8,3 tỷ"]]],[70,"Chuyển nhượng HĐMB, CĐT chưa công bố ngày bàn giao.",[["Hình thức","chuyển nhượng HĐMB"]]],[34,"Chưa có tiền thuê tới khi bàn giao.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
  big: "CÂN NHẮC, chọn đúng căn: giá thấp nhất khu, nhiều tin cắt lỗ; CĐT MIK chưa công bố ngày bàn giao.",
  text: "Dự án căn hộ của MIK Group (dòng Imperia Signature) trong Vinhomes Global Gate, 2 tòa Y4 Atlantic, Y5 Pacific. Giá rao 12/2026 thấp nhất khu, phần lớn tin cắt lỗ.",
@@ -264,8 +264,8 @@ build({id: "tcn", name: "The Continental (Imperia Signature)", short: "TCN", sho
  towers: {Y4: ["Tòa Y4 Atlantic", "MIK, chưa công bố ngày bàn giao", "Tòa Y4 Atlantic; tin rao có căn góc 2PN view vườn hoa. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."], Y5: ["Tòa Y5 Pacific", "MIK, chưa công bố ngày bàn giao", "Tòa Y5 Pacific; tin rao có căn góc 3PN 90 m². Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."]},
  units: () => ({
   "2BR": {a: [61, 73], k: "ok", t: "2PN", g: {cn: [5, 6.79]}, cut: 2, note: "7 tin rao 12/2026: 61–73 m² khoảng 5–6,8 tỷ (76–93 tr/m²), 2 tin ghi cắt lỗ (có căn góc view vườn hoa)."},
-  "3BR": {a: [89.9, 91], k: "ok", t: "3PN", g: {cn: [7.3, 8.3]}, cut: 10, note: "Khoảng 14 tin 3PN 90–91 m²: phần lớn khoảng 7,3–8,3 tỷ (thấp nhất 7 tỷ), 10 tin ghi cắt lỗ khoảng 1 tỷ hoặc tặng gói nội thất khoảng 300 triệu."},
-  "4BR": {a: [133.7, 135.5], k: "warn", t: "4PN, cặp căn", g: {cn: [11.1, 11.5]}, cut: 3, note: "Khoảng 6 tin 134–135 m² (4PN hoặc cặp căn ghép): khoảng 11,1–11,5 tỷ, nhiều tin ghi cắt lỗ 1,6 tỷ. Tệp mua hẹp."},
+  "3BR": {a: [89.9, 91], k: "ok", t: "3PN", g: {cn: [7.3, 8.3]}, cut: 9, note: "Khoảng 14 tin 3PN 90–91 m²: phần lớn khoảng 7,3–8,3 tỷ (thấp nhất 7 tỷ), 9 tin ghi cắt lỗ khoảng 1 tỷ hoặc tặng gói nội thất khoảng 300 triệu."},
+  "4BR": {a: [133.7, 135.5], k: "warn", t: "4PN, cặp căn", g: {cn: [11.1, 11.5]}, cut: 4, note: "Khoảng 6 tin 134–135 m² (4PN hoặc cặp căn ghép): khoảng 11,1–11,5 tỷ, nhiều tin ghi cắt lỗ 1,6 tỷ. Tệp mua hẹp."},
   "1BR": NO("1PN", "Chưa có tin 1PN ghi rõ The Continental có giá")
  })
 });
