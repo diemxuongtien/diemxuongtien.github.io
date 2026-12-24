@@ -88,8 +88,6 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .altnote{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0c987;font-size:.95em;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .altnote[hidden]{display:none}
 .sumbox{background:#f3f8ef;border:1px solid #cfe3c2;border-radius:10px;padding:10px 12px}
-.gl{border-bottom:1.5px dotted currentColor;cursor:help}.gl:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
-#glp{position:absolute;z-index:99;max-width:min(300px,calc(100vw - 24px));background:#10261c;color:#fff;font-size:14.5px;line-height:1.5;padding:10px 12px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3)}#glp b{display:block}
 .howto{margin-top:10px}.howto summary{cursor:pointer;font-weight:700}
 .pinfo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;font-size:15px}
 .pinfo dt,.pinfo dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -417,7 +415,6 @@ details.crit .cb .full{grid-column:1/-1}
      <li><b>Tiền và thanh toán:</b> cần có sẵn bao nhiêu, vay bao nhiêu, trả mỗi tháng bao nhiêu.</li>
      <li><b>Có căn hời hơn?:</b> dự án khác cùng loại căn, giá thấp hơn.</li>
      <li><b>Việc cần làm:</b> rủi ro và giấy tờ phải xem trước khi đưa tiền cọc.</li>
-     <li>Chữ có <span style="border-bottom:1.5px dotted currentColor">gạch chấm bên dưới</span> là từ chuyên môn, bấm vào để xem giải thích.</li>
     </ul></details>
     <div class="tabs" role="tablist" id="rtabs" aria-label="Các phần của báo cáo">
      <button type="button" role="tab" id="tb0" aria-controls="tp0" aria-selected="true">📋 Tổng quan</button>
@@ -1379,40 +1376,7 @@ function plainWords(){
     while(n=w.nextNode()){ let x=n.nodeValue; const a=all&&x.includes(all); if(!a&&!ABBR.test(x)) continue; const e=n.parentElement; if(e.closest("#rsrc,textarea,script")) continue;
       if(a) x=x.split(all).join(allT);
       x=full(full(brTxt(x),RCDT,"chủ đầu tư"),RHD,"hợp đồng mua bán").replace(/thuế TNCN/g,"thuế thu nhập cá nhân").replace(/(\d) tr(?![\p{L}])/gu,"$1 triệu"); n.nodeValue=x; } }
-  clearTimeout(plainWords.t); plainWords.t=setTimeout(glossMark,60);
 }
-const GLOSS=[
- ["chủ đầu tư","Công ty làm ra dự án và bán nhà."],["hợp đồng mua bán","Hợp đồng ký với chủ đầu tư khi nhà chưa có sổ. Người trong nghề viết tắt là HĐMB."],
- ["chuyển nhượng","Mua lại từ người đã mua trước, không mua thẳng từ chủ đầu tư."],["sổ hồng|sổ đỏ","Giấy chứng nhận của Nhà nước, ghi ai là người sở hữu nhà, đất."],
- ["cắt lỗ","Người bán chấp nhận bán thấp hơn giá họ đã mua."],["thanh khoản","Mức dễ hay khó bán lại. Thanh khoản cao là bán được nhanh, ít phải giảm giá."],
- ["thông thủy","Diện tích dùng được bên trong căn hộ, không tính tường bao và cột."],["tim tường","Diện tích đo từ giữa tường, nên lớn hơn phần thật sự dùng được."],
- ["giải ngân","Ngân hàng chuyển tiền cho vay, thường chuyển cho bên bán hoặc chủ đầu tư."],["thả nổi","Lãi vay thay đổi theo thị trường, thường áp dụng sau thời gian ưu đãi."],
- ["ân hạn(?: gốc)?","Khoảng thời gian chưa phải trả tiền gốc."],["thế chấp","Dùng nhà, đất hoặc hợp đồng mua nhà làm bảo đảm cho khoản vay."],["tất toán","Trả hết khoản vay để ngân hàng trả lại giấy tờ."],
- ["bảo lãnh","Ngân hàng cam kết trả lại tiền cho người mua nếu chủ đầu tư không giao nhà đúng cam kết."],["chiết khấu","Khoản chủ đầu tư giảm trên giá bán."],
- ["vốn tự có","Số tiền của chính bạn, không tính tiền vay."],["giá rao","Giá người bán đăng lên, chưa phải giá mua bán thật. Giá thật thường thấp hơn."],["thứ cấp","Mua lại từ người đã mua trước."],
- ["kinh phí bảo trì","Khoản 2% giá căn hộ đóng một lần, dùng để sửa chữa phần chung của tòa nhà."],["cất nóc","Xây xong phần thô tới tầng trên cùng, chưa hoàn thiện bên trong."],
- ["booking|đặt chỗ|giữ chỗ","Đưa một khoản tiền để được ưu tiên chọn căn khi mở bán. Chưa phải là đã mua."],["đòn bẩy","Vay tiền để mua hoặc đầu tư."],["dòng tiền","Tiền vào, tiền ra theo thời gian: số phải đóng, lãi phải trả, tiền thu về."],
- ["tổng thầu","Công ty xây dựng chịu trách nhiệm chính việc thi công."],["compound","Khu ở khép kín, có hàng rào và bảo vệ riêng."],["khối đế","Mấy tầng dưới cùng của tòa nhà, thường là cửa hàng và tiện ích."],
- ["ngoại khu","Bên ngoài dự án."],["nội khu","Bên trong dự án."],["mật độ xây(?: dựng)?","Phần đất dùng để xây nhà. Càng thấp thì càng nhiều sân, vườn, đường đi."],
- ["liền kề","Nhà xây trong dãy, chung tường hai bên."],["song lập","Hai nhà chung một tường, ba mặt còn lại thoáng."],["đơn lập","Biệt thự đứng riêng, bốn mặt thoáng."],["tứ lập","Bốn nhà chung tường trong một khối."],
- ["shophouse","Nhà phố, tầng dưới có thể mở cửa hàng."],["officetel","Căn vừa làm văn phòng vừa nghỉ lại, thường chỉ sở hữu có thời hạn."],["duplex","Căn hộ hai tầng thông nhau."],["penthouse","Căn hộ ở tầng trên cùng."],["studio","Căn một phòng, không ngăn phòng ngủ riêng."],
- ["\\dBR\\+?",m=>`${m[0]} phòng ngủ${/\+/.test(m)?" và thêm 1 phòng nhỏ đa năng (làm việc, để đồ, phòng cho bé)":""}. BR là viết tắt của phòng ngủ.`]
-];
-const GLRE=new RegExp("(?<![\\p{L}\\d])(?:"+GLOSS.map(g=>"("+g[0]+")").join("|")+")(?![\\p{L}\\d])","giu");
-/* gạch chấm lần đầu mỗi từ xuất hiện trong từng tab, từng tiêu chí mở ra */
-function glossMark(){
-  const boxes=[...document.querySelectorAll("#report .hero,#report .tp,#rows details.crit")];
-  for(const box of boxes){ const seen=new Set([...box.querySelectorAll(".gl")].map(x=>x.dataset.g)), w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT), xs=[]; let n; while(n=w.nextNode()) xs.push(n);
-    for(const n of xs){ const e=n.parentElement; if(!e||e.closest("button,a,summary,select,textarea,h3,h4,th,.gl,.tl,.badges")) continue; const x=n.nodeValue; GLRE.lastIndex=0; let m,at=0,fr=null;
-      while(m=GLRE.exec(x)){ const i=m.slice(1).findIndex(Boolean), g=String(i); if(seen.has(g)) continue; seen.add(g); fr=fr||document.createDocumentFragment(); fr.append(x.slice(at,m.index));
-        const b=document.createElement("span"); b.className="gl"; b.dataset.g=g; b.tabIndex=0; b.setAttribute("role","button"); b.textContent=m[0]; fr.append(b); at=m.index+m[0].length; }
-      if(fr){ fr.append(x.slice(at)); n.replaceWith(fr); } } }
-}
-function glossHide(){ const o=$("glp"); if(o) o.remove(); }
-function glossShow(b){ glossHide(); const g=GLOSS[+b.dataset.g]; if(!g) return; const o=document.createElement("div"); o.id="glp"; o.setAttribute("role","status"); const h=document.createElement("b"); h.textContent=b.textContent[0].toUpperCase()+b.textContent.slice(1); o.append(h,typeof g[1]==="function"?g[1](b.textContent):g[1]);
-  document.body.append(o); const q=b.getBoundingClientRect(), W=document.documentElement.clientWidth; o.style.left=Math.max(12,Math.min(q.left,W-o.offsetWidth-12))+scrollX+"px"; o.style.top=(q.bottom+o.offsetHeight+12>innerHeight?q.top-o.offsetHeight-8:q.bottom+8)+scrollY+"px"; }
-document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".gl[data-g]"); if(b){ e.preventDefault(); glossShow(b); } else glossHide(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") glossHide(); else if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("gl")){ e.preventDefault(); glossShow(e.target); } });
 function liveOnly(){ rentOff(); plainWords(); }
 function rentOff(){
   if(wantRent()) return;
