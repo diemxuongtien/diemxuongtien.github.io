@@ -394,7 +394,7 @@ const F_MT = [["Sông Sài Gòn, Landmark 81",92,"thoáng, giá cao nhất"],["H
 build({id:"mtd", name:"Masteri Thảo Điền", short:"Thảo Điền", dev:DM, cdt:MS,
  ho:"đã bàn giao từ 2016, có sổ", hoShort:"bàn giao từ quý IV/2016, sổ hồng từ 9/2017", hoNote:"Bàn giao từ quý IV/2016, có sổ hồng từ 9/2017.",
  alt:"Lumière Riverside cách 1,6 km nếu cần nhà mới hơn", area:"căn hộ quanh Thảo Điền và trung tâm", km:[["lrs",1.6],["vcp",4.4],["mgv",5],["vgr",6.3]],
- zone:"Khoảng 8 ha, 5 tòa T1–T5 cao 41–45 tầng, hơn 3.000 căn, có Vincom Mega Mall trong khu, sát ga metro Thảo Điền. CĐT đã bán hết, chỉ còn mua lại",
+ zone:"Khoảng 8 ha, 5 tòa T1–T5 cao 41–45 tầng, hơn 3.000 căn, có Vincom Mega Mall trong khu, cách ga metro Thảo Điền khoảng 1 km. CĐT đã bán hết, chỉ còn mua lại",
  towers:TW([["T1","Tòa T1","41–45 tầng","Tòa T1."],["T2","Tòa T2","41–45 tầng","Tòa T2."],["T3","Tòa T3","41–45 tầng","Tòa T3."],["T4","Tòa T4","41–45 tầng","Tòa T4."],["T5","Tòa T5","41–45 tầng","Tòa T5."]],ROWS.mtd,"2PN+ góc nhìn sông, tầng trung trở lên",F_MT),
  so:"Có sổ hồng từ 9/2017.", xd:[72,"Tòa đã ở khoảng 10 năm: kiểm tra thang máy, đường ống, nội thất cũ; tính thêm tiền sửa.",[["Tuổi tòa nhà","khoảng 10 năm"]]],
  vitri:[88,"159 Xa lộ Hà Nội, Thảo Điền. Ga metro Thảo Điền khoảng 1 km, 4 phút lái xe; chợ Bến Thành khoảng 8 km, 22 phút (Google Maps).",[["Tới chợ Bến Thành","khoảng 8 km, 22 phút"],["Tới ga metro Thảo Điền","khoảng 1 km đường xe chạy"]]],

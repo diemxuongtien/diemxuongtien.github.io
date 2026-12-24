@@ -116,7 +116,7 @@ window.DXT_PROFILE.op1 = {
  cpshNote: "Phí dịch vụ theo mức thường gặp trong tin rao, hỏi ban quản lý.",
  gia: [64, "Thấp tầng bán lại 12/2026: liền kề khoảng 15–22 tỷ, song lập khoảng 23–48 tỷ, đơn lập khoảng 58–120 tỷ. Ngọc Trai đắt nhất; San Hô, Hải Âu, Sao Biển mềm hơn. Cao hơn OP2, OP3 vì đã đông dân."],
  giaBig: "Đơn lập: ít người đủ tiền mua, bán lâu.",
- tk: [64, "Đã đông dân nên có người mua lại, nhưng tổng tiền từ 15 tỷ trở lên: tệp người mua hẹp, bán lâu hơn căn hộ. OP2, OP3 gần đó có nhiều hàng cùng loại."],
+ tk: [64, "Đã đông dân nên có người mua lại, nhưng tổng tiền từ 15 tỷ trở lên: ít người đủ tiền mua, bán lâu hơn căn hộ. OP2, OP3 gần đó có nhiều hàng cùng loại."],
  who: {
   small: "Người mua lại liền kề, shophouse: gia đình muốn nhà đất có sổ, người kinh doanh trên trục Hải Âu, Sao Biển.",
   mid: "Người mua lại song lập: gia đình khá giả, nhiều thế hệ.",

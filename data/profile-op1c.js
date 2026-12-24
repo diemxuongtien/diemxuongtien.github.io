@@ -19,7 +19,7 @@ OP1.kinds = ["lo"];
 Object.assign(OP1,{
  s:{gia:[66,"Thấp tầng bán lại 12/2026 (Batdongsan): liền kề khoảng 15–21 tỷ, song lập khoảng 22–45 tỷ, đơn lập khoảng 62–120 tỷ; Ngọc Trai đắt nhất, San Hô, Hải Âu mềm hơn.",[["Liền kề (rao)","khoảng 15–21 tỷ"],["Song lập (rao)","khoảng 22–45 tỷ"],["Đơn lập (rao)","khoảng 62–120 tỷ"]]],
     khan:[55,"CĐT đã bán hết, chỉ còn hàng bán lại; OP2, OP3 cách vài km có hàng nghìn căn thấp tầng cùng loại.",[["Tin rao bán thấp tầng OP1","khoảng 220 tin biệt thự, liền kề và 106 tin shophouse"],["Thấp tầng OP3 cạnh tranh","khoảng 8.458 căn"]]],
-    tk:[66,"Đã đông dân nên có người mua lại, nhưng tổng tiền lớn (15 tỷ trở lên) nên tệp người mua hẹp, bán lâu hơn căn hộ.",[["Tin cho thuê biệt thự, liền kề","khoảng 76 tin"],["Thuê liền kề (rao)","khoảng 15–22 tr/tháng"]]],
+    tk:[66,"Đã đông dân nên có người mua lại, nhưng tổng tiền lớn (15 tỷ trở lên) nên ít người đủ tiền mua, bán lâu hơn căn hộ.",[["Tin cho thuê biệt thự, liền kề","khoảng 76 tin"],["Thuê liền kề (rao)","khoảng 15–22 tr/tháng"]]],
     tang:[60,"Đã hình thành nên khó tăng mạnh; tăng theo hạ tầng phía Đông (cầu Ngọc Hồi, cầu Trần Hưng Đạo 2027).",[["Cầu Ngọc Hồi","mục tiêu 7/2027"]]],
     sp:[62,"Liền kề là dòng dễ mua bán nhất; song lập, đơn lập tổng tiền rất lớn, ít người mua lại.",[["Liền kề","khoảng 15–21 tỷ"]]],
     phap:[90,"Đã bàn giao, có sổ đỏ lâu dài; mua lại là công chứng sang tên.",[["Tình trạng","đã bàn giao, có sổ"]]],

@@ -175,7 +175,7 @@ window.DXT_PROFILE.lop = {
  cpshNote: "Liên hệ Nguyễn Tâm để được báo biểu phí đang áp dụng hoặc khi CĐT công bố.",
  gia: [52, "Giá rao 12/2026 khoảng 85–105 triệu/m², cao nhất Ocean Park 1, thấp hơn bảng giá CĐT 10/2025 (90–125 triệu/m²). Trả giá được vì nhiều chủ đang cắt lỗ."],
  giaBig: "Dòng căn lớn (3PN thang máy riêng): ít tin cắt lỗ hơn dòng nhỏ.",
- tk: [48, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB (có thủ tục, phí). Khoảng 18 tin rao bán 12/2026, khoảng 7/18 ghi cắt lỗ; đơn giá cao nên tệp người mua hẹp hơn các dự án cùng khu."],
+ tk: [48, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB (có thủ tục, phí). Khoảng 18 tin rao bán 12/2026, khoảng 7/18 ghi cắt lỗ; đơn giá cao nên ít người đủ tiền mua hơn các dự án cùng khu."],
  who: {
   small: "Người mua lại studio, 1PN: người trẻ, nhà đầu tư cho thuê chuyên gia, sinh viên VinUni.",
   mid: "Người mua lại 1PN+, 2PN: gia đình trẻ khá giả phía Đông Hà Nội.",

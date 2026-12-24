@@ -314,7 +314,7 @@ function hi(c){
   cd:[wait?62:66,"Người ở: gia đình trẻ, người làm ở Hưng Yên, phía Đông Hà Nội, người mua căn đầu tiên."+(wait?" Dự án chưa có cư dân.":" Dự án vừa nhận nhà, cư dân đang về.")],
   lapnay:c.lapnay, laptl:[60,"Vincom, Vinmec, Vinschool ở Ocean Park 2 đã mở. Nhưng 7 dự án căn hộ nhận nhà nối nhau từ 12/2026 tới 2030 nên cạnh tranh người ở, người thuê rất lớn."],
   cpshFee:null, cpsh:[60,"Căn hộ của CĐT khác trong Ocean Park thường đóng 2 lớp: phí trong tòa cộng phí khu đô thị ngoài tòa."], cpshNote:"",
-  gia:c.gia, giaBig:"Căn 3PN: ít tin, tệp người mua hẹp hơn.", tk:c.tk,
+  gia:c.gia, giaBig:"Căn 3PN: ít tin, ít người đủ tiền mua hơn.", tk:c.tk,
   who:{small:"Người mua lại Studio, 1PN+: nhà đầu tư cho thuê, người trẻ mua căn đầu tiên.",mid:"Người mua lại 2PN: gia đình trẻ phía Đông Hà Nội, Hưng Yên.",big:"Người mua lại 2PN+, 3PN: gia đình có con, mua để ở lâu dài."},
   whoLive:{small:"Người mua lại Studio, 1PN+: người trẻ, người độc thân làm phía Đông.",mid:"Người mua lại 2PN: gia đình trẻ phía Đông Hà Nội, Hưng Yên.",big:"Người mua lại 2PN+, 3PN: gia đình có con."},
   khanTxt:[34,"Riêng căn hộ trong Ocean Park 2, 3 có 7 dự án, quy hoạch hàng chục tòa (MIK 32 tòa ở Ocean Park 2, trên 20 tòa ở Ocean Park 3): nguồn cung thay thế rất lớn."],

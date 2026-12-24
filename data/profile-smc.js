@@ -191,7 +191,7 @@ build({id:"mwh", name:"Masteri West Heights", short:"MWH", dev:"của Masterise 
  phap:PHAP(), cdt:MS, xd:[82,"Bàn giao nội thất cơ bản chuẩn Masteri (sàn gỗ, bếp, điều hòa): nhỉnh hơn các tòa Vinhomes cùng khu.",[["Bàn giao","nội thất cơ bản chuẩn Masteri"]]],
  noi:[84,"Khu riêng 4 tòa: bể bơi, gym, sảnh đón, sân chơi trẻ em; dùng chung công viên, hồ của đại đô thị ngay trước mặt."],
  lapnay:LN, gia:[62,"Giá rao bán lại 12/2026 khoảng 65–94 triệu/m², cao hơn căn Vinhomes cùng khu khoảng 15–35% do chuẩn bàn giao."],
- tk:[76,"Khoảng 96 tin bán, 29 tin cho thuê; chỉ khoảng 4 tin cắt lỗ. Tổng tiền cao hơn nên tệp người mua hẹp hơn Sapphire."], rr:RR,
+ tk:[76,"Khoảng 96 tin bán, 29 tin cho thuê; chỉ khoảng 4 tin cắt lỗ. Tổng tiền cao hơn nên ít người đủ tiền mua hơn Sapphire."], rr:RR,
  giugia:[76,"Rất ít tin cắt lỗ (khoảng 4 trong 96 tin): giữ giá tốt nhất khu."], nice2:"2PN+ góc nhìn hồ, công viên trung tâm, tầng trung",
  buy:[["ok","2BR+ 60–75 m² khoảng 4,2–5,85 tỷ: nhiều căn nhất, 12 tin cho thuê 9–14 triệu."],["ok","3BR 80–89 m² khoảng 6,8–7,5 tỷ: ít căn, hợp gia đình, giữ giá."],["warn","1BR+ khoảng 2,96–3,3 tỷ: nhiều căn cùng loại, chỉ mua khi rẻ hơn mặt bằng."],["warn","4BR đập thông khoảng 12,5 tỷ: tệp mua rất hẹp."]],
  risk:["Phí quản lý khoảng 25.520 đ/m²/tháng khi hết miễn phí: cao nhất nhóm đã ở lâu, tính vào chi phí hằng tháng.",...RISK],

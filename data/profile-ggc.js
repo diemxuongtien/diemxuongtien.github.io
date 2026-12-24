@@ -215,7 +215,7 @@ build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence 
  xd: [84, "Bàn giao nội thất theo chuẩn Lumière cao cấp: xem danh mục bàn giao trong HĐMB.", [["Bàn giao", "nội thất chuẩn Lumière"], ["Chiều cao", "45 tầng, 3 hầm"]]],
  noi: [86, "2 tòa 45 tầng dòng Lumière, kiến trúc hoa sen (theo báo): tiện ích nội khu cao cấp, tầm view xa; dùng chung tiện ích đại đô thị.", [["Số tòa", "2 (Peak 1, Peak 2)"], ["Chiều cao", "45 tầng"]]],
  gia: [44, "Giá rao 12/2026 khoảng 126–172 triệu/m², cao nhất Global Gate, ngang căn hộ cao cấp nội đô: 1PN khoảng 5,8–6,9 tỷ, 2PN khoảng 7,8–12,5 tỷ, 3PN khoảng 12,7–25 tỷ. Ít tin cắt lỗ hơn các dự án khác."],
- tk: [44, "Đơn giá cao nhất khu, bàn giao 2028: tệp người mua lại hẹp; khoảng 36 tin rao 12/2026, ít tin cắt lỗ."],
+ tk: [44, "Đơn giá cao nhất khu, bàn giao 2028: ít người đủ tiền mua lại; khoảng 36 tin rao 12/2026, ít tin cắt lỗ."],
  giugia: [66, "Dòng cao nhất khu, ít tin cắt lỗ nhất; nhưng đơn giá đã ngang nội đô nên dư địa tăng hẹp."],
  buy: [["ok", "1BR 36–51 m² khoảng 5,8–6,9 tỷ: dòng nhiều tin nhất (13 tin)."], ["warn", "2BR 57–112 m² khoảng 7,8–12,5 tỷ: đơn giá 126–156 tr/m², ngang căn hộ cao cấp nội đô."], ["warn", "3BR khoảng 12,7–25 tỷ, 4BR 181,6 m² khoảng 32,8–33,7 tỷ: vốn lớn, tệp mua hẹp."], ["warn", "Duplex, Penthouse: rất ít tin (1 tin 332 m² 49,8 tỷ)."]],
  pick: "Đẹp nhất là căn tầng cao view hồ trung tâm, Trung tâm Triển lãm, nhìn xa Hồ Tây; tránh căn tầng thấp nhìn khu thấp tầng.",
