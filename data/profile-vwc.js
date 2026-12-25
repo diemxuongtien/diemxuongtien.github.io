@@ -1,9 +1,9 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 24/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
+/* Hồ sơ riêng thấp tầng Vinhomes Wonder City (id "vwc", Đan Phượng, Hà Nội), cập nhật 25/12/2026: chia theo phân khu Hừng Đông, Bình Minh.
    Căn hộ trong Wonder City là Masteri Sky Quarter (Masterise, phiếu riêng msq). Vinhomes chưa ra mắt cao tầng ở dự án này.
    - Phân khu: trang dự án Batdongsan (2 phân khu Hừng Đông, Bình Minh); Hừng Đông (Wonder Avenue) khu mở, mở bán 10/3/2025, bàn giao theo đợt từ cuối 3/2026;
      Bình Minh (Wonder Bay) khu đóng, mở bán cuối 3/2025, bàn giao theo đợt trong 2026 (duanvinhomes.vn, 10/2026). Sở Xây dựng xác nhận 2.279 căn thấp tầng đủ điều kiện bán.
      Bàn giao thô, hoàn thiện mặt ngoài.
-   - Giá bán, giá thuê: tin rao Batdongsan (xem 24/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
+   - Giá bán, giá thuê: tin rao Batdongsan (xem 25/12/2026: 210 tin bán, 20 tin cho thuê của dự án). Gồm cả tin môi giới bán hàng CĐT (ghi chiết khấu thanh toán sớm 7,5%–13%, hỗ trợ vay)
      và tin chuyển nhượng cắt lỗ. Phân khu lấy theo tên ghi trong tin (khoảng 60/165 tin thấp tầng ghi rõ); loại nhà theo tin, không ghi thì theo diện tích đất.
      Lấy khoảng giữa (bỏ 15% tin rẻ nhất, 15% tin đắt nhất).
    - Giá thuê: tin cho thuê hầu hết không ghi phân khu: dùng tin cả khu cùng loại nhà, ghi rõ trong note. Không tự ước theo công thức.
@@ -22,7 +22,7 @@ const LK_R = {r: [7, 18], rn: 8}, SH_R = {r: [8, 20], rn: 6};
 
 PR.vwc = {
  kinds: ["lo"],
- updated: "24/12/2026",
+ updated: "25/12/2026",
  short: "VWC",
  devWord: "của Vinhomes",
  twWord: "phân khu",

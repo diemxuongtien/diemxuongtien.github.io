@@ -1,8 +1,8 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Global Gate (id "ggcl", Cổ Loa, Đông Anh, Hà Nội), cập nhật 24/12/2026: chia theo 3 phân khu Tinh Hoa, Thịnh Vượng, Cát Tường.
+/* Hồ sơ riêng thấp tầng Vinhomes Global Gate (id "ggcl", Cổ Loa, Đông Anh, Hà Nội), cập nhật 25/12/2026: chia theo 3 phân khu Tinh Hoa, Thịnh Vượng, Cát Tường.
    - Phân khu: Tinh Hoa (Thiên Nga, Hoàng Gia: đơn lập, song lập, tứ lập, liền kề), Thịnh Vượng (Ngôi Sao, Thời Đại), Cát Tường (Viễn Đông, Nhật Nguyệt, Ánh Dương: liền kề, shophouse)
      theo trang giới thiệu dự án của môi giới (vinhomescoloadonganh.com.vn 6/2025, duanvinhomecoloa.com). Tổng khoảng 4.147 căn thấp tầng.
    - Cao tầng trong khu: Masteri Grand Avenue (Masterise, phiếu riêng mga); các dự án căn hộ khác (Lumière Prime Hills, The Continental, The Cosmopolitan của MIK) chưa có phiếu.
-   - Giá bán, giá thuê: tin rao Batdongsan (xem 24/12/2026: khoảng 330 tin bán, 30 tin cho thuê thấp tầng). Phân khu lấy theo tên khu, mã căn ghi trong tin
+   - Giá bán, giá thuê: tin rao Batdongsan (xem 25/12/2026: khoảng 330 tin bán, 30 tin cho thuê thấp tầng). Phân khu lấy theo tên khu, mã căn ghi trong tin
      (TN, HG = Tinh Hoa; NS, TĐ = Thịnh Vượng; VĐ, NN, AD = Cát Tường); loại nhà theo tin, không ghi thì theo diện tích đất. Lấy khoảng giữa (bỏ 15% rẻ nhất, 15% đắt nhất).
    - Giá thuê: tin cho thuê ít ghi phân khu: dùng tin cả khu cùng loại nhà, ghi rõ trong note; bỏ tin thuê từng tầng, 1 phòng. Không tự ước theo công thức.
    - Diện tích là diện tích đất ghi trên tin. Giá là giá rao, không phải giá giao dịch. */
@@ -25,7 +25,7 @@ const NO = (t,k,why) => ({a: null, k: k||"warn", t, kh: [80, why, "0 tin có gi�
 
 PR.ggcl = {
  kinds: ["lo"],
- updated: "24/12/2026",
+ updated: "25/12/2026",
  short: "VGG",
  devWord: "của Vinhomes",
  twWord: "phân khu",
@@ -63,7 +63,7 @@ PR.ggcl = {
    info: "Gồm Thiên Nga (TN) và Hoàng Gia (HG): biệt thự đơn lập, song lập, tứ lập, liền kề, cạnh hồ và công viên Xứ Sở Thần Tiên. Giá cao nhất khu. Tin rao 12/2026: khoảng 95 tin ghi rõ Tinh Hoa, khoảng 1/4 tin liền kề ghi cắt lỗ.",
    nice2: "liền kề, tứ lập sát hồ, công viên Thiên Nga",
    units: {
-    "Liền kề": U([63, 96], [18, 38.5], Object.assign({k: "ok", cut: 7, note: "81 tin ghi Tinh Hoa: 63–96 m² khoảng 18–38,5 tỷ (259–381 tr/m²), 20 tin ghi cắt lỗ (xem 24/12: đọc 41 tin, 7 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thiên Nga riêng: 15–25 triệu."}, LK_R)),
+    "Liền kề": U([63, 96], [18, 38.5], Object.assign({k: "ok", cut: 7, note: "81 tin ghi Tinh Hoa: 63–96 m² khoảng 18–38,5 tỷ (259–381 tr/m²), 20 tin ghi cắt lỗ (xem 25/12: đọc 39 tin, 7 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thiên Nga riêng: 15–25 triệu."}, LK_R)),
     "Tứ lập": U([127, 127.5], [39, 40], {k: "warn", cut: 1, note: "5 tin tứ lập 127,5 m²: khoảng 39–40 tỷ, 2 tin cắt lỗ. Chưa có tin cho thuê."}),
     "Song lập": U([150, 165], [42, 54], {k: "warn", note: "6 tin song lập: khoảng 42–54 tỷ. Tin cho thuê song lập cả khu 19–80 triệu (3 tin, căn góc kinh doanh), chưa đủ để dùng."}),
     "Đơn lập": NO("Đơn lập", "warn", "Đơn lập Tinh Hoa rất ít tin có giá (1 tin 115 tỷ, các tin khác giá thỏa thuận); liên hệ Nguyễn Tâm để được báo giá thật."),
@@ -74,7 +74,7 @@ PR.ggcl = {
    info: "Gồm Ngôi Sao (NS) và Thời Đại (TĐ): chủ yếu liền kề, ít song lập, đơn lập ven hồ; có Masteri Grand Avenue và The Continental trong phân khu. Tin rao 12/2026: khoảng 25 tin ghi rõ Thịnh Vượng, gần 40% ghi cắt lỗ.",
    nice2: "liền kề đối diện chung cư hoặc mặt đường lớn",
    units: {
-    "Liền kề": U([63, 85], [15.9, 24], Object.assign({k: "ok", cut: 7, note: "23 tin ghi Thịnh Vượng: 63–85 m² khoảng 15,9–24 tỷ (250–317 tr/m²), 9 tin ghi cắt lỗ (xem 24/12: đọc 19 tin, 7 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thịnh Vượng riêng: 1 tin thuê tầng 1 TP1 15 triệu."}, LK_R)),
+    "Liền kề": U([63, 85], [15.9, 24], Object.assign({k: "ok", cut: 7, note: "23 tin ghi Thịnh Vượng: 63–85 m² khoảng 15,9–24 tỷ (250–317 tr/m²), 9 tin ghi cắt lỗ (xem 25/12: đọc 19 tin, 7 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thịnh Vượng riêng: 1 tin thuê tầng 1 TP1 15 triệu."}, LK_R)),
     "Shophouse": U([93, 108], [12.8, 12.8], {k: "warn", cut: 1, note: "Chỉ 1 tin shophouse ghi Thịnh Vượng: 108 m² 12,8 tỷ (cắt lỗ). Ít tin. Có 1 tin cho thuê shophouse Thời Đại đối diện chung cư 93 m² 15 triệu/tháng."}),
     "Song lập": NO("Song lập", "warn", "Chưa có tin song lập ghi rõ Thịnh Vượng có giá; liên hệ Nguyễn Tâm để được báo giá thật."),
     "Đơn lập": NO("Đơn lập", "warn", "Đơn lập Thịnh Vượng rất ít (khoảng 4 căn ven hồ), chưa có tin có giá; liên hệ Nguyễn Tâm để được báo giá thật.")
@@ -84,7 +84,7 @@ PR.ggcl = {
    info: "Gồm Viễn Đông (VĐ), Nhật Nguyệt (NN), Ánh Dương (AD): chủ yếu liền kề, shophouse; khu mở, có Vincom và trường học theo quy hoạch, đối diện Trung tâm Triển lãm. Tin rao 12/2026: khoảng 55 tin ghi rõ Cát Tường.",
    nice2: "liền kề, shophouse gần Vincom hoặc mặt trục đối diện Trung tâm Triển lãm",
    units: {
-    "Liền kề": U([62.5, 80], [14.7, 23.8], Object.assign({k: "ok", cut: 2, note: "49 tin ghi Cát Tường: 62,5–80 m² khoảng 14,7–23,8 tỷ (235–274 tr/m²), 4 tin ghi cắt lỗ (xem 24/12: đọc 26 tin, 2 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Cát Tường riêng: 1 tin Viễn Đông 135 m² làm văn phòng 50 triệu."}, LK_R)),
+    "Liền kề": U([62.5, 80], [14.7, 23.8], Object.assign({k: "ok", cut: 2, note: "49 tin ghi Cát Tường: 62,5–80 m² khoảng 14,7–23,8 tỷ (235–274 tr/m²), 4 tin ghi cắt lỗ (xem 25/12: đọc 28 tin, 2 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Cát Tường riêng: 1 tin Viễn Đông 135 m² làm văn phòng 50 triệu."}, LK_R)),
     "Shophouse": U([85, 156], [14.4, 30], Object.assign({k: "warn", cut: 1, note: "Tin shophouse hầu hết không ghi phân khu: dùng tin cả khu, 39 tin 85–156 m² khoảng 14,4–30 tỷ, 3 tin cắt lỗ. Tin ghi rõ Cát Tường chỉ 2 tin (141–240 m², khoảng 40 tỷ). Giá thuê shophouse cả khu 10–40 triệu/tháng (6 tin)."}, SH_R)),
     "Song lập": U([125, 125], [30.2, 32], {k: "warn", note: "Chỉ 2 tin song lập ghi Cát Tường: 125 m² khoảng 30,2–32 tỷ. Ít tin. Chưa có tin cho thuê."})
    },
