@@ -1061,9 +1061,9 @@ function rentNearTxt(p,label){
   return ex?` Giá thuê thật ${lo?"nhà cùng loại ở phân khu lân cận":"căn hộ lân cận cùng phân khúc"}, chỉ để tham khảo, không tính vào điểm: ${ex}.`:"";
 }
 /* ===== Tuổi dự án: năm-tháng bàn giao theo tòa, phân khu ("*" = các tòa, phân khu còn lại). Tra cứu 25/12/2026.
-   Điểm tự giảm theo ngày xem, không cần sửa tay: chưa bàn giao 100, vừa bàn giao 90, mỗi năm bớt 10, thấp nhất 10.
+   Điểm tự giảm theo ngày xem, không cần sửa tay: chưa bàn giao 100, vừa bàn giao 90, mỗi năm bớt 4, thấp nhất 20 (niên hạn chung cư thường từ 50 năm).
    ["2016-12","từ cuối 2016"]: mốc để tính, chữ hiện ra; phần tử thứ 3 = lưu ý độ chắc của mốc. null = chưa có nguồn, không chấm. */
-const AGEF=100, AGE0=90, AGEY=10, AGEMIN=10;
+const AGEF=100, AGE0=90, AGEY=4, AGEMIN=20;
 const BGD={
  op1:{"*":["2020-07","từ 2020"]},
  op1c:{S1:["2020-07","2020"],S2:["2020-07","2020"],ZP:["2021-07","2021"],PV:["2021-07","2021"],ZR:["2025-08","từ 8/2025","Mốc theo trang môi giới: ZR1 8/2025, ZR2 11/2025, ZR3 quý II/2026."],BE:["2026-07","trong 2026","Các trang môi giới ghi khác nhau, từ giữa tới cuối 2026."],LD:["2026-08","trong 2026","Các trang môi giới ghi khác nhau, từ tháng 8 tới cuối 2026."]},
@@ -1114,7 +1114,7 @@ function ageOf(p,label){
 }
 function tuoiScore(p,label){
   const a=ageOf(p,label); if(!a) return null;
-  const scale=[["Thang điểm",`Chưa bàn giao: ${AGEF} điểm. Vừa bàn giao: ${AGE0} điểm. Mỗi năm sau khi bàn giao bớt ${AGEY} điểm, thấp nhất ${AGEMIN} điểm. Ví dụ: 1 năm ${ageScore(1)}, 3 năm ${ageScore(3)}, 5 năm ${ageScore(5)}, từ 8 năm trở lên ${ageScore(8)}`]];
+  const scale=[["Thang điểm",`Chưa bàn giao: ${AGEF} điểm. Vừa bàn giao: ${AGE0} điểm. Mỗi năm sau khi bàn giao bớt ${AGEY} điểm, thấp nhất ${AGEMIN} điểm. Ví dụ: 1 năm ${ageScore(1)}, 3 năm ${ageScore(3)}, 5 năm ${ageScore(5)}, 10 năm ${ageScore(10)}, 15 năm ${ageScore(15)}`]];
   if(a.fut) return [AGEF,"Chưa bàn giao: khi nhận là nhà mới hoàn toàn nên mục này điểm cao nhất. Rủi ro phải chờ nhà, chậm tiến độ được chấm riêng ở mục Pháp lý và Rủi ro còn lại.",[["Tình trạng","Chưa bàn giao"]],scale];
   const same=new Set(a.xs.map(x=>x[1][1])).size===1, nt=[...new Set(a.xs.map(x=>x[1][2]).filter(Boolean))], one=a.hi-a.lo<0.5;
   const why=(same?`Bàn giao ${a.xs[0][1][1]}, tới nay ${ageWord(a.y)}.`:`Các ${(profOf(p).twWord)||"tòa"} bàn giao cách nhau: ${one?ageWord(a.y):`từ ${ageWord(a.lo)} tới ${ageWord(a.hi)}`}. Điểm là trung bình, chọn đúng ${(profOf(p).twWord)||"tòa"} để có điểm riêng.`)
