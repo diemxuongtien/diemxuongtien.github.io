@@ -387,7 +387,7 @@ hi({id:"mtq", park:"op2", name:"Masteri Trinity Square", short:"Trinity", tw:"ph
 
 hi({id:"mgc", park:"op2", name:"Masteri Grand Coast", short:"MGC", tw:"phân khu", dev:"của Masterise Homes", handed:false, fromCdt:true, paid:0.2, hand:20, pm:[62,82],
  alias:["masteri grand coast","grand coast","masteri ocean park 2","the wave","the sand"],
- ho:"dự kiến quý III/2028", hoShort:"trang môi giới; CĐT chưa công bố", hoNote:"Hai trang môi giới cùng ghi quý III/2028; tin rao ghi nhận nhà 2028. CĐT chưa công bố ngày chính thức.",
+ ho:"dự kiến quý I–III/2028", hoShort:"The Sand quý I, The Wave quý III, theo chính sách bán hàng 12/2026", hoNote:"Chính sách bán hàng 12/2026 ghi dự kiến: The Sand quý I/2028, The Wave quý III/2028. Mốc dự kiến, có thể dời.",
  alt:"Masteri Trinity Square cùng Masterise nhận nhà sớm hơn, giá mềm hơn",
  zone:"Masteri Grand Coast (Masterise Homes) gồm 7 tòa 27 tầng, 2 phân khu The Wave (L1, L2, Z1) và The Sand (L3, L4, Z2, Z3), trên 7,2 ha sát công viên sóng. Số căn các nguồn lệch nhau (khoảng 2.000 hoặc 3.400). Đang mở bán",
  at:"Sát công viên sóng Royal Wave Park, giữa trục San Hô và Đại Dương.",
@@ -480,7 +480,7 @@ hi({id:"loc", park:"op2", name:"Lumière Ocean Crest", short:"LOC", dev:"của M
 
 hi({id:"ioc", park:"op2", name:"Imperia Ocean City", short:"IOC", dev:"của MIK Group", tw:"phân khu", handed:false, fromCdt:true, paid:0.2, hand:26, pm:[52,65],
  alias:["imperia ocean city","imperia ocean park 2","the parkland","parkland","spring garden","forest garden","mik ocean park 2","mik op2"],
- ho:"dự kiến quý I/2029", hoShort:"trang bán hàng; có nguồn cũ ghi quý III/2028", hoNote:"Phần lớn trang bán hàng ghi The Parkland bàn giao từ quý I/2029, nguồn cũ ghi quý III/2028. CĐT chưa công bố ngày chính thức.",
+ ho:"dự kiến quý I–II/2029", hoShort:"Spring Garden quý I, Prime Garden quý II, theo chính sách bán hàng 10/2026", hoNote:"Chính sách bán hàng từ 15/10/2026 ghi dự kiến: Spring Garden quý I/2029, Prime Garden quý II/2029; nguồn cũ ghi quý III/2028. CĐT chưa công bố ngày chính thức.",
  alt:"Masteri Trinity Square cùng tầm giá, nhận nhà đầu 2027",
  zone:"Imperia Ocean City (MIK Group) rộng 33,68 ha, quy hoạch 32 tòa tối đa 35 tầng ở trung tâm Ocean Park 2. Giai đoạn 1 là The Parkland: Spring Garden (P1, P2, P3, P5; 2.176 căn), Forest Garden (có P6, P8). Đang mở bán",
  at:"Khu trung tâm Ocean Park 2, đối diện phân khu Chà Là.",
@@ -501,7 +501,7 @@ hi({id:"ioc", park:"op2", name:"Imperia Ocean City", short:"IOC", dev:"của MIK
 
 hi({id:"mel", park:"op3", name:"Masteri Era Landmark", short:"Era", tw:"phân khu", dev:"của Masterise Homes", handed:false, fromCdt:true, paid:0.3, hand:12, pm:[57,73],
  alias:["masteri era landmark","era landmark","masteri era","masteri ocean park 3","masterise ocean park 3","the spark","the vision","the flow"],
- ho:"dự kiến quý IV/2027 – quý I/2028", hoShort:"theo các trang bán hàng; CĐT chưa công bố", hoNote:"Trang tổng hợp 11/2026 ghi quý IV/2027, nhiều trang bán hàng ghi quý I/2028; tòa C3Z3 cất nóc 17/10/2026. CĐT chưa công bố ngày chính thức.",
+ ho:"dự kiến quý IV/2027 – quý III/2028", hoShort:"các nguồn ghi khác nhau; chính sách 12/2026 ghi Vision quý III/2028", hoNote:"Chính sách bán hàng 12/2026 ghi phân khu Vision nhận nhà dự kiến quý III/2028. Trang tổng hợp 11/2026 ghi quý IV/2027, nhiều trang bán hàng ghi quý I/2028; tòa C3Z3 cất nóc 17/10/2026. CĐT chưa công bố ngày chính thức.",
  alt:"Masteri Trinity Square ở Ocean Park 2 cùng Masterise, nhận nhà đầu 2027",
  zone:"Masteri Era Landmark (Masterise Homes) gồm 10 tòa khoảng 28 tầng trên 11,2 ha ở Ocean Park 3, 3 phân khu The Spark, The Vision, The Flow. Ra mắt 11/2025",
  at:"Khu căn hộ Masterise duy nhất trong Ocean Park 3.",

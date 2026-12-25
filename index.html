@@ -513,6 +513,7 @@ details.crit .cb .full{grid-column:1/-1}
 <script src="data/profile-noido.js"></script>
 <script src="data/profile-hcm.js"></script>
 <script src="data/profile-tinh.js"></script>
+<script src="data/pttt.js"></script>
 <script src="data/cpsh-ref.js"></script>
 <script src="data/tongquan.js"></script>
 <script src="data/alias-short.js"></script>
@@ -807,6 +808,19 @@ function profPlans(pr,d){
 /* người mua lại, người thuê: hồ sơ ghi riêng cho dòng căn đặc biệt (whoU), không thì theo nhóm nhỏ, vừa, lớn */
 const whoSize = l => /^(Liền kề|Shophouse)/.test(l)?"small":/^(Song lập|Tứ lập)/.test(l)?"mid":sizeOf(l);
 const whoOf = (pr,label) => (pr.whoU&&pr.whoU[label]&&(wantRent()?pr.whoU[label]:pr.whoU[label].split(/(?<=\.)\s+/).filter(x=>!/thuê/i.test(x)).join(" ")))||(!wantRent()&&pr.whoLive&&pr.whoLive[whoSize(label)])||pr.who[whoSize(label)];
+/* thẻ "Phương thức thanh toán chủ đầu tư công bố" (data/pttt.js): chỉ dự án chưa bàn giao; dự án không có nguồn thì nói rõ là chưa có */
+function ptttH(p,shut){
+  const TT=window.DXT_PTTT||{}, x=TT[p.id+":"+towerOf(p)]||TT[p.id]; if(!x) return "";
+  const het=!!(x.den&&new Date()>new Date(x.den+"T23:59:59")), li=a=>`<ul class="pts">${a.map(t=>`<li>${t}</li>`).join("")}</ul>`, B=x.bang;
+  const body=x.trong?`<p style="margin:6px 0 0">${esc(x.trong)}</p>`
+    :`<p class="small" style="margin:6px 0 4px">${x.goc?`Chính sách dành cho người mua đợt đầu (${esc(x.ap)}). Bạn mua lại thì không được hưởng, dùng để biết bên bán đã đóng bao nhiêu và còn phải đóng gì.`:`${x.moi?esc(x.moi)+". ":""}${x.dk?"Bản dự kiến, ":"Áp dụng "}${esc(x.ap||"")}${het?`. <b class="red">Đã hết hạn, hỏi bản mới</b>`:""}.`}</p>`
+     +li(x.ds.map(([n,ck,s])=>`<b>${esc(n)}${ck?` (${esc(ck)})`:""}</b>${s?": "+esc(s):""}.`))
+     +(x.ud||x.thue&&wantRent()?`<p class="small" style="margin:6px 0 2px"><b>Ưu đãi kèm theo</b></p>${li([...(x.ud||[]),...(x.thue&&wantRent()?[x.thue]:[])].map(t=>esc(t)+"."))}`:"")
+     +(B?`<p class="small" style="margin:8px 0 4px"><b>Hàng chủ đầu tư còn bán</b></p>${li(B.r.map(([n,a,c,g])=>`<b>${esc(n)}</b> ${esc(a)}, còn ${c} căn: niêm yết ${rg(g)} tỷ, trả sớm khoảng ${rg(g.map(v=>Math.round(v*8.3)/10))} tỷ`))}<p class="small" style="margin:4px 0 0">${esc(B.note)}</p>`:"")
+     +(x.luu?`<p class="small" style="margin:6px 0 0"><b>Lưu ý:</b> ${esc(x.luu)}</p>`:"")
+     +`<p class="small" style="margin:4px 0 0">Nguồn: ${esc(x.ng)}. Chính sách đổi theo từng đợt bán, xin bản đang áp dụng trước khi cọc.</p>`;
+  return `<details class="u more2" id="pttt"${shut?"":" open"}><summary>📑 Phương thức thanh toán chủ đầu tư công bố</summary>${body}</details>`;
+}
 const sizeOf = label => /Studio|^1BR$/.test(label)?"small":/^(1BR\+|2BR|Simplex)$/.test(label)?"mid":"big";
 /* 2PN thường (không phải 2PN+): số lượng nhiều nên khi thị trường xuống phải cạnh tranh giá; "2PN đẹp" khác nhau theo từng dự án (hồ sơ ghi ở nice2, tòa có thể ghi riêng) */
 const is2 = l => /^2(BR|PN)$/.test(l||"");
@@ -1440,7 +1454,7 @@ const ABBR=/CĐT|HĐMB|TNCN|\dPN|\d tr(?![\p{L}])/u;
 const RCDT=/(^|[.!?] )?CĐT(?![\p{L}])/gu, RHD=/(^|[.!?] )?HĐMB(?![\p{L}])/gu;
 function plainWords(){
   const pr=current&&profOf(current), nt=pr?Object.values(pr.towers).map(t=>t.name):[], all=nt.length>2?nt.join(", "):null, allT=all&&`cả ${nt.length} ${pr.twWord||"tòa"}`;
-  const full=(x,re,w)=>x.replace(re,(m,a)=>a===undefined?w:a+w[0].toUpperCase()+w.slice(1));
+  const full=(x,re,w)=>x.replace(re,(m,a,i)=>a===undefined&&i>0?w:(a||"")+w[0].toUpperCase()+w.slice(1));
   for(const r of ["report","rows"]){ const w=document.createTreeWalker($(r),NodeFilter.SHOW_TEXT); let n;
     while(n=w.nextNode()){ let x=n.nodeValue; const a=all&&x.includes(all); if(!a&&!ABBR.test(x)) continue; const e=n.parentElement; if(e.closest("#rsrc,textarea,script")) continue;
       if(a) x=x.split(all).join(allT);
@@ -1667,7 +1681,7 @@ function renderReport(p){
   if(!noFit&&pr&&pr.pay&&pr.pay.plans&&d&&d.p){ const PP=profPlans(pr,d), R0=PP.rec, Pm=R0.P, segs=R0.segs, ns=segs.length, withLoan=R0.L>1e-9;
     const tb=x=>x<0.05?"0":nf(x), tr=a=>Math.abs(a[0]-a[1])<0.05?tb(a[0]):tb(a[0])+"–"+tb(a[1]);
     const who=x=>!withLoan?`${Math.round(x.r*100)}%, khoảng ${nf(Pm*x.r)} tỷ`:x.b<=1e-9?`Bạn đóng ${Math.round(x.r*100)}%, khoảng ${nf(Pm*x.r)} tỷ`:x.o<=1e-9?`Ngân hàng giải ngân ${Math.round(x.r*100)}%, khoảng ${nf(Pm*x.r)} tỷ`:`Bạn đóng ${Math.round(x.o*100)}% (khoảng ${nf(Pm*x.o)} tỷ), ngân hàng giải ngân ${Math.round(x.b*100)}% (khoảng ${nf(Pm*x.b)} tỷ)`;
-    const nm=r=>r.pl.name, own=PP.O, CDTV=PP.rows.find(r=>r.k==="v50")||PP.rows.find(r=>r.k==="v70"), cdtN=CDTV?CDTV.pl.name.replace(/\s*\(.*\)/,"").toLowerCase():"gói vay của CĐT", cashN=pr.pay.cashName||"tiến độ chuẩn";
+    const nm=r=>r.pl.name, own=PP.O, CDTV=PP.rows.find(r=>r.k==="v50")||PP.rows.find(r=>r.k==="v70"), cdtN=CDTV?CDTV.pl.name.replace(/\s*\(.*\)/,"").toLowerCase().replace("cđt","CĐT"):"gói vay của CĐT", cashN=pr.pay.cashName||"tiến độ chuẩn";
     const why=own&&!R0.ok?`Số tiền bạn có (từ khoảng ${nf(own)} tỷ) chưa đủ vốn tự có cho dòng này kể cả khi vay tối đa 70% (cần khoảng ${nf(R0.own)} tỷ). Xem căn nhỏ hơn hoặc dự án khác ở tab "Có căn hời hơn?".`
       :!own?`Chưa có số tiền bạn đang có nên tạm tính theo ${R0.L?cdtN:cashN}.`
       /* khách chọn vay nhưng tiền đủ trả thẳng: đề xuất trả thẳng (thanh toán sớm hoặc tiến độ), nêu khoản chênh nếu vẫn vay */
@@ -1751,6 +1765,7 @@ function renderReport(p){
    +(ffit.length&&!noFit&&!(pr&&pr.pay&&pr.pay.plans&&d&&d.p&&!isShort(d))?(mtiles&&c.loan!=="Không vay"&&!(d&&d.p&&isShort(d))?`<details class="u more2"><summary>Cách tính các con số trên, mức lãi 8–13% và nguồn</summary><div style="margin-top:6px">${ffit.join("")}</div></details>`:`<div class="note">${ffit.join("")}</div>`):"")
    +(nums?`<div class="u"><h4>📊 Số liệu dòng ${esc(L)}</h4><table class="unum">${nums}</table></div>`:`<p class="small" style="margin:0">Chưa có giá rao${wantRent()?", giá thuê":""} riêng cho dòng ${esc(L)} ở dự án này. ${esc(CONFIG.ADVISOR)} sẽ gửi bảng giá và quỹ căn ${esc(L)} khi gọi lại cho bạn.</p>`)
    +(noFit?"":payH)
+   +ptttH(p,!!noFit)
    +(d&&d.p?(()=>{ const Pm=mid(d.p), re=!pr||pr.resale||pr.handed===true, tr=x=>Pm*x>=1?String(Math.round(Pm*x*100)/100).replace(".",",")+" tỷ":nf(Math.round(Pm*x*1000))+" triệu";
       return `<div class="u"><h4>🧾 Ngoài giá căn còn phải trả gì?</h4><ul class="pts"><li><b>Lệ phí trước bạ 0,5%</b>: nộp khi làm sổ đứng tên bạn, khoảng ${tr(0.005)} nếu tính trên giá ${nf(Pm)} tỷ.</li>`
        +(re?`<li><b>Thuế thu nhập cá nhân 2%</b>: tính trên người bán, khoảng ${tr(0.02)}. Hai bên có thể thỏa thuận người mua nộp thay, nên hỏi rõ trước khi cọc.</li>`:"")

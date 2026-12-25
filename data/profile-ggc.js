@@ -206,7 +206,7 @@ build({id: "lph", name: "Lumière Prime Hills", short: "LPH", short0: "Prime Hil
 
 /* ===== Lumière Essence Peak ===== */
 build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence Peak", dev: "ms", paid: 0.35, hand: 20,
- alias: ["lumiere essence peak","essence peak","lumiere essen peak","lumiere peak","peak 1","peak 2","lep"],
+ alias: ["lumiere essence peak","essence peak","lumiere essen peak","lumiere peak","peak 1","peak 2","y2","y3","lep","lek"],
  ho: "dự kiến quý 3/2028", hoNote: "Theo báo, trang môi giới: 2 tòa Peak 1, Peak 2 cao 45 tầng, 3 tầng hầm; dự kiến bàn giao quý 3/2028. CĐT chưa công bố ngày bàn giao chính thức.",
  alt: "Lumière Prime Hills, Masteri Grand Avenue cùng Masterise giá thấp hơn",
  nearby: NBO("Essence Peak"),
@@ -227,11 +227,12 @@ build({id: "lep", name: "Lumière Essence Peak", short: "LEP", short0: "Essence 
  pbuy: [["ok","1PN nhiều tin nhất."],["warn","3PN, 4PN vốn lớn."]],
  prisk: ["Mua chuyển nhượng HĐMB: kiểm tra HĐMB gốc, khoản vay, xác nhận của CĐT.","Đơn giá ngang nội đô, bàn giao 2028."],
  sale: 36, u: {"1PN": {p: [5.84, 6.9], k: "ok"}, "2PN": {p: [7.8, 12.52], k: "warn"}, "3PN": {p: [12.74, 25], k: "warn"}},
- towers: {P1: ["Tòa Peak 1", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 1, 45 tầng. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."], P2: ["Tòa Peak 2", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 2, 45 tầng. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."]},
+ towers: {P1: ["Tòa Peak 1", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 1 (bảng hàng ghi mã Y2), 45 tầng, khoảng 21 căn mỗi sàn. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."], P2: ["Tòa Peak 2", "45 tầng, dự kiến quý 3/2028", "Tòa Peak 2 (bảng hàng ghi mã Y3), 45 tầng, khoảng 14–16 căn mỗi sàn. Ít tin ghi rõ tòa: dùng chung khoảng giá cả dự án."]},
  units: () => ({
   "1BR": {a: [36.3, 51], k: "ok", t: "1PN", g: {cn: [5.84, 6.51]}, note: "14 tin rao 12/2026: 36–51 m² khoảng 5,84–6,5 tỷ (131–140 tr/m²); có tin 1PN 41,7 m² 5,84 tỷ trả thẳng."},
   "2BR": {a: [57.1, 112], k: "warn", t: "2PN", g: {cn: [7.8, 12.52]}, cut: 1, note: "11 tin: 57–112 m² khoảng 7,8–12,5 tỷ (126–156 tr/m²), 1 tin ghi cắt lỗ."},
   "3BR": {a: [79.3, 147], k: "warn", t: "3PN", g: {cn: [12.74, 25]}, note: "9 tin: 79–147 m² khoảng 12,7–25 tỷ (131–172 tr/m²)."},
+  "Studio": NO("Studio", "Studio chưa có tin rao bán lại; CĐT còn bán 11 căn 34 m², giá niêm yết 5,2–5,8 tỷ (bảng hàng 25/12/2026)"),
   "4BR": {a: [181.6, 181.6], k: "warn", t: "4PN", g: {cn: [32.78, 33.72]}, note: "2 tin: 181,6 m² khoảng 32,8–33,7 tỷ. Ít tin, tệp mua rất hẹp."},
   "Duplex": NO("Duplex", "Căn thông tầng, dinh thự trên không rất ít; chỉ 1 tin 332 m² 49,8 tỷ, chưa đủ để dùng"),
   "Penthouse": NO("Penthouse", "Penthouse chưa có tin rao có giá")

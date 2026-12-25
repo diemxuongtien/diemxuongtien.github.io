@@ -294,7 +294,7 @@ gc({id:"mpp", name:"Masteri Park Place", short:"Park Place",
   lapnay:[32,"Chưa bàn giao (dự kiến quý I/2028): chưa ở ngay được."], rr:[66,"Đánh giá tại thời điểm nhận nhà (dự kiến quý I/2028). Rủi ro chính: tiến độ, giá lúc nhận nhà."], risk:["Xem văn bản đủ điều kiện bán, thư bảo lãnh ngân hàng và HĐMB trước khi trả quá 5% giá căn."]})});
 
 gc({id:"mcc", name:"Masteri Cosmo Central", short:"Cosmo Central",
- ho:"dự kiến 2028", hoShort:"theo trang môi giới; CĐT chưa công bố", hoNote:"Trang môi giới ghi hoàn thành 2028. Liên hệ Nguyễn Tâm để được cập nhật mốc.",
+ ho:"dự kiến quý II/2028 – quý I/2029", hoShort:"Nexus quý II/2028, khu còn lại quý I/2029, theo chính sách dự kiến 11–12/2026", hoNote:"Chính sách dự kiến 11–12/2026 ghi phân khu Nexus quý II/2028, khu còn lại quý I/2029; trang môi giới ghi hoàn thành 2028. Liên hệ Nguyễn Tâm để được cập nhật mốc.",
  alt:"Masteri Grand View cùng khu nếu cần nhận nhà ngay",
  zone:"6 tòa 19–29 tầng, tên pháp lý CT3–CT4, ra mắt 15/1/2026, dự án nhiều căn để chọn nhất The Global City. CĐT đang bán",
  towers:{CC:T("6 tòa Masteri Cosmo Central","19–29 tầng, tên pháp lý CT3–CT4","6 tòa 19–29 tầng; tin rao ít khi ghi rõ tòa nên dùng chung khoảng giá cả dự án.","2PN+ góc nhìn City Park hoặc nhạc nước, tầng trung",mk(ROWS.mcc),F_GC)},
@@ -313,7 +313,7 @@ gc({id:"mcc", name:"Masteri Cosmo Central", short:"Cosmo Central",
   lapnay:[30,"Chưa bàn giao (dự kiến 2028): chưa ở ngay được."], rr:[64,"Đánh giá tại thời điểm nhận nhà (dự kiến 2028, CĐT chưa công bố). Rủi ro chính: tiến độ, giá lúc nhận nhà."], risk:["Xem văn bản đủ điều kiện bán, thư bảo lãnh ngân hàng và HĐMB trước khi trả quá 5% giá căn."]})});
 
 gc({id:"ct2", name:"Masteri CT2 (The Global City)", short:"CT2",
- ho:"dự kiến 2029", hoShort:"mới ra mắt 11/12/2026; CĐT chưa công bố", hoNote:"Trang môi giới ghi 2029, một nguồn ghi quý III/2029. Liên hệ Nguyễn Tâm để được cập nhật mốc.",
+ ho:"dự kiến quý III/2029", hoShort:"mới ra mắt 11/12/2026; theo chính sách dự kiến", hoNote:"Chính sách dự kiến 12/2026 ghi quý III/2029; trang môi giới ghi 2029. Liên hệ Nguyễn Tâm để được cập nhật mốc.",
  alt:"Masteri Cosmo Central cùng khu, nhận nhà sớm hơn",
  zone:"2 tòa 25–26 tầng, 592 căn, ra mắt 11/12/2026; CT2 là tên lô, chưa rõ tên thương mại. Chưa có bảng giá, chính sách chính thức: giá là giá dự kiến theo tin rao",
  towers:{C2:T("2 tòa CT2","592 căn, có Studio, giá dự kiến","2 tòa 25–26 tầng, 592 căn. Diện tích trên tin là tim tường; thông thủy Studio 25–26, 1PN 38–45, 2PN 60–66, 3PN 79–93, 4PN 99–112 m².","2PN+ nhìn kênh nhạc nước, tầng trung",mk(ROWS.ct2,"",Object.fromEntries(Object.keys(ROWS.ct2).map(k=>[k,{k:"warn",note:"Giá dự kiến, chưa có bảng giá chính thức."}]))),F_GC)},

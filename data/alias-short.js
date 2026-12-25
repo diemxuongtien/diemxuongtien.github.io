@@ -38,7 +38,7 @@ const MANUAL = {
  vgr: ["vgr","ba son"], vgc: ["vgc"],
  tch: ["vtc","times city"],
  vwc: ["vwc","wonder city","vin dan phuong","vinhomes dan phuong","hung dong","binh minh","wonder avenue","wonder bay"],
- lph: ["lph","prime hills"], lep: ["lep","essence peak"], tcn: ["tcn","continental","imperia signature"], cos: ["cosmopolitan"],
+ lph: ["lph","prime hills"], lep: ["lep","lek","essence peak"], tcn: ["tcn","continental","imperia signature"], cos: ["cosmopolitan"],
  ggcl: ["vgg","global gate","co loa","vin co loa","vinhomes co loa","tinh hoa","thinh vuong","cat tuong","thien nga","hoang gia","ngoi sao","thoi dai","vien dong","nhat nguyet","anh duong"],
  vsc: ["vsc","star city","vin thanh hoa"], rvs: ["vrs","vin riverside"], vtl: ["vtl","vin an khanh"], imhp: ["vhp","vin imperia"], vmar: ["vmr","vin cau rao"], vdb: ["vdb","vin ben doan"], vhvb: ["vhvb","hvb","vin hai van"],
  symp: ["vsr","symphony"]
