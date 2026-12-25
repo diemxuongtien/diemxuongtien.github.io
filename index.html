@@ -543,10 +543,10 @@ const HOLD = ["Dưới 1 năm","1–3 năm","3–5 năm","Trên 5 năm"];
 const BUDGET = ["Dưới 1 tỷ","1–2 tỷ","2–3 tỷ","3–5 tỷ","5–7 tỷ","7–10 tỷ","10–15 tỷ","15–30 tỷ","Trên 30 tỷ"];
 /* trọng số theo mục đích mua: tiêu chí quyết định nặng hơn; không ghi = 1 */
 const WT = {
- "Đầu tư tăng giá":{phap:2,cdt:1.5,gia:1.5,tang:2,tk:1.5,thue:0.5},
- "Mua cho thuê":{phap:2,cdt:1.5,gia:1.5,thue:2,tk:1.5,von:1.5,tang:0.7},
- "Mua để ở":{phap:2,cdt:1.5,vitri:1.5,vtcan:1.5,noi:1.2},
- "Tích lũy dài hạn":{phap:2,cdt:1.5,giugia:2,tang:1.5,thue:0.7}
+ "Đầu tư tăng giá":{phap:2,cdt:1.5,gia:1.5,tang:2,tk:1.5,thue:0.5,tuoi:2},
+ "Mua cho thuê":{phap:2,cdt:1.5,gia:1.5,thue:2,tk:1.5,von:1.5,tang:0.7,tuoi:1.5},
+ "Mua để ở":{phap:2,cdt:1.5,vitri:1.5,vtcan:1.5,noi:1.2,tuoi:1.5},
+ "Tích lũy dài hạn":{phap:2,cdt:1.5,giugia:2,tang:1.5,thue:0.7,tuoi:2}
 };
 const wOf = k => ((WT[(contact||{}).goal]||WT["Đầu tư tăng giá"])[k])||1;
 const wAvg = (ks,S) => { const w=ks.reduce((a,k)=>a+wOf(k),0); return w?Math.round(ks.reduce((a,k)=>a+S[k][0]*wOf(k),0)/w):0; };
@@ -582,6 +582,7 @@ const QC = {
  noi:{n:["Tiện ích nội khu","Tiện ích và hạ tầng nội khu"],d:["Công viên, hồ bơi, sân chơi, an ninh, mật độ, thang máy, bãi đỗ ô tô/xe máy, khả năng sử dụng và chi phí.","Điện, nước, thoát nước, đường nội khu, đỗ xe, an ninh, cảnh quan, công viên; chất lượng sử dụng thực tế."]},
  ngoai:{n:"Tiện ích ngoại khu",d:"Trường học, bệnh viện, chợ, siêu thị, giao thông công cộng; khoảng cách và khả năng sử dụng thực tế."},
  xd:{n:["Xây dựng và vận hành chung cư","Chất lượng xây dựng và quản lý"],d:["Vật liệu, bàn giao, chống thấm, cách âm, PCCC, quản lý, bảo trì, quỹ bảo trì, tốc độ xuống cấp.","Kết cấu, móng, chống thấm, hoàn thiện, hệ thống kỹ thuật; với đất nền kiểm tra hạ tầng và khả năng xây dựng hợp pháp."]},
+ tuoi:{n:"Tuổi dự án (năm bàn giao)",d:"Tính từ ngày bàn giao tới hôm nay: chưa bàn giao điểm cao nhất, vừa bàn giao thấp hơn một chút, mỗi năm sau đó bớt điểm."},
  cd:{n:"Cộng đồng cư dân",d:"An ninh, nếp sống, tiếng ồn, môi trường, mức độ gắn kết; khảo sát thực tế, không suy đoán theo thu nhập."},
  lapnay:{n:"Tỷ lệ lấp đầy hiện tại",d:"Tỷ lệ có người ở thực / mặt bằng hoạt động; khảo sát nhiều khung giờ; phân biệt căn đã bán và căn có người ở."},
  laptl:{n:"Khả năng lấp đầy tương lai",d:"Tiến độ bàn giao, dân số, việc làm, tiện ích vận hành, tốc độ dịch chuyển dân cư."},
@@ -600,9 +601,9 @@ const QC = {
 };
 const Q15 = {
  /* đủ tiêu chí cho mọi mục đích; riêng mua để ở bỏ mọi thứ liên quan tới cho thuê (dòng tiền cho thuê ròng, khai thác mặt bằng) */
- "Ở":{hi:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von rr",lo:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von rr"},
- "Đầu tư":{hi:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue rr",lo:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue kd rr"},
- "Tích lũy":{hi:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue rr",lo:"phap cdt vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue kd rr"}
+ "Ở":{hi:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von rr",lo:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von rr"},
+ "Đầu tư":{hi:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue rr",lo:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue kd rr"},
+ "Tích lũy":{hi:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue rr",lo:"phap cdt vitri cong vtcan noi ngoai xd tuoi cd lapnay laptl gia cpsh tk chuky tang khanda khancan giugia qh von thue kd rr"}
 };
 /* mua để ở: không hiện giá thuê, lợi suất, dòng tiền cho thuê (các mục đích khác hiện đủ) */
 /* dòng giá trị cao (duplex, triplex, penthouse, sky villa): rất ít người thuê, vì người đủ tiền thường mua luôn hoặc ở biệt thự nếu thích rộng; chỉ số ít thích căn rộng trên cao */
@@ -1059,6 +1060,70 @@ function rentNearTxt(p,label){
   const lo=Object.values(pr.towers||{}).some(x=>x.units&&x.units[label]&&x.lo);
   return ex?` Giá thuê thật ${lo?"nhà cùng loại ở phân khu lân cận":"căn hộ lân cận cùng phân khúc"}, chỉ để tham khảo, không tính vào điểm: ${ex}.`:"";
 }
+/* ===== Tuổi dự án: năm-tháng bàn giao theo tòa, phân khu ("*" = các tòa, phân khu còn lại). Tra cứu 25/12/2026.
+   Điểm tự giảm theo ngày xem, không cần sửa tay: chưa bàn giao 100, vừa bàn giao 90, mỗi năm bớt 10, thấp nhất 10.
+   ["2016-12","từ cuối 2016"]: mốc để tính, chữ hiện ra; phần tử thứ 3 = lưu ý độ chắc của mốc. null = chưa có nguồn, không chấm. */
+const AGEF=100, AGE0=90, AGEY=10, AGEMIN=10;
+const BGD={
+ op1:{"*":["2020-07","từ 2020"]},
+ op1c:{S1:["2020-07","2020"],S2:["2020-07","2020"],ZP:["2021-07","2021"],PV:["2021-07","2021"],ZR:["2025-08","từ 8/2025","Mốc theo trang môi giới: ZR1 8/2025, ZR2 11/2025, ZR3 quý II/2026."],BE:["2026-07","trong 2026","Các trang môi giới ghi khác nhau, từ giữa tới cuối 2026."],LD:["2026-08","trong 2026","Các trang môi giới ghi khác nhau, từ tháng 8 tới cuối 2026."]},
+ op2:{CL:["2022-09","từ 9/2022"],DD:["2025-01","2024 tới đầu 2026","Có nguồn 2/2026 ghi đang bàn giao đợt cuối, hỏi đúng căn."],"*":["2023-09","trong 2022–2024","Chưa có mốc riêng từng phân khu nên tính theo khoảng giữa."]},
+ op3:{TD:["2023-10","từ 10/2023"],AD:["2026-07","quý III/2026 tới quý I/2027","Theo một nguồn cho vài khối cuối, hỏi đúng căn."],DN:null,"*":["2024-09","trong 2023–2025","Chưa có mốc riêng từng phân khu nên tính theo khoảng giữa."]},
+ smc:{SP:["2020-12","2020–2021"],MI:["2023-01","GS1–GS3 trong 2022–2023, GS5 và GS6 trong 2026","Tính theo các tòa giao trước; tòa giao 2026 thì điểm mục này cao hơn."],SK:["2022-12","SA2, SA3 trong 2022–2023, SA5 khoảng 10/2024"],TK:["2023-01","từ đầu 2023"],CP:["2025-07","khoảng 7/2025"]},
+ smcl:{GV:["2020-09","khoảng quý III/2020","Đây là mốc dự kiến trong tài liệu bán hàng, chưa có nguồn xác nhận ngày thật."],LK:null},
+ tch:{TC:["2014-07","từ 2014"],"*":["2016-12","cuối 2016 – đầu 2017"]},
+ wpt:{"*":["2020-05","từ 5/2020"]}, gbay:{"*":["2019-07","2019"]}, gbayl:{"*":["2017-12","từ khoảng cuối 2017"]},
+ gard:{"*":["2017-11","từ 11/2017"]}, gardl:{"*":["2017-11","từ 11/2017"]}, skl:{"*":["2019-07","2019"]},
+ metro:{"*":["2019-07","muộn nhất 7/2019","Chưa có nguồn ghi đúng ngày bàn giao; mốc này lấy theo giấy chứng nhận căn hộ tòa M3 cấp 12/7/2019."]},
+ symp:{"*":["2020-09","từ 9/2020"]},
+ ggcl:{"*":["2025-07","theo đợt từ 2025"]},
+ rvs:{RV:["2012-07","từ 2012"],HM:["2017-10","từ 10/2017","Các đợt sau giao tới 2019."]},
+ vtl:{"*":["2017-02","từ quý I/2017"]},
+ vwc:{"*":["2026-03","theo đợt từ 3/2026"]},
+ mwh:{"*":["2023-12","2023–2024"]}, mwf:{"*":["2023-12","2023–2024"]}, lev:{"*":["2026-05","từ khoảng 5/2026"]}, lsb:{"*":["2026-12","từ 12/2026"]},
+ imhp:{"*":["2018-09","từ 9/2018"]},
+ vri:{TL:["2024-12","phần lớn xong tới 12/2024"],DV:["2024-10","từ khoảng 2024","Khoảng 33% đã giao tới 10/2024, hỏi đúng căn."],MK:["2026-07","mới giao những căn đầu tiên"],HG:["2026-12","từ 12/2026"],"*":null},
+ vmar:{"*":["2020-02","khoảng 2/2020","Mốc theo các trang tổng hợp, có trang ghi 2019."]},
+ vsc:{KY:["2026-08","khoảng 8/2026","Mốc theo trang bán hàng."]}, vscl:{"*":["2018-12","từ cuối 2018"]},
+ vdb:{"*":["2017-04","từ 2017","Mốc theo trang tổng hợp; kế hoạch lúc mở bán là quý IV/2016."]},
+ vcp:{L8:["2018-07","2018"],"*":["2017-01","trong 2016–2018"]},
+ vgp:{RB:["2020-07","2020"],OR:["2022-03","từ 3/2022"],OP:["2026-03","từ 3/2026"],"*":["2024-12","cuối 2024"]},
+ vgpl:{MH:["2021-03","từ cuối 3/2021"],RV:["2024-02","khoảng quý I/2024","Đây là mốc dự kiến lúc mở bán, chưa có nguồn xác nhận ngày thật."]},
+ vgr:{"*":["2018-07","từ 2018"]}, mtd:{"*":["2016-12","từ 2016"]}, mcp:{"*":["2023-12","từ cuối 2023"]}, lrs:{"*":["2023-07","2023"]},
+ lbv:{"*":["2024-01","cuối 2023 – đầu 2024"]}, tgc:{SO:["2023-12","từ cuối 2023"],SL:0},
+ isc:{I4:["2022-07","đợt đầu, từ 7/2022"],I5:["2022-07","đợt đầu, từ 7/2022"],"*":["2023-09","trong 2022–2024"]}, isp:{G123:["2026-11","từ 11/2026"]},
+ mgv:{"*":["2026-12","từ 12/2026","Có trang vẫn ghi dự kiến trong 2027, hỏi đúng tòa."]}
+};
+const ageYears = ym => { const [y,m]=ym.split("-").map(Number), n=new Date(); return Math.max(0,((n.getFullYear()-y)*12+n.getMonth()+1-m)/12); };
+const ageScore = y => Math.max(AGEMIN,Math.round(AGE0-AGEY*y));
+const ageWord = y => y<1?"dưới 1 năm":`khoảng ${Math.round(y)} năm`;
+const AGEG = [[1,"mới bàn giao"],[3,"bàn giao 1–3 năm"],[5,"bàn giao 3–5 năm"],[10,"bàn giao 5–10 năm"],[1e9,"bàn giao từ 10 năm trở lên"]];
+const ageGroup = y => AGEG.find(x=>y<x[0])[1];
+/* {fut:true} = chưa bàn giao; {y, xs, un} = tuổi trung bình các tòa có dòng căn đang xem, xs: từng tòa, un: tòa chưa có mốc; null = chưa có nguồn */
+function ageOf(p,label){
+  const pr=profOf(p), b=BGD[p.id];
+  /* hồ sơ ghi chưa bàn giao mà đã có mốc trong BGD (vd mgv đang giao, chưa có sổ): tính theo mốc */
+  if(pr?pr.handed===false&&!(b&&PROF[p.id].handed===false):/^Chưa bàn giao/.test(((p.q15||{}).lapnay||[])[1]||"")) return {fut:true};
+  if(!pr||!b) return null;
+  const t=towerOf(p), has=k=>!label||pr.towers[k].units[label], ks0=t?[t]:profMain(pr), ks=ks0.some(has)?ks0.filter(has):ks0;
+  const at=ks.map(k=>[k,k in b?b[k]:b["*"]]), ok=at.filter(x=>x[1]), fut=at.filter(x=>x[1]===0);
+  if(!ok.length) return fut.length?{fut:true}:null;
+  const ys=ok.map(x=>ageYears(x[1][0]));
+  return {y:ys.reduce((a,c)=>a+c,0)/ys.length,sc:Math.round([...ys.map(ageScore),...fut.map(()=>AGEF)].reduce((a,c)=>a+c,0)/(ys.length+fut.length)),
+    lo:Math.min(...ys),hi:Math.max(...ys),xs:ok.map(([k,x])=>[pr.towers[k].name,x]),fut:false,futN:fut.map(([k])=>pr.towers[k].name),un:at.filter(x=>x[1]===null||x[1]===undefined).map(([k])=>pr.towers[k].name)};
+}
+function tuoiScore(p,label){
+  const a=ageOf(p,label); if(!a) return null;
+  const scale=[["Thang điểm",`Chưa bàn giao: ${AGEF} điểm. Vừa bàn giao: ${AGE0} điểm. Mỗi năm sau khi bàn giao bớt ${AGEY} điểm, thấp nhất ${AGEMIN} điểm. Ví dụ: 1 năm ${ageScore(1)}, 3 năm ${ageScore(3)}, 5 năm ${ageScore(5)}, từ 8 năm trở lên ${ageScore(8)}`]];
+  if(a.fut) return [AGEF,"Chưa bàn giao: khi nhận là nhà mới hoàn toàn nên mục này điểm cao nhất. Rủi ro phải chờ nhà, chậm tiến độ được chấm riêng ở mục Pháp lý và Rủi ro còn lại.",[["Tình trạng","Chưa bàn giao"]],scale];
+  const same=new Set(a.xs.map(x=>x[1][1])).size===1, nt=[...new Set(a.xs.map(x=>x[1][2]).filter(Boolean))], one=a.hi-a.lo<0.5;
+  const why=(same?`Bàn giao ${a.xs[0][1][1]}, tới nay ${ageWord(a.y)}.`:`Các ${(profOf(p).twWord)||"tòa"} bàn giao cách nhau: ${one?ageWord(a.y):`từ ${ageWord(a.lo)} tới ${ageWord(a.hi)}`}. Điểm là trung bình, chọn đúng ${(profOf(p).twWord)||"tòa"} để có điểm riêng.`)
+    +(a.y<1?" Nhà còn mới nên mục này điểm cao.":a.sc<=AGEMIN?" Nhà đã cũ, cần dành tiền sửa chữa và khi bán lại phải cạnh tranh với khu mới.":" Nhà cũ dần thì tốn tiền sửa chữa hơn và khi bán lại phải cạnh tranh với khu mới.")
+    +(a.sc>AGEMIN?` Mỗi năm nữa mục này bớt khoảng ${AGEY} điểm.`:"")
+    +(a.futN.length?` ${a.futN.join(", ")} chưa bàn giao.`:"")+(same&&nt.length?" "+nt.join(" "):"")+(a.un.length?` Chưa có mốc rõ: ${a.un.join(", ")}.`:"");
+  const li=same?[]:a.xs.map(([n,x])=>[n,`${x[1]}, ${ageWord(ageYears(x[0]))}, ${ageScore(ageYears(x[0]))} điểm${x[2]?". "+x[2]:""}`]);
+  return [a.sc,why,[["Tuổi dự án",one?ageWord(a.y):`${ageWord(a.lo)} – ${ageWord(a.hi)}`],["Nhóm",ageGroup(a.y)]],[...li,...scale]];
+}
 function scoresOf(p,ul){
   const sel=selection(), c=contact||{}, form=goalForm(c.goal), kd=kindOf(p,sel), i=kd==="hi"?0:1;
   const man=p.q15||{}, S={}, NA={}, pr=profOf(p);
@@ -1070,6 +1135,7 @@ function scoresOf(p,ul){
     /* hồ sơ riêng mà chưa có tin cho thuê đúng dòng căn: ghi rõ chưa có dữ liệu, không chấm (không tính vào điểm tổng) */
     if(pr&&k==="thue"&&!(us.d&&us.d.r)&&FEWRENT(label)){ S[k]=[25,`Dòng ${label} giá trị cao nên rất ít người thuê: người đủ tiền thuê căn này thường mua luôn, hoặc ở biệt thự nếu thích rộng; chỉ số ít người thích căn rộng mà ở trên cao. Batdongsan (xem ${pr.updated}) không có tin cho thuê dòng ${label} ở ${p.name.replace(/\s*\(.*\)/,"")}${pr.handed===false?" và các dự án so sánh":""}: có thể để trống lâu, không nên mua dòng này để cho thuê.`]; continue; }
     if(k==="thue"&&!(us.d&&us.d.r)){ NA[k]=`Chưa có tin cho thuê dòng ${label} ở ${p.name.replace(/\s*\(.*\)/,"")}${pr&&pr.handed===false?" (chưa bàn giao) và ở các dự án so sánh":""} trên Batdongsan${pr?` (xem ${pr.updated})`:""}. Trang không tự ước giá thuê theo công thức nên mục này chưa tính vào điểm. Nếu mua để cho thuê, liên hệ ${CONFIG.ADVISOR} để được báo giá thuê thật của đúng loại căn này trước khi quyết.`+rentNearTxt(p,label); continue; }
+    if(k==="tuoi"){ const a=tuoiScore(p,label); if(a) S[k]=a; else NA[k]=`Chưa có nguồn ghi rõ thời gian bàn giao ${pr&&towerOf(p)?pr.towers[towerOf(p)].name:p.name.replace(/\s*\(.*\)/,"")} nên mục này chưa chấm và chưa tính vào điểm. Hỏi bên bán ngày nhận nhà ghi trên biên bản bàn giao.`; continue; }
     const m=QC[k].m, ps=pr&&profScore(p,pr,k,label,us);
     if(ps){ S[k]=ps; continue; }
     if(us.S[k]){ S[k]=us.S[k]; continue; }
@@ -1349,7 +1415,7 @@ function finStatus(p,pr,c,ud,label){
     :ud&&ud.p&&BUDMAX[c.budget]<1e8&&ud.p[0]*0.3>BUDMAX[c.budget]*1.05?"Chưa đủ vốn tự có cho dòng này, kể cả khi vay tối đa 70%"
     :c.loan==="Không vay"?"Đạt (không vay)":c.loan==="Dưới 30%"?"Đạt (vay dưới 30%)":c.loan==="30–50%"?"Cần thử lãi suất 13–16%":c.loan==="Trên 50%"?"Cần kiểm tra kỹ (vay trên 50%)":"Chưa xác minh";
 }
-const ICON={phap:"⚖️",cdt:"🏢",von:"💳",vitri:"📍",cong:"📐",vtcan:"🧭",noi:"🏊",ngoai:"🏙️",xd:"🏗️",cd:"👥",lapnay:"🏘️",laptl:"🏘️",gia:"💰",cpsh:"🚗",tk:"🔄",rr:"🛡️",chuky:"⏳",tang:"📈",khanda:"💎",khancan:"💎",thue:"🏠",qh:"🛣️",kd:"🏪",giugia:"🔒"};
+const ICON={phap:"⚖️",cdt:"🏢",von:"💳",vitri:"📍",cong:"📐",vtcan:"🧭",noi:"🏊",ngoai:"🏙️",xd:"🏗️",cd:"👥",lapnay:"🏘️",laptl:"🏘️",gia:"💰",cpsh:"🚗",tk:"🔄",rr:"🛡️",chuky:"⏳",tang:"📈",khanda:"💎",khancan:"💎",thue:"🏠",qh:"🛣️",kd:"🏪",giugia:"🔒",tuoi:"📅"};
 /* mua để ở: bỏ mọi câu, vế câu nói về cho thuê trong phần chữ viết chung của dự án (phiếu, kết luận, rủi ro) */
 const RENTW = /cho thuê|giá thuê|tiền thuê|người thuê|khách thuê|dễ thuê|thuê lại|thị trường thuê|thuê nhanh|thuê tốt|lợi suất|dòng tiền thuê|mua để thuê|hợp đồng thuê|tin thuê|thuê thật/i;
 function noRent(s){
@@ -1466,7 +1532,7 @@ function renderReport(p){
   $("hbadges").innerHTML=`<span class="bdg ok">⚖️ ${pr?esc(pr.phapBadge||"Pháp lý: hồ sơ dự án đủ"):"Pháp lý đạt cấp dự án"}</span><span class="bdg ${lvl(finT)}">💳 ${esc(finT.replace(/:.*$/,""))}</span>`
     +(riskN?`<button type="button" class="bdg warn" data-tab="3">⚠️ ${riskN} rủi ro cần kiểm tra</button>`:"")
     +`<button type="button" class="bdg crit" data-crit="1">📊 Xem ${sc.n} tiêu chí chấm điểm ↓</button>`;
-  const km=hgOf(p), status=pr?(pr.handed===false?["Nhận nhà",pr.handover?esc(pr.handover.replace(/^quý (IV|I{1,3})\//,(m,r)=>"Q"+{I:1,II:2,III:3,IV:4}[r]+"/")):"Chưa bàn giao",esc(pr.handoverShort||"dự kiến, chưa bàn giao")]:/đang (nhận nhà|bàn giao)/i.test(pr.handover||"")?["Tình trạng","Đang bàn giao",esc(pr.handover)]:["Tình trạng","Đã bàn giao",""])
+  const km=hgOf(p), status=pr?(pr.handed===false?["Nhận nhà",pr.handover?esc(pr.handover.replace(/^quý (IV|I{1,3})\//,(m,r)=>"Q"+{I:1,II:2,III:3,IV:4}[r]+"/")):"Chưa bàn giao",esc(pr.handoverShort||"dự kiến, chưa bàn giao")]:/đang (nhận nhà|bàn giao)/i.test(pr.handover||"")?["Tình trạng","Đang bàn giao",esc(pr.handover)]:["Tình trạng","Đã bàn giao",(a=>a&&!a.fut?(a.hi-a.lo<0.5?ageWord(a.y):`${ageWord(a.lo)} – ${ageWord(a.hi)}`):"")(ageOf(p,L))])
     :/^Chưa bàn giao/.test(((p.q15||{}).lapnay||[])[1]||"")?["Tình trạng","Chưa bàn giao",""]:["Tình trạng","Đã bàn giao",wantRent()?"có thể vào ở, cho thuê":"có thể vào ở ngay"];
   const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
   $("htiles").innerHTML=tile(`💰 Giá ${esc(L)}`,d&&d.p&&pr&&pr.cashKey&&pr.cashKey!==pr.baseKey&&d.cp?`${rg([d.cp[0],d.p[1]])} tỷ`:d&&d.p?`${rg(d.p)} tỷ`:d&&d.m?`${rg(d.m)} tr/m²`:"Đang cập nhật",d&&d.p&&pr&&!d.g?"giá ước theo đơn giá dự án, chưa có tin rao dòng này":d&&d.p&&pr&&pr.resale?(pr.priceWord||"giá rao chuyển nhượng"):d&&d.p&&pr&&pr.cashKey&&pr.cashKey!==pr.baseKey&&d.cp?(pr.notSale?"giá dự kiến, thanh toán sớm – giá vay":"thanh toán sớm – giá vay"):d&&d.rs?`giá CĐT; chuyển nhượng rao ${rg(d.rs)} tỷ`:d&&(d.p||d.m)?"giá rao, khoảng":"")
