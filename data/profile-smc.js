@@ -1,7 +1,7 @@
-/* Hồ sơ riêng các dự án căn hộ trong Vinhomes Smart City (Tây Mỗ, Hà Nội), cập nhật 25/12/2026.
+/* Hồ sơ riêng các dự án căn hộ trong Vinhomes Smart City (Tây Mỗ, Hà Nội), cập nhật 26/12/2026.
    Phiếu: smc = căn hộ Vinhomes, 5 phân khu SP The Sapphire (1, 2, 3, 4), MI The Miami, SK The Sakura, TK The Tonkin, CP The Canopy;
    mwh Masteri West Heights (A–D), lev Lumière Evergreen (A1–A3) của Masterise; isc Imperia Smart City (I1–I5), isp The Sola Park (G1–G3, G5–G6), vic The Victoria (V1–V3) của MIK Group.
-   - Giá bán, giá thuê: tin rao trên trang từng phân khu Batdongsan (giá bán xem 25/12/2026, giá thuê xem 22/12/2026), bỏ tin trùng, chuyển tin đăng nhầm phân khu (theo tên phân khu ghi ở tiêu đề),
+   - Giá bán, giá thuê: tin rao trên trang từng phân khu Batdongsan (giá bán xem 26/12/2026, giá thuê xem 22/12/2026), bỏ tin trùng, chuyển tin đăng nhầm phân khu (theo tên phân khu ghi ở tiêu đề),
      lấy khoảng giữa (bỏ 15% tin rẻ nhất và 15% tin đắt nhất). Loại căn chia theo diện tích ghi trên tin: Studio dưới 36 m², 1PN+ 36–53, 2PN 53–59 (1 WC), 2PN+ 59–75 (2 WC), 3PN từ 74–80 m² tùy dự án.
    - Mỗi dòng ROWS: [diện tích], [giá tỷ], [tr/m²], số tin bán, số tin cắt lỗ, [thuê triệu/tháng], số tin thuê.
    - Số tòa, mốc bàn giao: duanvinhomes.vn (25/10/2026), housenow.com.vn (3/2026), vinhomessmartcitytaymo.com (T11/2026), vinhomescityland.vn (29/11/2026); các nguồn lệch nhau thì ghi "cần xác nhận".
@@ -23,16 +23,16 @@ const mk = (rows, all, extra) => { const o = {}; for(const [k,[a,p,m,n,cut,r,rn]
   if(extra&&extra[k]) Object.assign(o[k], extra[k], {note: o[k].note+(extra[k].note?" "+extra[k].note:"")});
  } return o; };
 const ROWS = {
- SP: {"Studio":[[28,35],[1.6,2.1],[52,66],17,1,[5.8,7.5],5], "1BR+":[[43,48],[2.3,2.7],[53,62],34,1,[5,8],6], "2BR":[[54,55],[3,3.5],[55,64],32,4,[8,9],5], "2BR+":[[62,65],[3.5,3.95],[55,60],22,1,[8,11],5], "3BR":[[74,98],[3.99,5.5],[53,63],20,2,[12.5,17],3]},
- MI: {"Studio":[[28,32],[1.53,2.08],[52,74],6,1,[4.5,7.5],6], "1BR+":[[43,47],[2.6,2.9],[59,63],8,4,[6.5,6.5],1], "2BR":[[54,55],[3.05,3.5],[55,64],5,2,[10,10],1], "2BR+":[[62,65],[3.8,4.3],[58,67],17,2,[9,12],11], "3BR":[[74,107],[4.4,5.5],[59,68],10,3,null,0]},
- SK: {"Studio":[[32,35],[1.8,2.2],[55,64],13,1,[5.5,7],7], "1BR+":[[42,43],[2.5,2.88],[58,67],4,0,[7.5,9.5],11], "2BR":[[54,55],[3.5,3.9],[64,72],8,1,[8.5,9.5],3], "2BR+":[[61,64],[3.5,4.3],[57,69],11,0,[9,10.5],7], "3BR":[[75,98],[4.6,5.95],[59,73],8,0,[10,14],9]},
- TK: {"Studio":[[25,29],[1.8,2.6],[63,104],3,0,null,0], "1BR+":[[50,50],[3.2,3.8],[64,76],1,0,[9,11.5],3], "2BR+":[[62,73],[4.5,5.1],[69,78],15,1,[11,14],16], "3BR":[[80,88],[6.29,7.5],[76,86],3,0,[16.5,16.5],1]},
- CP: {"Studio":[[29,30],[1.68,2.2],[56,75],5,0,[7,7.5],3], "1BR+":[[43,46],[2.5,3.45],[59,69],7,0,[9,10],2], "2BR+":[[64,74],[4.2,5.09],[64,72],8,0,[9,13],11], "3BR":[[75,84],[4.75,6.3],[63,75],13,0,[9,12.5],3]},
- mwh: {"Studio":[[26,35],[1.9,2.35],[63,80],19,0,[8.5,8.5],2], "1BR+":[[42,48],[3,3.3],[67,72],31,2,[8,10],10], "2BR":[[54,55],[4,4.1],[73,76],5,0,[9,13],2], "2BR+":[[60,75],[4.09,6],[67,80],39,1,[9,14],12], "3BR":[[80,89],[6.1,7.5],[76,90],8,0,[13,16],3], "4BR":[[127,128],[12.5,12.5],[98,98],2,0,null,0]},
- lev: {"Studio":[[30,32],[2.8,2.9],[91,93],2,1,[9,9],1], "1BR+":[[41,49],[3.16,4.3],[67,83],9,2,[8,13],6], "2BR":[[58,58],[4.5,4.5],[78,78],1,0,[11.5,11.5],1], "2BR+":[[61,76],[4.4,5.8],[67,84],21,7,[9.5,15.5],12], "3BR":[[80,99],[6.53,8.75],[76,99],19,2,[16,25],8], "3BR+":[[112,120],[9.99,11],[83,98],4,0,[20,20],1], "4BR":[[131,141],[13.3,14.5],[96,110],3,0,[27,27],1]},
- isc: {"Studio":[[28,32],[1.73,2.8],[54,90],5,0,[6.8,6.8],1], "1BR+":[[43,47],[2.4,3.2],[51,74],7,0,[7,9.5],8], "2BR":[[54,55],[3.05,3.65],[56,66],15,2,[7,11],2], "2BR+":[[63,68],[3.88,4.4],[61,67],16,0,[8.5,14.5],6], "3BR":[[75,76],[4.39,5.1],[59,67],5,0,[11,11],1]},
- isp: {"Studio":[[32,35],[1.7,1.85],[53,58],9,3,[5.5,7],9], "1BR+":[[43,48],[2.25,2.85],[52,63],32,13,[6,8.5],32], "2BR":[[54,55],[3,3.59],[55,65],35,10,[7,8],15], "2BR+":[[61,65],[3.6,3.9],[56,62],23,9,[8,10],15], "3BR":[[75,76],[4.2,4.5],[55,60],28,13,[9.5,10],9]},
- vic: {"Studio":[[28,32],[1.79,1.9],[64,66],9,3,null,0], "1BR+":[[45,48],[2.9,3.15],[63,70],14,10,null,0], "2BR+":[[63,67],[3.9,4.4],[61,67],23,9,null,0], "3BR":[[82,85],[5,5.75],[61,70],11,6,null,0]}
+ SP: {"Studio":[[28,35],[1.6,2.1],[52,66],19,1,[5.8,7.5],5], "1BR+":[[43,48],[2.3,2.7],[53,63],31,1,[5,8],6], "2BR":[[54,55],[3,3.5],[55,64],32,4,[8,9],5], "2BR+":[[62,65],[3.5,3.85],[55,60],21,1,[8,11],5], "3BR":[[74,98],[3.99,5],[53,63],19,2,[12.5,17],3]},
+ MI: {"Studio":[[28,32],[1.53,2.08],[52,74],6,1,[4.5,7.5],6], "1BR+":[[43,47],[2.6,2.9],[59,63],8,4,[6.5,6.5],1], "2BR":[[54,55],[3.05,3.5],[55,64],5,2,[10,10],1], "2BR+":[[62,65],[3.8,4.3],[58,67],15,2,[9,12],11], "3BR":[[74,107],[4.4,5.5],[59,69],8,2,null,0]},
+ SK: {"Studio":[[32,35],[1.8,2.5],[55,74],13,1,[5.5,7],7], "1BR+":[[42,43],[2.5,2.88],[58,67],4,0,[7.5,9.5],11], "2BR":[[54,55],[3.5,3.7],[64,67],7,1,[8.5,9.5],3], "2BR+":[[61,64],[3.5,4.3],[57,69],13,0,[9,10.5],7], "3BR":[[75,98],[4.6,5.95],[59,73],7,0,[10,14],9]},
+ TK: {"Studio":[[25,29],[1.8,2.6],[63,104],3,0,null,0], "1BR+":[[50,50],[3.2,3.8],[64,76],1,0,[9,11.5],3], "2BR+":[[62,73],[4.5,5],[68,77],14,1,[11,14],16], "3BR":[[80,88],[6.29,7.5],[76,86],3,0,[16.5,16.5],1]},
+ CP: {"Studio":[[28,30],[1.68,2.2],[56,75],6,0,[7,7.5],3], "1BR+":[[43,46],[2.5,3.45],[59,69],7,0,[9,10],2], "2BR+":[[64,74],[4.2,5.09],[64,72],7,0,[9,13],11], "3BR":[[75,84],[4.85,6.3],[65,75],14,0,[9,12.5],3]},
+ mwh: {"Studio":[[26,35],[1.9,2.2],[63,75],20,0,[8.5,8.5],2], "1BR+":[[42,48],[3,3.3],[66,72],32,2,[8,10],10], "2BR":[[54,55],[4,4.1],[73,76],5,0,[9,13],2], "2BR+":[[60,75],[4.09,5.85],[67,78],42,1,[9,14],12], "3BR":[[80,89],[6,7.5],[75,90],10,0,[13,16],3], "4BR":[[127,128],[12.5,12.5],[98,98],2,0,null,0]},
+ lev: {"Studio":[[30,32],[2.4,2.9],[80,93],3,1,[9,9],1], "1BR+":[[41,49],[3.16,3.6],[67,79],8,1,[8,13],6], "2BR":[[58,58],[4.5,4.5],[78,78],1,0,[11.5,11.5],1], "2BR+":[[61,76],[4.4,5.8],[67,84],20,7,[9.5,15.5],12], "3BR":[[80,99],[6,8.65],[74,92],21,2,[16,25],8], "3BR+":[[112,120],[9.98,11],[83,98],4,0,[20,20],1], "4BR":[[131,141],[13.3,14.5],[96,110],3,0,[27,27],1]},
+ isc: {"Studio":[[28,32],[1.73,2.8],[54,90],5,0,[6.8,6.8],1], "1BR+":[[43,47],[2.4,3.2],[51,74],6,0,[7,9.5],8], "2BR":[[54,55],[3.05,3.6],[56,65],12,2,[7,11],2], "2BR+":[[63,68],[3.85,4.4],[60,65],14,0,[8.5,14.5],6], "3BR":[[75,76],[4.05,5.1],[54,67],6,0,[11,11],1]},
+ isp: {"Studio":[[32,35],[1.7,1.85],[53,58],9,3,[5.5,7],9], "1BR+":[[43,48],[2.25,2.85],[52,63],33,13,[6,8.5],32], "2BR":[[54,55],[3,3.5],[55,65],37,10,[7,8],15], "2BR+":[[61,65],[3.6,3.9],[56,62],23,10,[8,10],15], "3BR":[[75,76],[4.05,4.5],[54,60],29,13,[9.5,10],9]},
+ vic: {"Studio":[[28,32],[1.79,1.9],[64,66],8,3,null,0], "1BR+":[[45,48],[2.9,3.15],[63,70],14,10,null,0], "2BR+":[[63,67],[4,4.3],[61,66],20,9,null,0], "3BR":[[82,85],[5,5.75],[61,70],10,6,null,0]}
 };
 const BDS = s => "https://batdongsan.com.vn/"+s;
 const S_M5 = ["Việt Nam News – khởi công metro số 5","https://vietnamnews.vn/society/1732292/ha-noi-launches-construction-of-metro-line-5-to-boost-westward-urban-growth.html"];
@@ -41,7 +41,7 @@ const S_TD = ["HouseNow – tiến độ từng phân khu Smart City (3/2026)","
 const S_PH = ["Trang cư dân Smart City Tây Mỗ – phí dịch vụ, bàn giao theo tòa","https://vinhomessmartcitytaymo.com/cu-dan/phi-dich-vu/"];
 const S_TI = ["Tin nhanh Chứng khoán – tiện ích đã vận hành ở Smart City (17/11/2026)","https://www.tinnhanhchungkhoan.vn/vinhomes-smart-city-suc-hut-cua-dai-do-thi-da-van-hanh-tai-phia-tay-ha-noi-post401603.html"];
 const S_KH = ["Tiện ích khung Smart City, ngày mở công viên","https://chungcuvinhomessmartcity.com.vn/tien-ich-khung-vinhomes-smart-city/"];
-const SB = (n,s) => [`Batdongsan – bán ${n} (xem 25/12/2026)`, BDS("ban-can-ho-chung-cu-"+s)], SR = (n,s) => [`Batdongsan – cho thuê ${n}`, BDS("cho-thue-can-ho-chung-cu-"+s)];
+const SB = (n,s) => [`Batdongsan – bán ${n} (xem 26/12/2026)`, BDS("ban-can-ho-chung-cu-"+s)], SR = (n,s) => [`Batdongsan – cho thuê ${n}`, BDS("cho-thue-can-ho-chung-cu-"+s)];
 
 /* ===== phần dùng chung cả khu ===== */
 const INFRA = [
@@ -62,11 +62,11 @@ const FL = {"Tầng thấp (dưới tầng 10)": [70, "gần sân vườn, nhìn
 const FC = [["Hồ Central Park, Sportia Park", 88, "view mặt nước, công viên, giá cao nhất"], ["Vườn Nhật Zen Park", 86, "xanh, yên tĩnh"], ["Nội khu, bể bơi", 76, "yên tĩnh, giá vừa"], ["Đại lộ Thăng Long", 62, "thoáng nhưng ồn, bụi"], ["Sát tòa đối diện", 55, "ít riêng tư"]];
 const NB = [
  {k:"smc", n:"Căn hộ Vinhomes (Sapphire, Miami, Sakura)", at:"Vinhomes Smart City", km:0.5, st:"Đã bàn giao từ 2020", m:[52,68], p2:[3,4.3], r2:[8,12], tip:"Giá thấp, nhiều căn để chọn."},
- {k:"mwh", n:"Masteri West Heights", at:"Vinhomes Smart City", km:0.5, st:"Đã bàn giao 2023–2024", m:[65,94], p2:[4,6], r2:[9,14], tip:"Chuẩn Masteri, đối diện công viên trung tâm."},
+ {k:"mwh", n:"Masteri West Heights", at:"Vinhomes Smart City", km:0.5, st:"Đã bàn giao 2023–2024", m:[65,94], p2:[4,5.85], r2:[9,14], tip:"Chuẩn Masteri, đối diện công viên trung tâm."},
  {k:"lev", n:"Lumière Evergreen", at:"Vinhomes Smart City", km:0.5, st:"Bàn giao trong 2026", m:[67,110], p2:[4.4,5.8], r2:[9.5,15.5], tip:"Dòng Lumière, giá cao nhất khu."},
  {k:"isc", n:"Imperia Smart City (MIK)", at:"Vinhomes Smart City", km:0.5, st:"Đã bàn giao 2022–2024", m:[50,74], p2:[3.05,4.4], r2:[7,14.5], tip:"MIK, gần công viên trung tâm."},
  {k:"isp", n:"The Sola Park (MIK)", at:"Vinhomes Smart City", km:0.7, st:"G1–G3 đang bàn giao cuối 2026", m:[52,65], p2:[2.97,3.9], r2:[7,10], tip:"Căn mới, nhiều tin cắt lỗ nhất khu."},
- {k:"vic", n:"The Victoria (MIK)", at:"Vinhomes Smart City", km:0.7, st:"Chưa bàn giao, dự kiến quý II/2027", m:[61,70], p2:[3.9,4.4], tip:"Chuyển nhượng HĐMB, nhiều tin cắt lỗ."}
+ {k:"vic", n:"The Victoria (MIK)", at:"Vinhomes Smart City", km:0.7, st:"Chưa bàn giao, dự kiến quý II/2027", m:[61,70], p2:[4,4.3], tip:"Chuyển nhượng HĐMB, nhiều tin cắt lỗ."}
 ];
 const CMP = [
  {k:"smc", r:["Căn hộ Vinhomes Smart City","Chung cư bán lại","52–86 tr/m²","ngang","Cùng khu, nhiều phân khu, nhiều mức giá.","Tây Mỗ, Hà Nội"]},
@@ -102,7 +102,7 @@ function build(c){
   pay.foot = "Giá căn là giá rao chuyển nhượng (Batdongsan 12/2026), chưa phải giá giao dịch; nhiều tin cắt lỗ nên trả giá thấp hơn. Vay ngân hàng 70%: giả định lãi 8,5%/năm 24 tháng đầu kể từ giải ngân, sau đó thả nổi.";
  }
  const pr = Object.assign(B, {
-  kinds:["hi"], updated:"25/12/2026", short:c.short, twWord:c.tw||"tòa", devWord:c.dev, handed:!wait, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote, priceDate:"12/2026",
+  kinds:["hi"], updated:"26/12/2026", short:c.short, twWord:c.tw||"tòa", devWord:c.dev, handed:!wait, handover:c.ho, handoverShort:c.hoShort, handoverNote:c.hoNote, priceDate:"12/2026",
   priceLbl:wait?"tin rao chuyển nhượng HĐMB Batdongsan 12/2026":"tin rao bán lại Batdongsan 12/2026", altTxt:c.alt, pay, resale:wait?`Giá chuyển nhượng là giá trọn gói: bạn trả bên bán phần họ đã đóng CĐT (trừ phần họ chịu lỗ), rồi tự đóng CĐT các đợt còn lại cộng bảo trì. Hỏi xem HĐMB gốc để biết mức giảm thật.`:B.resale,
   nearbyArea:"căn hộ trong Vinhomes Smart City", nearby:NB.filter(x=>x.k!==c.id).map(({k,...x})=>x), nearbyNote:"Giá là giá rao trên Batdongsan (22/12/2026), đơn giá theo diện tích ghi trên tin rao.",
   nbRead:`Đơn giá rao ${c.name} so với các dự án căn hộ khác trong Smart City (bình quân khoảng {avg} tr/m²): từ {lo} tới {hi}.`,
@@ -169,7 +169,7 @@ build({id:"smc", name:"Vinhomes Smart City", short:"Smart City", tw:"phân khu",
  tk:[80,"Đông người mua lại và người thuê; nhưng cả khu khoảng 708 tin rao bán nên phải cạnh tranh giá."], rr:RR,
  giugia:[70,"Đông dân, tiện ích đủ nên giữ giá ổn; ít tin cắt lỗ (khoảng 1 trong 13 tin). Căn mới của MIK giá thấp là sức ép."],
  nice2:"2PN góc, nhìn hồ, công viên hoặc Vườn Nhật, tầng trung; tránh căn nhìn thẳng tòa đối diện",
- buy:[["ok","2BR+ The Sapphire khoảng 3,5–3,95 tỷ (55–60 tr/m²): đơn giá thấp, đã có tiện ích, nhiều căn để chọn."],["ok","2BR+ The Tonkin khoảng 4,5–5,1 tỷ: 16 tin cho thuê 11–14 triệu, giá thuê tốt nhất nhóm Vinhomes."],["ok","3BR The Sakura khoảng 4,6–5,95 tỷ: gần Vườn Nhật, hợp gia đình; 9 tin cho thuê 10–14 triệu."],["warn","Studio, 1BR+: nhiều căn cùng loại, chỉ mua khi giá dưới mặt bằng phân khu."],["warn","2BR thường: chỉ chọn căn đẹp, trả giá."]],
+ buy:[["ok","2BR+ The Sapphire khoảng 3,5–3,85 tỷ (55–60 tr/m²): đơn giá thấp, đã có tiện ích, nhiều căn để chọn."],["ok","2BR+ The Tonkin khoảng 4,5–5 tỷ: 16 tin cho thuê 11–14 triệu, giá thuê tốt nhất nhóm Vinhomes."],["ok","3BR The Sakura khoảng 4,6–5,95 tỷ: gần Vườn Nhật, hợp gia đình; 9 tin cho thuê 10–14 triệu."],["warn","Studio, 1BR+: nhiều căn cùng loại, chỉ mua khi giá dưới mặt bằng phân khu."],["warn","2BR thường: chỉ chọn căn đẹp, trả giá."]],
  risk:RISK, pick:"Để ở: 2PN+ góc Sapphire 3, 4 gần công viên, hoặc 3PN The Sakura. Cho thuê: 2PN+ The Tonkin, 1PN+ The Sakura (nhiều tin cho thuê nhất dòng). Tránh căn nhìn thẳng tòa đối diện, sát Đại lộ Thăng Long.",
  src:[SB("The Sapphire","the-sapphire-vinhomes-smart-city"),SB("The Miami","the-miami"),SB("The Sakura","the-sakura-vinhomes-smart-city"),SB("The Tonkin","the-tonkin-vinhomes-smart-city"),SB("The Canopy Residences","the-canopy-residences-vinhomes-smart-city"),SR("Vinhomes Smart City","vinhomes-smart-city"),S_PK,S_TD,S_PH,S_TI,S_KH,S_M5],
  s:S([70,"Giá rao 12/2026 khoảng 52–86 tr/m²; Sapphire 52–66, ngang mặt bằng thứ cấp Hà Nội (khoảng 60) dù tiện ích đã đủ.",[["The Sapphire (rao)","khoảng 52–66 tr/m²"],["The Tonkin (rao)","khoảng 64–86 tr/m²"],["Thứ cấp Hà Nội","khoảng 60 tr/m²"]]],KH,[80,"Thị trường mua lại và thuê sâu: nhân viên văn phòng phía Tây, chuyên gia Nhật, Hàn, gia đình trẻ.",[["Tin cho thuê / tin bán 5 phân khu","khoảng 119 / 253"]]],HT,[76,"2PN+ tổng tiền khoảng 3,5–5 tỷ, nhiều căn để chọn.",[["2PN+","khoảng 3,5–5 tỷ"]]],[86,"Đã bàn giao; kiểm tra sổ từng căn.",[["Tình trạng","đã bàn giao"]]],[52,"Lợi suất gộp khoảng 3–4%/năm, thấp hơn lãi vay.",[LAI]]),
@@ -191,17 +191,17 @@ build({id:"mwh", name:"Masteri West Heights", short:"MWH", dev:"của Masterise 
  phap:PHAP(), cdt:MS, xd:[82,"Bàn giao nội thất cơ bản chuẩn Masteri (sàn gỗ, bếp, điều hòa): nhỉnh hơn các tòa Vinhomes cùng khu.",[["Bàn giao","nội thất cơ bản chuẩn Masteri"]]],
  noi:[84,"Khu riêng 4 tòa: bể bơi, gym, sảnh đón, sân chơi trẻ em; dùng chung công viên, hồ của đại đô thị ngay trước mặt."],
  lapnay:LN, gia:[62,"Giá rao bán lại 12/2026 khoảng 65–94 triệu/m², cao hơn căn Vinhomes cùng khu khoảng 15–35% do chuẩn bàn giao."],
- tk:[76,"Khoảng 96 tin bán, 29 tin cho thuê; chỉ khoảng 4 tin cắt lỗ. Tổng tiền cao hơn nên ít người đủ tiền mua hơn Sapphire."], rr:RR,
- giugia:[76,"Rất ít tin cắt lỗ (khoảng 4 trong 96 tin): giữ giá tốt nhất khu."], nice2:"2PN+ góc nhìn hồ, công viên trung tâm, tầng trung",
- buy:[["ok","2BR+ 60–75 m² khoảng 4,09–6 tỷ: nhiều căn nhất, 12 tin cho thuê 9–14 triệu."],["ok","3BR 80–89 m² khoảng 6,1–7,5 tỷ: ít căn, hợp gia đình, giữ giá."],["warn","1BR+ khoảng 2,96–3,3 tỷ: nhiều căn cùng loại, chỉ mua khi rẻ hơn mặt bằng."],["warn","4BR đập thông khoảng 12,5 tỷ: tệp mua rất hẹp."]],
+ tk:[76,"Khoảng 96 tin bán, 29 tin cho thuê; chỉ khoảng 3 tin cắt lỗ. Tổng tiền cao hơn nên ít người đủ tiền mua hơn Sapphire."], rr:RR,
+ giugia:[76,"Rất ít tin cắt lỗ (khoảng 3 trong 111 tin): giữ giá tốt nhất khu."], nice2:"2PN+ góc nhìn hồ, công viên trung tâm, tầng trung",
+ buy:[["ok","2BR+ 60–75 m² khoảng 4,09–5,85 tỷ: nhiều căn nhất, 12 tin cho thuê 9–14 triệu."],["ok","3BR 80–89 m² khoảng 6–7,5 tỷ: ít căn, hợp gia đình, giữ giá."],["warn","1BR+ khoảng 2,96–3,3 tỷ: nhiều căn cùng loại, chỉ mua khi rẻ hơn mặt bằng."],["warn","4BR đập thông khoảng 12,5 tỷ: tệp mua rất hẹp."]],
  risk:["Phí quản lý khoảng 25.520 đ/m²/tháng khi hết miễn phí: cao nhất nhóm đã ở lâu, tính vào chi phí hằng tháng.",...RISK],
  pick:"2PN+ góc hoặc 3PN nhìn hồ, công viên trung tâm, tầng trung; hỏi thời gian miễn phí quản lý còn lại của tòa.",
  src:[SB("Masteri West Heights","masteri-west-heights"),SR("Masteri West Heights","masteri-west-heights"),S_PH,S_PK,S_TI,S_KH,S_M5],
- s:S([62,"Giá rao 65–94 tr/m², cao hơn căn Vinhomes cùng khu khoảng 15–35%.",[["Giá rao 12/2026","khoảng 65–94 tr/m²"]]],[48,"4 tòa trong đại đô thị nhiều nguồn cung; hàng chuẩn Masteri ít hơn.",[["Tin rao bán","khoảng 96 tin"]]],[76,"Người mua, người thuê thích chuẩn Masteri.",[["Tin cho thuê","khoảng 29 tin"],["Tin cắt lỗ","khoảng 3 tin"]]],HT,[74,"2PN+ nhiều căn nhất.",[["2PN+","khoảng 4,09–6 tỷ"]]],[86,"Đã bàn giao; kiểm tra sổ từng căn.",[["Tình trạng","đã bàn giao"]]],[50,"Lợi suất gộp khoảng 2,5–3,5%/năm.",[LAI]]),
+ s:S([62,"Giá rao 65–94 tr/m², cao hơn căn Vinhomes cùng khu khoảng 15–35%.",[["Giá rao 12/2026","khoảng 65–94 tr/m²"]]],[48,"4 tòa trong đại đô thị nhiều nguồn cung; hàng chuẩn Masteri ít hơn.",[["Tin rao bán","khoảng 96 tin"]]],[76,"Người mua, người thuê thích chuẩn Masteri.",[["Tin cho thuê","khoảng 29 tin"],["Tin cắt lỗ","khoảng 3 tin"]]],HT,[74,"2PN+ nhiều căn nhất.",[["2PN+","khoảng 4,09–5,85 tỷ"]]],[86,"Đã bàn giao; kiểm tra sổ từng căn.",[["Tình trạng","đã bàn giao"]]],[50,"Lợi suất gộp khoảng 2,5–3,5%/năm.",[LAI]]),
  big:"NÊN MUA CHỌN LỌC: 2PN+, 3PN nhìn công viên, vay ít.", text:"Chuẩn hoàn thiện tốt, đối diện công viên trung tâm, rất ít tin cắt lỗ. Phải trả giá và phí quản lý cao hơn các tòa Vinhomes cùng khu.",
  fit:fit("Tăng theo Smart City, giữ giá tốt hơn mặt bằng khu.","Hợp căn 2PN+ cho chuyên gia thuê.","Hợp: chuẩn hoàn thiện tốt, sát công viên.","Hợp: ít người bán cắt lỗ."),
  pbuy:[["ok","2PN+, 3PN."],["warn","Căn 1PN: nhiều căn cùng loại."]], prisk:["Đắt hơn các tòa Vinhomes cùng khu.","Phí quản lý cao khi hết miễn phí."],
- sale:96, rentN:29, u:{"Studio":{p:[1.9,2.35],r:[8.5,8.5],k:"warn"},"1PN":{p:[2.96,3.3],r:[8,10],k:"warn"},"2PN":{p:[4,6],r:[9,14],k:"ok"},"3PN":{p:[6.1,7.5],r:[13,16],k:"ok"},"4PN":{p:[12.5,12.5],k:"warn"}}});
+ sale:96, rentN:29, u:{"Studio":{p:[1.9,2.2],r:[8.5,8.5],k:"warn"},"1PN":{p:[2.96,3.3],r:[8,10],k:"warn"},"2PN":{p:[4,5.85],r:[9,14],k:"ok"},"3PN":{p:[6,7.5],r:[13,16],k:"ok"},"4PN":{p:[12.5,12.5],k:"warn"}}});
 
 /* ===== Lumière Evergreen ===== */
 build({id:"lev", name:"Lumière Evergreen", short:"LEG", dev:"của Masterise Homes",
@@ -213,16 +213,16 @@ build({id:"lev", name:"Lumière Evergreen", short:"LEG", dev:"của Masterise Ho
  phap:PHAP("Mới bàn giao nên phần lớn chưa có sổ."), cdt:MS, xd:[86,"Mới bàn giao, chuẩn Lumière cao hơn Masteri (kính lớn, nội thất nhập): xem danh mục bàn giao.",[["Bàn giao","chuẩn Lumière"]]],
  noi:[86,"Khu riêng 3 tòa: bể bơi, gym, vườn; dùng chung công viên trung tâm ngay trước mặt."],
  lapnay:[82,"Bàn giao trong 2026, đã có tin cho thuê; cư dân đang về dần. Hỏi căn đã nhận bàn giao chưa."], gia:[54,"Giá rao 12/2026 khoảng 67–110 triệu/m², cao nhất Smart City; căn lớn nhìn hồ 90–110."],
- tk:[64,"Khoảng 64 tin bán, 30 tin cho thuê; khoảng 12 tin cắt lỗ, tập trung ở 2PN+. Tổng tiền cao nên tệp mua hẹp."], rr:[80,"Mới bàn giao: kiểm tra căn đã nhận nhà, chất lượng hoàn thiện, HĐMB và khoản vay của bên bán."],
+ tk:[64,"Khoảng 64 tin bán, 30 tin cho thuê; khoảng 11 tin cắt lỗ, tập trung ở 2PN+. Tổng tiền cao nên tệp mua hẹp."], rr:[80,"Mới bàn giao: kiểm tra căn đã nhận nhà, chất lượng hoàn thiện, HĐMB và khoản vay của bên bán."],
  giugia:[64,"Khoảng 1/6 tin cắt lỗ, chủ yếu 2PN+; căn lớn nhìn hồ ít cắt lỗ hơn."], nice2:"2PN+ góc A1, A2 nhìn hồ, công viên trung tâm",
- buy:[["ok","3BR 80–99 m² khoảng 6,53–8,75 tỷ: chỉ 2 tin cắt lỗ, 8 tin cho thuê 16–25 triệu."],["warn","2BR+ 61–76 m² khoảng 4,4–5,8 tỷ: chọn căn cắt lỗ thật, nhìn hồ."],["warn","1BR+ khoảng 3,16–4,3 tỷ: đắt hơn căn cùng dòng trong khu nhiều."],["warn","3BR+, 4BR khoảng 10–14,5 tỷ: tệp mua rất hẹp."]],
+ buy:[["ok","3BR 80–99 m² khoảng 6–8,65 tỷ: chỉ 2 tin cắt lỗ, 8 tin cho thuê 16–25 triệu."],["warn","2BR+ 61–76 m² khoảng 4,4–5,8 tỷ: chọn căn cắt lỗ thật, nhìn hồ."],["warn","1BR+ khoảng 3,16–3,6 tỷ: đắt hơn căn cùng dòng trong khu nhiều."],["warn","3BR+, 4BR khoảng 10–14,5 tỷ: tệp mua rất hẹp."]],
  risk:["Phí quản lý khoảng 25.520 đ/m²/tháng khi hết miễn phí (nguồn chưa chính thức).",...RISK], pick:"3PN hoặc 2PN+ góc tòa A1, A2 nhìn hồ, công viên trung tâm.",
  src:[SB("Lumière Evergreen","lumiere-evergreen"),SR("Lumière Evergreen","lumiere-evergreen"),S_PH,S_TD,S_PK,S_TI,S_KH,S_M5],
- s:S([54,"Giá rao 67–110 tr/m², cao nhất Smart City.",[["Giá rao 12/2026","khoảng 67–110 tr/m²"]]],[52,"Dòng Lumière duy nhất trong khu, nhưng khu nhiều nguồn cung.",[["Tin rao bán","khoảng 64 tin"]]],[64,"Tổng tiền cao, tệp mua hẹp.",[["Tin cho thuê","khoảng 30 tin"],["Tin cắt lỗ","khoảng 11 tin"]]],HT,[70,"3PN ít cắt lỗ nhất.",[["3PN","khoảng 6,53–8,75 tỷ"]]],[80,"Mới bàn giao, phần lớn chưa có sổ.",[["Tình trạng","bàn giao trong 2026"]]],[46,"Lợi suất gộp khoảng 2,5–3%/năm.",[LAI]]),
+ s:S([54,"Giá rao 67–110 tr/m², cao nhất Smart City.",[["Giá rao 12/2026","khoảng 67–110 tr/m²"]]],[52,"Dòng Lumière duy nhất trong khu, nhưng khu nhiều nguồn cung.",[["Tin rao bán","khoảng 64 tin"]]],[64,"Tổng tiền cao, tệp mua hẹp.",[["Tin cho thuê","khoảng 30 tin"],["Tin cắt lỗ","khoảng 11 tin"]]],HT,[70,"3PN ít cắt lỗ nhất.",[["3PN","khoảng 6–8,65 tỷ"]]],[80,"Mới bàn giao, phần lớn chưa có sổ.",[["Tình trạng","bàn giao trong 2026"]]],[46,"Lợi suất gộp khoảng 2,5–3%/năm.",[LAI]]),
  big:"NÊN MUA CHỌN LỌC: 3PN nhìn hồ để ở, vay ít.", text:"Sản phẩm cao cấp nhất Smart City, sát công viên trung tâm, mới bàn giao 2026. Giá vào cao, 2PN+ có tin cắt lỗ.",
  fit:fit("Tăng theo khu, giá vào đã cao.","Có khách thuê căn lớn, lợi suất thấp.","Hợp người cần chuẩn hoàn thiện cao.","Hợp căn lớn nhìn hồ."),
  pbuy:[["ok","3PN nhìn hồ."],["warn","2PN+: có tin cắt lỗ, chọn căn nhìn hồ."],["warn","Căn trên 10 tỷ: tệp hẹp."]], prisk:["Đắt nhất khu Smart City.","2PN+ có tin cắt lỗ."],
- sale:64, rentN:30, u:{"Studio":{p:[2.8,2.9],r:[9,9],k:"warn"},"1PN":{p:[3.16,4.3],r:[8,13],k:"warn"},"2PN":{p:[4.4,5.8],r:[9.5,15.5],k:"ok"},"3PN":{p:[6.53,10.5],r:[16,25],k:"ok"},"4PN":{p:[13.3,14.5],r:[27,27],k:"warn"}}});
+ sale:64, rentN:30, u:{"Studio":{p:[2.4,2.9],r:[9,9],k:"warn"},"1PN":{p:[3.16,3.6],r:[8,13],k:"warn"},"2PN":{p:[4.4,5.8],r:[9.5,15.5],k:"ok"},"3PN":{p:[6,10.5],r:[16,25],k:"ok"},"4PN":{p:[13.3,14.5],r:[27,27],k:"warn"}}});
 
 /* ===== Imperia Smart City (MIK) ===== */
 build({id:"isc", name:"Imperia Smart City", short:"ISC", dev:"của MIK Group",
@@ -234,14 +234,14 @@ build({id:"isc", name:"Imperia Smart City", short:"ISC", dev:"của MIK Group",
  phap:PHAP(), cdt:MIK, xd:[76,"Bàn giao theo chuẩn Imperia của MIK, đã có cư dân 2–4 năm: xem căn thực tế.",[["Bàn giao","chuẩn Imperia"]]], noi:[78,"Khu 5 tòa có bể bơi, gym, sân chơi; miễn phí quản lý nhiều năm (tới 2027–2029 tùy tòa, theo trang cư dân); dùng chung công viên đại đô thị."],
  lapnay:LN, gia:[70,"Giá rao bán lại 12/2026 khoảng 50–74 triệu/m²; 2PN+ khoảng 61–65, ngang Sapphire, Miami."], tk:[72,"Khoảng 44 tin bán, 18 tin cho thuê, chỉ 2 tin cắt lỗ."], rr:RR,
  giugia:[68,"Ít tin cắt lỗ (2 trong 44 tin); nhưng The Sola Park cùng CĐT đang bán rẻ hơn, kìm giá."], nice2:"2PN+ góc I1, I3 nhìn công viên, tầng trung",
- buy:[["ok","2BR+ 63–68 m² khoảng 3,88–4,4 tỷ: nhiều căn nhất, không có tin cắt lỗ, gần công viên."],["ok","3BR 75–76 m² khoảng 4,39–5,1 tỷ: tổng tiền vừa cho gia đình."],["warn","1BR+ khoảng 2,4–3,2 tỷ: khoảng giá rất rộng, so từng căn."],["warn","2BR thường: chỉ chọn căn đẹp."]],
+ buy:[["ok","2BR+ 63–68 m² khoảng 3,85–4,4 tỷ: nhiều căn nhất, không có tin cắt lỗ, gần công viên."],["ok","3BR 75–76 m² khoảng 4,05–5,1 tỷ: tổng tiền vừa cho gia đình."],["warn","1BR+ khoảng 2,4–3,2 tỷ: khoảng giá rất rộng, so từng căn."],["warn","2BR thường: chỉ chọn căn đẹp."]],
  risk:["Hỏi thời gian miễn phí quản lý còn lại của tòa: hết hạn là phải đóng khoảng 17.600 đ/m²/tháng (nguồn chưa chính thức).",...RISK], pick:"2PN+ góc tòa I1 hoặc I3 nhìn công viên trung tâm, còn nhiều năm miễn phí quản lý.",
  src:[SB("Imperia Smart City","imperia-smart-city-779"),SR("Imperia Smart City","imperia-smart-city-779"),S_PH,S_PK,S_TI,S_KH,S_M5],
- s:S([70,"Giá rao 50–74 tr/m², ngang Sapphire, Miami.",[["Giá rao 12/2026","khoảng 50–74 tr/m²"]]],KH,[72,"Ít tin cắt lỗ, có khách thuê.",[["Tin bán / cho thuê","khoảng 44 / 18"]]],HT,[74,"2PN+ tổng tiền khoảng 4 tỷ.",[["2PN+","khoảng 3,88–4,4 tỷ"]]],[86,"Đã bàn giao; kiểm tra sổ từng căn.",[["Tình trạng","đã bàn giao"]]],[54,"Miễn phí quản lý nhiều năm giúp giảm chi phí.",[LAI]]),
+ s:S([70,"Giá rao 50–74 tr/m², ngang Sapphire, Miami.",[["Giá rao 12/2026","khoảng 50–74 tr/m²"]]],KH,[72,"Ít tin cắt lỗ, có khách thuê.",[["Tin bán / cho thuê","khoảng 44 / 18"]]],HT,[74,"2PN+ tổng tiền khoảng 4 tỷ.",[["2PN+","khoảng 3,85–4,4 tỷ"]]],[86,"Đã bàn giao; kiểm tra sổ từng căn.",[["Tình trạng","đã bàn giao"]]],[54,"Miễn phí quản lý nhiều năm giúp giảm chi phí.",[LAI]]),
  big:"NÊN MUA CHỌN LỌC: 2PN+, 3PN gần công viên, vay ít.", text:"Dự án MIK đã ở ổn định, gần công viên trung tâm, còn miễn phí quản lý nhiều năm. The Sola Park cùng CĐT đang bán rẻ hơn là điểm phải so.",
  fit:fit("Tăng theo khu.","Hợp: miễn phí quản lý giúp dòng tiền tốt hơn.","Hợp: gần công viên, đã đông dân.","Ổn, thương hiệu yếu hơn Vinhomes, Masterise."),
  pbuy:[["ok","2PN+, 3PN."],["warn","1PN: so từng căn."]], prisk:["The Sola Park cùng CĐT giá thấp hơn.","Hết miễn phí quản lý thì chi phí tăng."],
- sale:44, rentN:18, u:{"Studio":{p:[1.7,2.8],r:[6.8,6.8],k:"warn"},"1PN":{p:[2.35,3.2],r:[7,9.5],k:"warn"},"2PN":{p:[3.05,4.4],r:[7,14.5],k:"ok"},"3PN":{p:[4.39,5.1],r:[11,11],k:"ok"}}});
+ sale:44, rentN:18, u:{"Studio":{p:[1.7,2.8],r:[6.8,6.8],k:"warn"},"1PN":{p:[2.35,3.2],r:[7,9.5],k:"warn"},"2PN":{p:[3.05,4.4],r:[7,14.5],k:"ok"},"3PN":{p:[4.05,5.1],r:[11,11],k:"ok"}}});
 
 /* ===== The Sola Park (MIK) ===== */
 const ISP_G = TW([["G123","Tòa G1, G2, G3","35 tầng, khoảng 1.013 căn/tòa, đang bàn giao từ 11/2026","3 tòa G1 The Garden, G2 The Aqua, G3 The Metro, sát Đại lộ Thăng Long. Nhiều tin rao 12/2026 ghi đã nhận nhà hoặc nhận nhà tháng 11–12/2026 (tài liệu cũ ghi 3/2027)."]],ROWS.isp,"2PN+ góc G2, G3 nhìn bể bơi, nội khu, tầng trung");
@@ -262,14 +262,14 @@ build({id:"isp", name:"The Sola Park", short:"Sola", dev:"của MIK Group",
  lapnay:[76,"G1–G3 đang bàn giao từ cuối 2026, cư dân mới về, khoảng 80 tin cho thuê cùng lúc."], gia:[74,"Giá rao 12/2026 khoảng 52–65 triệu/m², thấp nhất nhóm căn mới trong Smart City; khoảng 1/3 tin ghi cắt lỗ."],
  tk:[58,"Khoảng 125 tin bán, 80 tin cho thuê cùng lúc lúc nhận nhà; khoảng 45 tin cắt lỗ: người bán phải cạnh tranh giá."], rr:[78,"Đang bàn giao: kiểm tra căn đã nhận nhà, chất lượng hoàn thiện, HĐMB gốc, khoản vay và số tiền còn phải đóng CĐT."],
  giugia:[56,"Khoảng 1/3 tin cắt lỗ (có tin ghi lỗ 300–500 triệu so với HĐMB): giá chưa ổn định trong đợt nhận nhà."], nice2:"2PN+ góc nhìn bể bơi, nội khu, tầng trung",
- buy:[["warn","3BR 75–76 m² khoảng 4,2–4,5 tỷ: 13/28 tin cắt lỗ; 3PN mới rẻ nhất khu, 9 tin cho thuê 9,5–10 triệu, trả giá được."],["warn","2BR+ 61–65 m² khoảng 3,6–3,9 tỷ: 9/23 tin cắt lỗ, chọn căn góc, giá dưới HĐMB."],["warn","1BR+ khoảng 2,25–2,85 tỷ: 32 tin cho thuê cùng lúc, cạnh tranh giá thuê."],["warn","2BR thường: 10/35 tin cắt lỗ, chỉ mua căn đẹp dưới giá HĐMB."]],
+ buy:[["warn","3BR 75–76 m² khoảng 4,05–4,5 tỷ: 13/29 tin cắt lỗ; 3PN mới rẻ nhất khu, 9 tin cho thuê 9,5–10 triệu, trả giá được."],["warn","2BR+ 61–65 m² khoảng 3,6–3,9 tỷ: 10/23 tin cắt lỗ, chọn căn góc, giá dưới HĐMB."],["warn","1BR+ khoảng 2,25–2,85 tỷ: 32 tin cho thuê cùng lúc, cạnh tranh giá thuê."],["warn","2BR thường: 10/37 tin cắt lỗ, chỉ mua căn đẹp dưới giá HĐMB."]],
  risk:["Đợt nhận nhà có nhiều căn bán và cho thuê cùng lúc: giá còn biến động.",...RISK], pick:"3PN hoặc 2PN+ góc tòa G2, G3 đã nhận nhà, giá dưới HĐMB gốc; tránh căn nhìn thẳng Đại lộ Thăng Long.",
  src:[SB("Imperia Sola Park","imperia-sola-park"),SR("Imperia Sola Park","imperia-sola-park"),["MIK Group – cất nóc tòa G5, G6 The Sola Park","http://www.mikgroup.vn/en/mik-group-tops-out-towers-g5-and-g6-at-the-sola-park-project/"],S_PH,S_TD,S_PK,S_TI,S_KH,S_M5],
- s:S([74,"Giá rao 52–65 tr/m², thấp nhất nhóm căn mới trong khu.",[["Giá rao 12/2026","khoảng 52–65 tr/m²"]]],[38,"5 tòa, khoảng 4.527 căn nhận nhà 2026–2027.",[["Tin rao bán","khoảng 125 tin"]]],[58,"Nhiều người bán, cho thuê cùng lúc.",[["Tin cắt lỗ","khoảng 45 tin"],["Tin cho thuê","khoảng 80 tin"]]],HT,[74,"3PN khoảng 4,2–4,5 tỷ, tổng tiền vừa.",[["3PN","khoảng 4,2–4,5 tỷ"]]],[80,"Đang bàn giao, chưa có sổ.",[["Tình trạng","G1–G3 đang bàn giao"]]],[52,"Miễn phí quản lý giúp giảm chi phí, giá thuê đang cạnh tranh.",[LAI]]),
+ s:S([74,"Giá rao 52–65 tr/m², thấp nhất nhóm căn mới trong khu.",[["Giá rao 12/2026","khoảng 52–65 tr/m²"]]],[38,"5 tòa, khoảng 4.527 căn nhận nhà 2026–2027.",[["Tin rao bán","khoảng 125 tin"]]],[58,"Nhiều người bán, cho thuê cùng lúc.",[["Tin cắt lỗ","khoảng 45 tin"],["Tin cho thuê","khoảng 80 tin"]]],HT,[74,"3PN khoảng 4,05–4,5 tỷ, tổng tiền vừa.",[["3PN","khoảng 4,05–4,5 tỷ"]]],[80,"Đang bàn giao, chưa có sổ.",[["Tình trạng","G1–G3 đang bàn giao"]]],[52,"Miễn phí quản lý giúp giảm chi phí, giá thuê đang cạnh tranh.",[LAI]]),
  big:"CÂN NHẮC, chọn đúng căn: 3PN, 2PN+ góc giá dưới HĐMB, vay ít.", text:"Căn mới giá thấp nhất Smart City, khoảng 1/3 tin cắt lỗ nên trả giá được. Bù lại nhiều căn bán và cho thuê cùng lúc, G5, G6 chưa bàn giao.",
  fit:fit("Có biên nếu mua dưới giá HĐMB, cần giữ lâu.","Có khách thuê nhưng đang cạnh tranh giá mạnh.","Hợp: căn mới, tổng tiền vừa.","Giữ giá kém hơn Masteri cùng khu."),
  pbuy:[["warn","3PN, 2PN+ góc giá dưới HĐMB."],["warn","Căn nhỏ: cạnh tranh nhiều."]], prisk:["Nhiều tin cắt lỗ trong đợt nhận nhà.","G5, G6 chưa bàn giao."],
- sale:125, rentN:80, u:{"Studio":{p:[1.7,1.85],r:[5.5,7],k:"warn"},"1PN":{p:[2.25,2.85],r:[6,8.5],k:"warn"},"2PN":{p:[2.97,3.9],r:[7,10],k:"ok"},"3PN":{p:[4.2,4.5],r:[9.5,10],k:"ok"}}});
+ sale:125, rentN:80, u:{"Studio":{p:[1.7,1.85],r:[5.5,7],k:"warn"},"1PN":{p:[2.25,2.85],r:[6,8.5],k:"warn"},"2PN":{p:[2.97,3.9],r:[7,10],k:"ok"},"3PN":{p:[4.05,4.5],r:[9.5,10],k:"ok"}}});
 
 /* ===== The Victoria (MIK) ===== */
 const RNV = "The Sola Park cùng CĐT MIK, cùng khu ";
@@ -282,15 +282,15 @@ build({id:"vic", name:"The Victoria", short:"Victoria", dev:"của MIK Group", h
  rentNear:{"Studio":RNV+"5,5–7 triệu/tháng (9 tin, Batdongsan 22/12/2026)","1BR+":RNV+"6–8,5 triệu/tháng (32 tin, Batdongsan 22/12/2026)","2BR+":RNV+"8–10 triệu/tháng (15 tin, Batdongsan 22/12/2026)","3BR":RNV+"9,5–10 triệu/tháng (9 tin, Batdongsan 22/12/2026)"},
  phap:[74,"Mua bằng chuyển nhượng HĐMB (CĐT xác nhận chuyển nhượng). Chưa bàn giao, chưa có sổ.",[["Hình thức","chuyển nhượng HĐMB"],["Bàn giao","dự kiến quý II/2027"]]],
  cdt:MIK, xd:[74,"Bàn giao theo chuẩn MIK: xem danh mục bàn giao trong HĐMB.",[["Bàn giao","theo HĐMB"]]], noi:[78,"Khu riêng 3 tòa của MIK, tin rao ghi 2 tầng hầm đỗ xe; dùng chung công viên, trung tâm thương mại của đại đô thị."],
- lapnay:[46,"Chưa bàn giao (dự kiến quý II/2027): chưa ở hay cho thuê được ngay."], gia:[62,"Giá rao chuyển nhượng 12/2026 khoảng 61–70 triệu/m²; khoảng 45% tin ghi cắt lỗ, có tin lỗ 500–730 triệu so với HĐMB. Vẫn cao hơn The Sola Park cùng CĐT."],
- tk:[46,"Khoảng 60 tin bán, 28 tin cắt lỗ: nhiều người bán trước khi nhận nhà, bán lại ngắn hạn khó."], rr:[72,"Đánh giá tại thời điểm nhận nhà (dự kiến quý II/2027). Rủi ro chính: tiến độ, HĐMB và khoản vay của bên bán, số tiền còn phải đóng CĐT."],
- giugia:[52,"Khoảng 45% tin cắt lỗ: giá chưa giữ được trước ngày nhận nhà."], nice2:"2PN+ góc Đông Nam, tầng trung",
- buy:[["warn","2BR+ 63–67 m² khoảng 3,9–4,4 tỷ: nhiều căn nhất, 9/23 tin cắt lỗ, trả giá được."],["warn","3BR 82–85 m² khoảng 5–5,75 tỷ: 3PN rộng, 6/11 tin cắt lỗ."],["warn","1BR+ khoảng 2,9–3,15 tỷ: 10/14 tin cắt lỗ, đắt hơn The Sola Park."],["warn","Studio khoảng 1,79–1,9 tỷ: nhiều căn cùng loại trong khu."]],
+ lapnay:[46,"Chưa bàn giao (dự kiến quý II/2027): chưa ở hay cho thuê được ngay."], gia:[62,"Giá rao chuyển nhượng 12/2026 khoảng 61–70 triệu/m²; khoảng 54% tin ghi cắt lỗ, có tin lỗ 500–730 triệu so với HĐMB. Vẫn cao hơn The Sola Park cùng CĐT."],
+ tk:[46,"Khoảng 52 tin bán, 28 tin cắt lỗ: nhiều người bán trước khi nhận nhà, bán lại ngắn hạn khó."], rr:[72,"Đánh giá tại thời điểm nhận nhà (dự kiến quý II/2027). Rủi ro chính: tiến độ, HĐMB và khoản vay của bên bán, số tiền còn phải đóng CĐT."],
+ giugia:[52,"Khoảng 54% tin cắt lỗ: giá chưa giữ được trước ngày nhận nhà."], nice2:"2PN+ góc Đông Nam, tầng trung",
+ buy:[["warn","2BR+ 63–67 m² khoảng 4–4,3 tỷ: nhiều căn nhất, 9/20 tin cắt lỗ, trả giá được."],["warn","3BR 82–85 m² khoảng 5–5,75 tỷ: 3PN rộng, 6/10 tin cắt lỗ."],["warn","1BR+ khoảng 2,9–3,15 tỷ: 10/14 tin cắt lỗ, đắt hơn The Sola Park."],["warn","Studio khoảng 1,79–1,9 tỷ: nhiều căn cùng loại trong khu."]],
  risk:[], pick:"2PN+ góc Đông Nam tòa V1 hoặc 3PN, giá thấp hơn HĐMB gốc; so với The Sola Park đã nhận nhà trước khi cọc.",
  src:[SB("The Victoria","the-victoria-vinhomes-smart-city"),["Thư viện Nhà đất – The Victoria Vinhomes Smart City (2/2026)","https://thuviennhadat.vn/bat-dong-san/layout-phan-khu-the-victoria-vinhomes-smart-city-cac-toa-30795.html"],SR("Imperia Sola Park (tham khảo giá thuê)","imperia-sola-park"),S_TD,S_PH,S_PK,S_TI,S_KH,S_M5],
- s:S([62,"Giá rao 61–70 tr/m², cao hơn The Sola Park cùng CĐT.",[["Giá rao 12/2026","khoảng 61–70 tr/m²"]]],KH,[46,"Nhiều người bán trước khi nhận nhà.",[["Tin cắt lỗ","khoảng 28 trong 59 tin"]]],HT,[68,"2PN+ nhiều căn nhất, trả giá được.",[["2PN+","khoảng 3,9–4,4 tỷ"]]],[74,"Chuyển nhượng HĐMB, chưa có sổ.",[["Bàn giao","dự kiến quý II/2027"]]],[40,"Chưa bàn giao, chưa có dòng tiền.",[LAI]]),
- big:"CÂN NHẮC, chọn đúng căn: nhiều tin cắt lỗ, chưa bàn giao, so kỹ với The Sola Park.", text:"Dự án thứ ba của MIK trong Smart City, dự kiến nhận nhà quý II/2027. Khoảng 45% tin cắt lỗ nên trả giá được, nhưng The Sola Park cùng CĐT đã nhận nhà mà giá thấp hơn.",
+ s:S([62,"Giá rao 61–70 tr/m², cao hơn The Sola Park cùng CĐT.",[["Giá rao 12/2026","khoảng 61–70 tr/m²"]]],KH,[46,"Nhiều người bán trước khi nhận nhà.",[["Tin cắt lỗ","khoảng 28 trong 59 tin"]]],HT,[68,"2PN+ nhiều căn nhất, trả giá được.",[["2PN+","khoảng 4–4,3 tỷ"]]],[74,"Chuyển nhượng HĐMB, chưa có sổ.",[["Bàn giao","dự kiến quý II/2027"]]],[40,"Chưa bàn giao, chưa có dòng tiền.",[LAI]]),
+ big:"CÂN NHẮC, chọn đúng căn: nhiều tin cắt lỗ, chưa bàn giao, so kỹ với The Sola Park.", text:"Dự án thứ ba của MIK trong Smart City, dự kiến nhận nhà quý II/2027. Khoảng 54% tin cắt lỗ nên trả giá được, nhưng The Sola Park cùng CĐT đã nhận nhà mà giá thấp hơn.",
  fit:fit("Có biên nếu mua dưới giá HĐMB; cần giữ qua đợt nhận nhà.","Chưa có tiền thuê tới khi bàn giao.","Hợp nếu chờ được tới 2027.","Giữ giá kém hơn Masteri cùng khu."),
- pbuy:[["warn","2PN+, 3PN dưới giá HĐMB."],["warn","1PN, Studio: đắt hơn The Sola Park."]], prisk:["Chưa bàn giao, chưa có sổ.","Khoảng 45% tin cắt lỗ."],
- sale:56, rentN:0, u:{"Studio":{p:[1.79,1.9],k:"warn"},"1PN":{p:[2.9,3.15],k:"warn"},"2PN":{p:[3.9,4.4],k:"ok"},"3PN":{p:[5,5.75],k:"ok"}}});
+ pbuy:[["warn","2PN+, 3PN dưới giá HĐMB."],["warn","1PN, Studio: đắt hơn The Sola Park."]], prisk:["Chưa bàn giao, chưa có sổ.","Khoảng 54% tin cắt lỗ."],
+ sale:56, rentN:0, u:{"Studio":{p:[1.79,1.9],k:"warn"},"1PN":{p:[2.9,3.15],k:"warn"},"2PN":{p:[4,4.3],k:"ok"},"3PN":{p:[5,5.75],k:"ok"}}});
 })();
