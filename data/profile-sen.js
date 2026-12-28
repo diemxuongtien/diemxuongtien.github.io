@@ -6,7 +6,7 @@
      Chia theo tòa: đọc nội dung từng tin, 21/35 tin ghi rõ tòa; tòa Premier rao cao nhất, tòa I thấp nhất. Giá mở bán theo trang phân phối: từ khoảng 68 tr/m² (chưa VAT).
    - Loại căn theo diện tích CĐT (tòa I): 1PN 42 m², 2PN 54–81 m², 3PN 83–108 m², duplex 118–190 m², 4PN (tầng 37) 154–188 m².
    - Giá thuê: chưa bàn giao, chưa có tin cho thuê căn hộ: không ghi (trang hiện "Chưa có dữ liệu"). Không tự ước theo công thức.
-     rentNear: ví dụ giá thuê thật căn hộ lân cận cùng phân khúc (Masteri Waterfront, Masteri Lakeside, The Zurich; Batdongsan 21/12/2026), chỉ để tham khảo.
+     rentNear: ví dụ giá thuê thật căn hộ lân cận cùng phân khúc (Masteri Waterfront, Masteri Lakeside, The Zurich; Batdongsan 28/12/2026), chỉ để tham khảo.
    - Phí quản lý: trang tổng hợp phí Ocean Park (nhavin.vn, khoảng 10/2025): trong tòa 23.000 đ/m²/tháng (miễn 2 năm), ngoài tòa 4.700 đ/m²/tháng (chưa VAT).
      Chưa có nguồn chính thức nêu đơn vị vận hành tòa; phần ngoài tòa là phí khu đô thị Ocean Park (như Masteri Waterfront).
      Đơn vị vận hành: CapitaLand thường thuê đơn vị chuyên nghiệp vận hành trong tòa (Mulberry Lane: PMC từ 2013; Seasons Avenue: Savills từ 2019; Feliz en Vista: Savills/Visaho, căn hộ dịch vụ Ascott).
@@ -219,10 +219,10 @@ window.DXT_PROFILE.sen = {
  tang: [64, "Nhìn 3–5 năm tới. (1) Mua dưới giá HĐMB: nếu giá hồi về giá gốc khi đã bàn giao, có cư dân thì có biên. (2) Hạ tầng: cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027). (3) Rủi ro: nhiều chủ cùng bán, giá chưa ổn định ngắn hạn.",
   [["Bàn giao", "dự kiến quý 2/2027"], ["Cầu Ngọc Hồi", "mục tiêu 7/2027"]]],
  rentNear: {
-  "1BR+": "Masteri Waterfront 1PN 42,8–43 m² 7–8 triệu/tháng; The Zurich 1PN 43 m² 6,3–7,5 triệu/tháng (Batdongsan 21/12/2026)",
-  "2BR": "Masteri Waterfront 2PN 55 m² 10 triệu, 59–60 m² 9–12 triệu/tháng (Batdongsan 21/12/2026)",
-  "2BR+": "Masteri Waterfront 2PN 62–65 m² 10–12 triệu/tháng (9 tin); Masteri Lakeside 2PN 63,3 m² 12 triệu/tháng (tin cho thuê đầu tiên); The Zurich 2PN 63–73 m² 9–10 triệu/tháng (Batdongsan 21/12/2026)",
-  "3BR": "Masteri Waterfront 3PN 75–80 m² 15–18 triệu/tháng (5 tin); The Zurich 3PN 88–104 m² 15–20 triệu/tháng (5 tin) (Batdongsan 21/12/2026)"
+  "1BR+": "Masteri Waterfront 1PN+ 43–48 m² 7,5–9 triệu/tháng (10 tin); The Zurich 1PN+ 43–48 m² 6–7,5 triệu/tháng (4 tin) (Batdongsan 28/12/2026)",
+  "2BR": "Masteri Waterfront 2PN 55–62 m² 10–13 triệu/tháng (6 tin, Batdongsan 28/12/2026)",
+  "2BR+": "Masteri Waterfront 2PN+ 63–65 m² 10–12 triệu/tháng (8 tin); Masteri Lakeside 2PN 63,3 m² 12 triệu/tháng (tin cho thuê đầu tiên); The Zurich 2PN 63–73 m² 9–10 triệu/tháng (3 tin) (Batdongsan 28/12/2026)",
+  "3BR": "Masteri Waterfront 3PN 75–80 m² 15–18 triệu/tháng (5 tin); The Zurich 3PN 80–104 m² 14–19 triệu/tháng (4 tin) (Batdongsan 28/12/2026)"
  },
  rr: [80, "Đánh giá tại thời điểm nhận nhà (dự kiến quý 2/2027). Tiến độ: đã cất nóc 5/2026, CĐT công bố tiến độ hằng tháng nên rủi ro chậm thấp. Rủi ro chính: giấy tờ của bên bán (HĐMB, số tiền đã đóng, khoản vay) và khoản phải đóng CĐT khoảng 45% khi nhận nhà."],
  rrRate: "Khoản vay ngân hàng tự thu xếp: lãi ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu (thị trường 12/2026), sau đó thả nổi khoảng 13–16%/năm.",

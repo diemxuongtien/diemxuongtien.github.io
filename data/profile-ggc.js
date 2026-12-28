@@ -22,11 +22,11 @@ const rentNear = {
  "Studio": RN + " 1PN 46,6–50 m² khoảng 6 triệu/tháng (Batdongsan 22/12/2026)",
  "1BR": RN + " 1PN 46,6–50 m² khoảng 6 triệu/tháng (Batdongsan 22/12/2026)",
  "1BR+": RN + " 1PN 46,6–50 m² khoảng 6 triệu/tháng (Batdongsan 22/12/2026)",
- "2BR": RN + " 2PN 68–77 m² 6,5–8,5 triệu/tháng (4 tin, Batdongsan 22/12/2026)",
- "2BR+": RN + " 2PN 68–77 m² 6,5–8,5 triệu/tháng (4 tin, Batdongsan 22/12/2026)",
- "3BR": RN + " 3PN 82–96 m² 7–8,5 triệu/tháng (3 tin, Batdongsan 22/12/2026)",
- "3BR+": RN + " 3PN 82–96 m² 7–8,5 triệu/tháng (3 tin, Batdongsan 22/12/2026)",
- "4BR": RN + " 3PN 82–96 m² 7–8,5 triệu/tháng (3 tin, Batdongsan 22/12/2026)"
+ "2BR": RN + " 2PN 68–77 m² 6,3–8,5 triệu/tháng (6 tin, Batdongsan 28/12/2026)",
+ "2BR+": RN + " 2PN 68–77 m² 6,3–8,5 triệu/tháng (6 tin, Batdongsan 28/12/2026)",
+ "3BR": RN + " 3PN 82–98 m² 7–9,5 triệu/tháng (13 tin, Batdongsan 28/12/2026)",
+ "3BR+": RN + " 3PN 82–98 m² 7–9,5 triệu/tháng (13 tin, Batdongsan 28/12/2026)",
+ "4BR": RN + " 3PN 82–98 m² 7–9,5 triệu/tháng (13 tin, Batdongsan 28/12/2026)"
 };
 const FACES = [
  ["View hồ trung tâm, Trung tâm Triển lãm", 88, "Theo tin rao: view đẹp nhất, giá cao nhất."],

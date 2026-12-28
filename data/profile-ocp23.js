@@ -2,7 +2,7 @@
    Thấp tầng: op2 = 8 phân khu CL, SH, CX, SB, HA, DD, KD, NT; op3 = TD, PB, VX, VT, TDG (Vịnh Thiên Đường), DN, AD, HD (Hải Đăng), FUL (The Fullton, CapitaLand).
    Căn hộ: trong op2 có lsb Lumière SpringBay, mtq Masteri Trinity Square, mgc Masteri Grand Coast, loc Lumière Ocean Crest (Masterise), ioc Imperia Ocean City (MIK);
            trong op3 có mel Masteri Era Landmark (Masterise), cto The CityOn (MIK).
-   - Giá bán, giá thuê: tin rao Batdongsan (giá bán xem 28/12/2026, giá thuê xem 22/12/2026: OP2 263 tin bán, 66 tin cho thuê thấp tầng; OP3 134 tin bán, 42 tin cho thuê, chưa kể The Fullton khoảng 60 tin bán), bỏ tin trùng,
+   - Giá bán, giá thuê: tin rao Batdongsan (giá bán xem 28/12/2026, giá thuê xem 28/12/2026: OP2 263 tin bán, 67 tin cho thuê thấp tầng; OP3 134 tin bán, 40 tin cho thuê, chưa kể The Fullton khoảng 60 tin bán), bỏ tin trùng,
      lấy khoảng giữa (bỏ 15% rẻ nhất, 15% đắt nhất; nhóm dưới 6 tin thì lấy cả khoảng). Phân khu lấy theo tên khu ghi trong tin; khoảng 40% tin không ghi phân khu nên không đưa vào bảng từng phân khu.
    - LO: [diện tích đất], [giá tỷ], [tr/m² đất], số tin bán, số tin cắt lỗ, [thuê triệu/tháng] của chính phân khu, số tin thuê. Phân khu dưới 3 tin thuê thì dùng tin thuê cùng loại nhà của cả khu (RALL), ghi rõ trong note.
    - HI: [diện tích], [giá tỷ], [tr/m²], số tin bán, số tin cắt lỗ, [thuê], số tin thuê.
@@ -58,27 +58,27 @@ const TANG = (s,t) => [s, t, [["Cầu Ngọc Hồi","mục tiêu 7/2027"],["Vàn
 /* ===== THẤP TẦNG ===== */
 const LO = {
  op2:{
-  CL:{"Liền kề":[[63,98],[6.5,9],[91,113],16,1,[7,10],3],"Shophouse":[[96,96],[8.6,8.6],[90,90],1,0],"Song lập":[[127.5,127.5],[13.5,14],[106,110],1,0]},
-  SH:{"Liền kề":[[65,112],[7.25,14.5],[108,154],13,3,[8.5,18],3],"Shophouse":[[63,240],[12,30.44],[121,206],6,0],"Song lập":[[80,160],[12,32],[102,213],4,0]},
-  CX:{"Liền kề":[[48,80],[6.6,10.5],[103,163],9,2,[14,20],4],"Shophouse":[[75,75],[8,8],[107,107],1,0],"Tứ lập":[[119,120],[13,13.6],[108,113],1,1],"Đơn lập":[[210,225],[35,48],[167,229],4,0]},
-  SB:{"Liền kề":[[56,68],[7,9.5],[106,151],9,1],"Shophouse":[[48,68],[5.95,8.7],[106,124],10,0,[6,15],3]},
+  CL:{"Liền kề":[[63,98],[6.5,9],[91,113],16,1,[7,15],4],"Shophouse":[[96,96],[8.6,8.6],[90,90],1,0],"Song lập":[[127.5,127.5],[13.5,14],[106,110],1,0]},
+  SH:{"Liền kề":[[65,112],[7.25,14.5],[108,154],13,3,[9,30],6],"Shophouse":[[63,240],[12,30.44],[121,206],6,0],"Song lập":[[80,160],[12,32],[102,213],4,0]},
+  CX:{"Liền kề":[[48,80],[6.6,10.5],[103,163],9,2,[7,17],9],"Shophouse":[[75,75],[8,8],[107,107],1,0],"Tứ lập":[[119,120],[13,13.6],[108,113],1,1],"Đơn lập":[[210,225],[35,48],[167,229],4,0]},
+  SB:{"Liền kề":[[56,68],[7,9.5],[106,151],9,1,[8,14.5],3],"Shophouse":[[48,68],[5.95,8.7],[106,124],10,0,[6,15],4]},
   HA:{"Liền kề":[[48,91],[5.1,9.5],[104,108],5,1],"Đơn lập":[[195,195],[19.5,19.5],[100,100],1,0]},
   DD:{"Liền kề":[[63,80],[8.5,9.8],[121,135],3,0],"Shophouse":[[80,80],[10,10],[125,125],1,0],"Tứ lập":[[120,120],[13.9,15.8],[116,132],5,1],"Song lập":[[136,180],[22,26],[122,162],3,0],"Đơn lập":[[180,212],[23,32],[123,151],3,1]},
   KD:{"Liền kề":[[75,108],[9.4,11.8],[112,126],7,1],"Shophouse":[[75,84],[10,18.65],[119,212],12,0],"Song lập":[[150,150],[14.85,20],[99,133],16,4],"Đơn lập":[[332,332],[60,60],[181,181],1,0]},
-  NT:{"Song lập":[[140,168.6],[19.3,30.17],[138,201],10,0,[28,80],2],"Đơn lập":[[254,254],[53.34,53.34],[210,210],1,0]}
+  NT:{"Song lập":[[140,168.6],[19.3,30.17],[138,201],10,0],"Đơn lập":[[254,254],[53.34,53.34],[210,210],1,0]}
  },
  op3:{
-  TD:{"Liền kề":[[60,68],[6.35,9.2],[106,125],5,1],"Shophouse":[[60,60],[6.4,6.4],[107,107],1,0]},
-  PB:{"Liền kề":[[78,96],[10,12.4],[124,148],7,2],"Shophouse":[[102,155],[15,36.32],[147,234],3,0,[30,35],2]},
+  TD:{"Liền kề":[[60,68],[6.35,9.2],[106,125],5,1,[12,20],4],"Shophouse":[[60,60],[6.4,6.4],[107,107],1,0]},
+  PB:{"Liền kề":[[78,96],[10,12.4],[124,148],7,2],"Shophouse":[[102,155],[15,36.32],[147,234],3,0,[20,35],3]},
   VX:{"Liền kề":[[90,90],[9,9.8],[100,109],7,0],"Shophouse":[[90,90],[15,15],[167,167],1,0],"Song lập":[[126,144],[13.5,16.9],[94,117],5,0],"Đơn lập":[[180,180],[22.4,22.4],[124,124],1,0]},
   VT:{"Liền kề":[[60,78],[7.5,11.7],[108,152],8,0],"Song lập":[[136,136],[16,16],[118,118],1,1]},
-  TDG:{"Liền kề":[[70,98],[9.3,15.23],[133,203],3,0,[10,24],7],"Shophouse":[[75,100],[15.9,21.5],[182,215],7,2],"Song lập":[[153,153],[16.5,24],[108,157],3,0]},
+  TDG:{"Liền kề":[[70,98],[9.3,15.23],[133,203],3,0,[9,28],5],"Shophouse":[[75,100],[15.9,21.5],[182,215],7,2],"Song lập":[[153,153],[16.5,24],[108,157],3,0]},
   DN:{"Song lập":[[140,140],[15.6,15.6],[111,111],1,0],"Đơn lập":[[255,255],[28.56,28.56],[112,112],1,0]},
   AD:{"Liền kề":[[54,70],[6.8,8],[110,126],7,1],"Shophouse":[[140,140],[16.5,16.5],[118,118],1,0],"Tứ lập":[[120,120],[12.8,13.5],[107,113],5,1],"Đơn lập":[[182.56,182.56],[28.53,28.53],[156,156],1,0]},
   HD:{"Liền kề":null},
   FUL:{"Shophouse":[[115,160.5],[16.43,24.5],[142,188],18,2],"Tứ lập":[[154,156],[19,22],[123,141],3,2],"Song lập":[[156,183],[19.28,24.5],[116,147],14,2],"Đơn lập":[[255,306],[31.01,65.4],[124,214],19,0]}
  }};
-const RALL = {op2:{"Liền kề":[[7.5,20],35],"Shophouse":[[9,70],16]}, op3:{"Liền kề":[[8,20],15],"Shophouse":[[10,35],19]}};
+const RALL = {op2:{"Liền kề":[[8,17],33],"Shophouse":[[10,30],8]}, op3:{"Liền kề":[[8,24],17],"Shophouse":[[10,35],19]}};
 const NM = {op2:"Ocean Park 2", op3:"Ocean Park 3"};
 const lowUnits = (id,k) => { const out = {}; for(const [u,x] of Object.entries(LO[id][k])){
   const ln = u.toLowerCase();
@@ -124,8 +124,8 @@ const C1 = ["Vinhomes Ocean Park 1","Thấp tầng bán lại","150–400 tr/m²
 const CF = ["The Fullton (CapitaLand)","Song lập, đơn lập","112–204 tr/m² đất","cao","Khu đóng của CapitaLand trong Ocean Park 3, cao cấp hơn, chưa xác nhận bàn giao.","Ocean Park 3, Hưng Yên"];
 low("op2", {
  comp:[["Vinhomes Ocean Park 3","Liền kề","107–148 tr/m² đất","ngang","Sát bên, cư dân thưa hơn; công ty sở hữu dự án đổi chủ 12/2025.","Văn Giang, Hưng Yên"],["Vinhomes Ocean Park 3","Song lập 140–156 m²","14–23,8 tỷ/căn","ngang","Cùng tầm tiền song lập Ocean Park 2.","Văn Giang, Hưng Yên"],C1,CF],
- sale:263, rentN:66,
- u:{"Liền kề":{p:[6.65,12],r:[7.5,20],k:"ok"},"Shophouse":{p:[7.5,14.66],r:[9,70],k:"warn"},"Song lập":{p:[14.1,27.61],k:"warn"},"Tứ lập":{p:[13,16],k:"warn"},"Đơn lập":{p:[19.7,53.34],k:"bad"}},
+ sale:263, rentN:67,
+ u:{"Liền kề":{p:[6.65,12],r:[8,17],k:"ok"},"Shophouse":{p:[7.5,14.66],r:[10,30],k:"warn"},"Song lập":{p:[14.1,27.61],k:"warn"},"Tứ lập":{p:[13,16],k:"warn"},"Đơn lập":{p:[19.7,53.34],k:"bad"}},
  chuky:"Giá rao thấp tầng Ocean Park 2 giảm khoảng 22,7% trong 12 tháng, khoảng 1/9 tin ghi cắt lỗ: người có tiền sẵn trả giá được. Lãi vay thả nổi khoảng 13–16%/năm. Không mặc định giá giảm là đáy.",
  rr:[76,"Đã bàn giao phần lớn: rủi ro chính là căn chưa có sổ, khoản vay của bên bán, phần tự hoàn thiện; cư dân còn thưa ở một số phân khu."],
  pr:{
@@ -154,7 +154,7 @@ low("op2", {
   lapnay:[58,"Đã bàn giao từ 2022, một nguồn ghi hơn 5.500 căn đã có người ở hoặc khai thác trong khoảng 12.641 căn; còn nhiều căn để trống, chưa hoàn thiện bên trong."],
   laptl:[70,"Vincom, Vinmec, Vinschool đã mở, thêm 5 dự án căn hộ nhận nhà từ 12/2026 tới 2029: dân sẽ đông dần."],
   gia:[66,"Giá rao 12/2026: liền kề khoảng 6,65–12 tỷ (106–135 tr/m² đất), song lập khoảng 14–28 tỷ, đơn lập khoảng 20–53 tỷ. Chà Là rẻ nhất, Ngọc Trai đắt nhất. Giá rao cả khu giảm khoảng 22,7% trong 12 tháng."],
-  giaBig:"Đơn lập: ít người đủ tiền mua, bán lâu.", tk:[52,"Khoảng 263 tin bán và 66 tin cho thuê thấp tầng cùng lúc, thêm Ocean Park 3 sát bên: bán lại phải cạnh tranh giá."],
+  giaBig:"Đơn lập: ít người đủ tiền mua, bán lâu.", tk:[52,"Khoảng 263 tin bán và 67 tin cho thuê thấp tầng cùng lúc, thêm Ocean Park 3 sát bên: bán lại phải cạnh tranh giá."],
   khanTxt:[36,"Khoảng 12.641 căn thấp tầng, Ocean Park 3 sát bên thêm khoảng 8.458 căn: nguồn cung cùng loại rất lớn. Riêng Ngọc Trai chỉ 387 căn."],
   nice2:"căn góc, gần công viên hoặc hồ", tang:TANG(66,"Nhìn 3–5 năm: hai cây cầu và Vành đai 4 dự kiến 2027 rút ngắn đường vào Hà Nội. Bù lại nguồn cung rất lớn, giá rao đang giảm."),
   giugia:[50,"Giá rao giảm khoảng 22,7% trong 12 tháng, khoảng 29 trong 263 tin ghi cắt lỗ: chưa giữ giá."],
@@ -163,7 +163,7 @@ low("op2", {
   pick:"Để ở: liền kề Sao Biển gần Empire Park hoặc Đảo Dừa nếu thích khu đóng. Tầm tiền thấp: Chà Là. Cần biệt thự: song lập Kinh Đô 150 m², trả giá mạnh. Ngọc Trai đẹp nhất nhưng đắt nhất.",
   src:[["Batdongsan – bán biệt thự, liền kề Ocean Park 2 (xem 28/12/2026)",BDS("ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-2")],["Batdongsan – bán shophouse Ocean Park 2",BDS("ban-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-2")],["Batdongsan – cho thuê biệt thự, liền kề Ocean Park 2",BDS("cho-thue-nha-biet-thu-lien-ke-vinhomes-ocean-park-2")],["Batdongsan – cho thuê shophouse Ocean Park 2",BDS("cho-thue-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-2")],S_PK2,S_EMP,S_VE]
  },
- s:S([66,"Liền kề khoảng 106–135 tr/m² đất, giá rao đã giảm khoảng 22,7% trong 12 tháng.",[["Liền kề (rao)","khoảng 6,65–12 tỷ"],["Song lập (rao)","khoảng 14–28 tỷ"]]],[36,"Khoảng 12.641 căn, Ocean Park 3 sát bên thêm khoảng 8.458 căn.",[["Tin rao bán thấp tầng","khoảng 263 tin (22/12/2026)"]]],[52,"Cư dân đang tăng nhưng chưa dày, người bán phải cạnh tranh giá.",[["Tin cho thuê / tin bán","66 / 263"],["Tin cắt lỗ","khoảng 29 tin"]]],TANG(68,"Hạ tầng có mốc rõ năm 2027, nguồn cung lớn kìm giá."),[66,"Liền kề dưới 10 tỷ nhiều căn để chọn.",[["Liền kề Chà Là","khoảng 6,55–9,1 tỷ"]]],[80,"Đã bàn giao phần lớn; kiểm tra sổ từng căn.",[["Tình trạng","bàn giao từ 9/2022"]]],[38,"Liền kề thuê khoảng 7,5–20 triệu/tháng, không bù được lãi vay.",[["Thuê liền kề","khoảng 7,5–20 triệu/tháng (35 tin)"],LAI]]),
+ s:S([66,"Liền kề khoảng 106–135 tr/m² đất, giá rao đã giảm khoảng 22,7% trong 12 tháng.",[["Liền kề (rao)","khoảng 6,65–12 tỷ"],["Song lập (rao)","khoảng 14–28 tỷ"]]],[36,"Khoảng 12.641 căn, Ocean Park 3 sát bên thêm khoảng 8.458 căn.",[["Tin rao bán thấp tầng","khoảng 263 tin (22/12/2026)"]]],[52,"Cư dân đang tăng nhưng chưa dày, người bán phải cạnh tranh giá.",[["Tin cho thuê / tin bán","66 / 263"],["Tin cắt lỗ","khoảng 29 tin"]]],TANG(68,"Hạ tầng có mốc rõ năm 2027, nguồn cung lớn kìm giá."),[66,"Liền kề dưới 10 tỷ nhiều căn để chọn.",[["Liền kề Chà Là","khoảng 6,55–9,1 tỷ"]]],[80,"Đã bàn giao phần lớn; kiểm tra sổ từng căn.",[["Tình trạng","bàn giao từ 9/2022"]]],[38,"Liền kề thuê khoảng 8–17 triệu/tháng, không bù được lãi vay.",[["Thuê liền kề","khoảng 7,5–20 triệu/tháng (35 tin)"],LAI]]),
  big:"CÂN NHẮC, chọn đúng căn: liền kề Sao Biển, Chà Là, song lập Kinh Đô giá dưới mặt bằng, vay ít.",
  text:"Vincom, Vinmec, Vinschool, công viên sóng đã mở nên sống được ngay, hạ tầng 2027 là câu chuyện thật. Bù lại nguồn cung quá lớn và giá rao đang giảm: chỉ mua khi trả được giá tốt và giữ được 3–5 năm.",
  fit:fit("Có cửa nếu mua dưới mặt bằng và giữ qua mốc hạ tầng 2027.","Không phù hợp: tiền thuê liền kề quá thấp so với giá mua.","Hợp nếu làm việc phía Đông Hà Nội hoặc Hưng Yên: tiện ích đã có đủ.","Giữ dài được, nhưng giá đang điều chỉnh."),
@@ -180,8 +180,8 @@ const OV_FUL = {devWord:"của CapitaLand", handed:false, handover:"đợt 1 qu�
 
 low("op3", {
  comp:[["Vinhomes Ocean Park 2","Liền kề","106–135 tr/m² đất","ngang","Sát bên, có Vincom, Vinmec, Vinschool ngay trong khu.","Văn Giang, Hưng Yên"],["Vinhomes Ocean Park 2","Song lập 140–160 m²","14,1–27,6 tỷ/căn","ngang","Cùng tầm tiền, cư dân đông hơn.","Văn Giang, Hưng Yên"],C1],
- sale:134, rentN:42,
- u:{"Liền kề":{p:[7.4,13.5],r:[8,20],k:"ok"},"Shophouse":{p:[11.5,18.53],r:[10,35],k:"warn"},"Song lập":{p:[14,23.8],k:"warn"},"Tứ lập":{p:[12.8,13.5],k:"warn"},"Đơn lập":{p:[28.53,52.68],k:"bad"}},
+ sale:134, rentN:40,
+ u:{"Liền kề":{p:[7.4,13.5],r:[8,24],k:"ok"},"Shophouse":{p:[11.5,18.53],r:[10,35],k:"warn"},"Song lập":{p:[14,23.8],k:"warn"},"Tứ lập":{p:[12.8,13.5],k:"warn"},"Đơn lập":{p:[28.53,52.68],k:"bad"}},
  chuky:"Giá rao thấp tầng Ocean Park 3 giảm khoảng 17,9% trong 12 tháng: người có tiền sẵn trả giá được. Lãi vay thả nổi khoảng 13–16%/năm. Không mặc định giá giảm là đáy.",
  rr:[68,"Vinhomes đã chuyển nhượng toàn bộ vốn ở công ty sở hữu dự án (CTCP Đại An) tháng 12/2025, bên mua không công bố: hỏi văn bản ai chịu trách nhiệm cấp sổ, chính sách cho đúng căn. Một số phân khu cư dân còn thưa."],
  pr:{
@@ -194,11 +194,11 @@ low("op3", {
   pm:[107,200], pmCmp:[107,200], pmNote:"đơn giá rao thấp tầng Ocean Park 3 khoảng 107–200 triệu/m² đất (Batdongsan 12/2026), tùy phân khu, loại nhà", pmTxt:"khoảng 107–200 tr/m² đất",
   giaMets:[["Liền kề (rao)","khoảng 7,4–13,5 tỷ, 107–148 tr/m²"],["Shophouse (rao)","khoảng 11,5–18,5 tỷ"],["Song lập (rao)","khoảng 14–24 tỷ"],["The Fullton (rao)","khoảng 16,4–65 tỷ"]],
   towers:{
-   TD:LT("op3","TD","Phân khu Thời Đại","khu mở, bàn giao sớm nhất, tổng tiền thấp","Khoảng 1.313 căn trên 16,5 ha, phân khu mở bán đầu tiên, bàn giao từ 10/2023, gần Paradise Bay. Tin rao 12/2026: khoảng 6 tin bán, 2 tin cho thuê (có tin 15–20 triệu nhà 5 tầng).","liền kề đã hoàn thiện, gần Paradise Bay",[]),
-   PB:LT("op3","PB","Phân khu Phố Biển","khu mở, trục shophouse gần Paradise Bay","Khoảng 1.226 căn (có nguồn ghi 1.100), nhà phố, shophouse gần Paradise Bay, phần lớn đã bàn giao. Tin rao 12/2026: khoảng 15 tin bán, 2 tin cho thuê shophouse 30–35 triệu.","liền kề gần Paradise Bay",["pho bien"]),
+   TD:LT("op3","TD","Phân khu Thời Đại","khu mở, bàn giao sớm nhất, tổng tiền thấp","Khoảng 1.313 căn trên 16,5 ha, phân khu mở bán đầu tiên, bàn giao từ 10/2023, gần Paradise Bay. Tin rao 12/2026: khoảng 6 tin bán, 4 tin cho thuê 12–20 triệu (nhà 5 tầng có thang máy 20 triệu).","liền kề đã hoàn thiện, gần Paradise Bay",[]),
+   PB:LT("op3","PB","Phân khu Phố Biển","khu mở, trục shophouse gần Paradise Bay","Khoảng 1.226 căn (có nguồn ghi 1.100), nhà phố, shophouse gần Paradise Bay, phần lớn đã bàn giao. Tin rao 12/2026: khoảng 15 tin bán, 3 tin cho thuê shophouse 20–35 triệu.","liền kề gần Paradise Bay",["pho bien"]),
    VX:LT("op3","VX","Phân khu Vịnh Xanh","khu đóng ven hồ, kiểu Hy Lạp","Khu đóng ven hồ kiểu Hy Lạp, đã bàn giao, có người mua bán lại. Số căn: chưa có nguồn xác nhận. Tin rao 12/2026: khoảng 7 tin bán, chưa có tin cho thuê.","song lập nhìn hồ, công viên",["vinh xanh"]),
    VT:LT("op3","VT","Phân khu Vịnh Tây","khu mở, liền kề 60–78 m²","Khoảng 940 căn theo một nguồn (chưa kiểm chứng được), đã bàn giao. Tin rao 12/2026: khoảng 7 tin bán, 1 tin cho thuê.","liền kề gần công viên",["vinh tay"]),
-   TDG:LT("op3","TDG","Phân khu Vịnh Thiên Đường","khu mở quanh Paradise Bay, nhiều tin cho thuê nhất","Quanh Paradise Bay, phần lớn đã bàn giao 2023–2025. Nhiều tin cho thuê nhất Ocean Park 3: 8 tin, nhà 5 tầng có thang máy khoảng 16–28 triệu. Tin bán khoảng 14 tin.","liền kề đã hoàn thiện, gần Paradise Bay",["vinh thien duong","thien duong"]),
+   TDG:LT("op3","TDG","Phân khu Vịnh Thiên Đường","khu mở quanh Paradise Bay, nhiều tin cho thuê nhất","Quanh Paradise Bay, phần lớn đã bàn giao 2023–2025. Nhiều tin cho thuê nhất Ocean Park 3: 5 tin, nhà 5 tầng có thang máy khoảng 16–28 triệu. Tin bán khoảng 14 tin.","liền kề đã hoàn thiện, gần Paradise Bay",["vinh thien duong","thien duong"]),
    DN:LT("op3","DN","Phân khu Đảo Ngọc","khu đóng, biệt thự, bán đợt cuối","Khu đóng 26,37 ha, 547 căn: 99 đơn lập, 260 song lập, 188 shophouse. Đang bán đợt cuối, chưa có mốc bàn giao theo đợt: hỏi rõ từng căn. Tin rao ghi rõ Đảo Ngọc chỉ 2 tin.","song lập nhìn mặt nước",["dao ngoc"]),
    AD:LT("op3","AD","Phân khu Ánh Dương","khu mở, liền kề, tứ lập tổng tiền vừa","Quanh Paradise Bay, đã có căn nhận nhà và cho thuê; một nguồn ghi vài khối bàn giao quý III/2026 và quý I/2027: hỏi đúng căn. Tin rao 12/2026: khoảng 18 tin bán, 3 tin cắt lỗ, 3 tin cho thuê.","liền kề, tứ lập gần công viên",[]),
    HD:LT("op3","HD","Phân khu Hải Đăng","khu mở kiểu Hà Lan, ven sông Bắc Hưng Hải","Ven sông Bắc Hưng Hải, gần Như Quỳnh, kiến trúc kiểu Hà Lan, phần lớn đã bàn giao. Chưa có tin rao nào ghi rõ Hải Đăng có giá.","căn nhìn sông",[]),
@@ -216,12 +216,12 @@ low("op3", {
   khanTxt:[30,"Khoảng 8.458 căn, Ocean Park 2 sát bên thêm khoảng 12.641 căn: nguồn cung cùng loại rất lớn."],
   nice2:"căn đã hoàn thiện, gần Paradise Bay hoặc công viên", tang:TANG(64,"Nhìn 3–5 năm: cùng hưởng hạ tầng 2027 với Ocean Park 2. Bù lại cư dân thưa hơn, nguồn cung lớn."),
   giugia:[48,"Giá rao giảm khoảng 17,9% trong 12 tháng: chưa giữ giá."],
-  buy:[["ok","Liền kề Vịnh Thiên Đường khoảng 9,3–21,5 tỷ: nhiều tin cho thuê nhất khu (10–24 triệu), gần Paradise Bay."],["ok","Liền kề Thời Đại khoảng 6,35–9,2 tỷ: bàn giao sớm nhất, tổng tiền thấp."],["ok","Tứ lập Ánh Dương 120 m² khoảng 12,8–13,5 tỷ: đơn giá khoảng 107–113 tr/m² đất."],["warn","Shophouse: 19 tin cho thuê khoảng 10–35 triệu, chỉ mua khi đã có khách thuê thật."],["warn","The Fullton: khu đóng cao cấp, nhưng nhiều tin cắt lỗ đợt 1, chưa có tin bàn giao chính thức."],["bad","Đơn lập: ít người mua lại, khó bán nhanh."]],
+  buy:[["ok","Liền kề Vịnh Thiên Đường khoảng 9,3–21,5 tỷ: nhiều tin cho thuê nhất khu (9–28 triệu), gần Paradise Bay."],["ok","Liền kề Thời Đại khoảng 6,35–9,2 tỷ: bàn giao sớm nhất, tổng tiền thấp."],["ok","Tứ lập Ánh Dương 120 m² khoảng 12,8–13,5 tỷ: đơn giá khoảng 107–113 tr/m² đất."],["warn","Shophouse: 19 tin cho thuê khoảng 10–35 triệu, chỉ mua khi đã có khách thuê thật."],["warn","The Fullton: khu đóng cao cấp, nhưng nhiều tin cắt lỗ đợt 1, chưa có tin bàn giao chính thức."],["bad","Đơn lập: ít người mua lại, khó bán nhanh."]],
   risk:["Hỏi văn bản: ai xác nhận chuyển nhượng, ai cấp sổ sau khi công ty sở hữu dự án đổi chủ 12/2025.",{cash:"Trả thẳng: chỉ thanh toán phần lớn khi công chứng sang tên hoặc CĐT đã xác nhận chuyển nhượng.",loan:"Mua lại không có hỗ trợ lãi của CĐT: bạn chịu lãi ngân hàng ngay; giá định giá có thể thấp hơn giá mua."},"Tính thêm tiền hoàn thiện bên trong: nhà thô và nhà đã làm 5 tầng có thang máy chênh nhau nhiều.","Lợi suất thuê thấp (khoảng 1–2%/năm): không mua thấp tầng để lấy dòng tiền."],
   pick:"Để ở: liền kề đã hoàn thiện ở Thời Đại hoặc Vịnh Thiên Đường, gần Paradise Bay. Thích khu đóng: song lập Vịnh Xanh. Trước khi cọc, so với căn cùng giá ở Ocean Park 2 vì bên đó tiện ích đủ hơn.",
   src:[["Batdongsan – bán biệt thự, liền kề Ocean Park 3 (xem 28/12/2026)",BDS("ban-nha-biet-thu-lien-ke-vinhomes-ocean-park-3")],["Batdongsan – bán shophouse Ocean Park 3",BDS("ban-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-3")],["Batdongsan – cho thuê biệt thự, liền kề Ocean Park 3",BDS("cho-thue-nha-biet-thu-lien-ke-vinhomes-ocean-park-3")],["Batdongsan – cho thuê shophouse Ocean Park 3",BDS("cho-thue-shophouse-nha-pho-thuong-mai-vinhomes-ocean-park-3")],["Batdongsan – bán The Fullton",BDS("ban-nha-biet-thu-lien-ke-the-fullton")],S_PK3,S_PL3,S_TT,S_FUL,S_CH3,S_VE]
  },
- s:S([64,"Liền kề khoảng 107–148 tr/m² đất, ngang Ocean Park 2; giá rao giảm khoảng 17,9% trong 12 tháng.",[["Liền kề (rao)","khoảng 7,4–13,5 tỷ"],["Song lập (rao)","khoảng 14–24 tỷ"]]],[30,"Nguồn cung thấp tầng rất lớn.",[["Thấp tầng","khoảng 8.458 căn"],["Tin rao bán","khoảng 134 tin, chưa kể The Fullton"]]],[45,"Cư dân thưa hơn Ocean Park 2, người mua tiếp theo chủ yếu là nhà đầu tư.",[["Tin cho thuê / tin bán","42 / 134"]]],TANG(65,"Hưởng cùng hạ tầng 2027 với Ocean Park 2."),[60,"Liền kề Thời Đại, Ánh Dương tổng tiền vừa.",[["Liền kề Thời Đại","khoảng 7,4–8 tỷ"]]],[74,"Sổ đỏ lâu dài, cấp dần; công ty sở hữu dự án đổi chủ 12/2025.",[["Tình trạng","bàn giao phần lớn"]]],[36,"Liền kề thuê khoảng 8–20 triệu/tháng, không bù được lãi vay.",[["Thuê liền kề","khoảng 8–20 triệu/tháng (15 tin)"],LAI]]),
+ s:S([64,"Liền kề khoảng 107–148 tr/m² đất, ngang Ocean Park 2; giá rao giảm khoảng 17,9% trong 12 tháng.",[["Liền kề (rao)","khoảng 7,4–13,5 tỷ"],["Song lập (rao)","khoảng 14–24 tỷ"]]],[30,"Nguồn cung thấp tầng rất lớn.",[["Thấp tầng","khoảng 8.458 căn"],["Tin rao bán","khoảng 134 tin, chưa kể The Fullton"]]],[45,"Cư dân thưa hơn Ocean Park 2, người mua tiếp theo chủ yếu là nhà đầu tư.",[["Tin cho thuê / tin bán","42 / 134"]]],TANG(65,"Hưởng cùng hạ tầng 2027 với Ocean Park 2."),[60,"Liền kề Thời Đại, Ánh Dương tổng tiền vừa.",[["Liền kề Thời Đại","khoảng 7,4–8 tỷ"]]],[74,"Sổ đỏ lâu dài, cấp dần; công ty sở hữu dự án đổi chủ 12/2025.",[["Tình trạng","bàn giao phần lớn"]]],[36,"Liền kề thuê khoảng 8–24 triệu/tháng, không bù được lãi vay.",[["Thuê liền kề","khoảng 8–20 triệu/tháng (15 tin)"],LAI]]),
  big:"CÂN NHẮC, chọn đúng căn: liền kề Thời Đại, Vịnh Thiên Đường đã hoàn thiện, giá dưới Ocean Park 2, vay ít.",
  text:"Có Paradise Bay tắm được, cùng hưởng hạ tầng 2027. Bù lại cư dân thưa hơn Ocean Park 2, nguồn cung lớn, và công ty sở hữu dự án đã đổi chủ 12/2025 nên phải hỏi kỹ giấy tờ.",
  fit:fit("Có cửa nếu mua rẻ hơn Ocean Park 2 và giữ qua 2027.","Không phù hợp: tiền thuê liền kề quá thấp so với giá mua.","Hợp nếu làm việc ở Hưng Yên, phía Đông Hà Nội và chọn khu đã có người ở.","Giữ dài được, nhưng giá đang điều chỉnh."),
@@ -244,7 +244,7 @@ Object.assign(OV_FUL, {
 /* ===== CĂN HỘ ===== */
 const TEN = {"Studio":"Studio","1BR+":"1PN, 1PN+","2BR":"2PN","2BR+":"2PN+","3BR":"3PN"};
 const HI = {
- lsb:{"1BR+":[[39,51],[3,3.2],[63,77],2,1,[5,7.2],3],"2BR+":[[60.5,66.7],[4.3,5.5],[69,82],11,2,[7,11],2],"3BR":[[97,110],[8.2,8.39],[75,86],3,0]},
+ lsb:{"1BR+":[[39,51],[3,3.2],[63,77],2,1,[6.5,7.5],8],"2BR+":[[60.5,66.7],[4.3,5.5],[69,82],11,2,[7,11],5],"3BR":[[97,110],[8.2,8.39],[75,86],3,0]},
  mtq:{"Studio":[[30,35.9],[1.45,2.3],[48,76],4,0],"1BR+":[[40,47.4],[2.01,3.2],[49,71],6,1],"2BR":[[58,58],[3.2,3.2],[55,55],2,0],"2BR+":[[60,65],[2.9,4],[48,62],5,3],"3BR":[[89.5,112],[5.1,6.4],[57,57],2,1]},
  mgc:{"Studio":[[28.5,31.6],[1.95,2.14],[65,75],3,1],"1BR+":[[46.3,50.1],[2.8,3.58],[65,73],7,0],"2BR+":[[65,72],[3.87,4.9],[59,70],8,0],"3BR":[[113.6,113.6],[7.8,7.8],[69,69],1,0]},
  ioc:{"Studio":[[31.7,31.7],[2.06,2.06],[65,65],1,0],"1BR+":[[47,47.5],[2.5,3.06],[53,65],7,0],"2BR":[[58,58.2],[3.02,3.34],[52,57],6,0],"2BR+":[[66,68],[3.75,4.05],[55,60],3,0],"3BR":[[80.4,80.4],[4.75,5.35],[59,67],5,0]},
@@ -253,7 +253,7 @@ const HI = {
  cto:{"Studio":[[31.4,32.2],[1.54,1.7],[47,53],17,0],"1BR+":[[46.8,47.5],[2.17,2.3],[46,49],9,0],"2BR":[[57.6,58.4],[2.67,3.08],[46,53],14,0],"2BR+":[[61.6,66.2],[2.75,3.32],[45,50],4,0],"3BR":[[81.5,81.6],[3.9,3.9],[48,50],7,0]}
 };
 const mk = rows => { const o = {}; for(const [k,[a,p,m,n,cut,r,rn]] of Object.entries(rows)){
-  o[k] = {a, g:{cn:p}, k:n<4||cut>=Math.max(3,n*0.25)?"warn":"ok", note:`${n} tin bán cả dự án ${rg(p)} tỷ (${rg(m)} tr/m²)${cut?`, ${cut} tin cắt lỗ`:""}; `+(r?`${rn} tin cho thuê ${rg(r)} triệu.`:`chưa có tin cho thuê ${TEN[k]}.`)+(n<4?" Ít tin, giá chỉ để tham khảo.":"")};
+  o[k] = {a, g:{cn:p}, k:n<4||cut>=Math.max(3,n*0.25)?"warn":"ok", note:`${n} tin bán cả dự án ${rg(p)} tỷ (${rg(m)} tr/m²)${cut?`, ${cut} tin cắt lỗ`:""}; `+(r?`${rn} tin cho thuê ${rg(r)} triệu.`:`chưa đủ tin cho thuê ${TEN[k]} (dưới 3 tin).`)+(n<4?" Ít tin, giá chỉ để tham khảo.":"")};
   if(cut) o[k].cut = cut; if(r){ o[k].r = r; o[k].rn = rn; }
  } return o; };
 const NB = [
@@ -273,7 +273,7 @@ const CMP = {lsb:["Lumière SpringBay","Chung cư","63–86 tr/m²","cao","Maste
  cto:["The CityOn","Chung cư","45–55 tr/m²","thap","MIK, đơn giá thấp nhất khu, nhận nhà 2030.","Ocean Park 3, Hưng Yên"]};
 const OP1CMP = ["Vinhomes Ocean Park 1","Chung cư","47–73 tr/m²","thap","Khu đã đông dân, chuẩn Vinhomes, ở ngay được.","Gia Lâm, Hà Nội"];
 const RN = "Lumière SpringBay trong Ocean Park 2, căn mới nhận nhà, ";
-const RNEAR = {"Studio":RN+"Studio 32 m² 8 triệu/tháng (1 tin, Batdongsan 22/12/2026)","1BR+":RN+"1PN 42 m² 5–7,2 triệu/tháng (3 tin, Batdongsan 22/12/2026)","2BR":RN+"2PN 60,5–65 m² 7–11 triệu/tháng (2 tin, Batdongsan 22/12/2026)","2BR+":RN+"2PN 60,5–65 m² 7–11 triệu/tháng (2 tin, Batdongsan 22/12/2026)"};
+const RNEAR = {"Studio":RN+"Studio 29–32 m² 6–8 triệu/tháng (4 tin, Batdongsan 28/12/2026)","1BR+":RN+"1PN, 1PN+ 39–47 m² 6,5–7,5 triệu/tháng (8 tin, Batdongsan 28/12/2026)","2BR":RN+"2PN 60,5–65 m² 7–11 triệu/tháng (5 tin, Batdongsan 28/12/2026)","2BR+":RN+"2PN 60,5–65 m² 7–11 triệu/tháng (5 tin, Batdongsan 28/12/2026)"};
 const MS = [82,"Masterise Homes: đã bàn giao Masteri Waterfront (Ocean Park 1), Masteri West Heights và nhiều dự án ở TP.HCM.",[["Phát triển","Masterise Homes"],["Đã bàn giao ở Hà Nội","Masteri Waterfront, Masteri West Heights"]]];
 const MIK = [74,"MIK Group: đã bàn giao Imperia Garden, Imperia Smart City ở Hà Nội. Quy mô, thương hiệu nhỏ hơn Masterise, Vinhomes.",[["Phát triển","MIK Group"],["Đã bàn giao ở Hà Nội","Imperia Garden, Imperia Smart City"]]];
 const FC = [["Công viên sóng, hồ, công viên lớn",88,"view mặt nước, cây xanh, giá cao nhất"],["Nội khu, bể bơi",78,"yên tĩnh, giá vừa"],["Khu thấp tầng, nhìn xa thoáng",76,"thoáng, ít bị che"],["Đường lớn, Vành đai 3,5",62,"thoáng nhưng ồn, bụi"],["Sát tòa đối diện",55,"ít riêng tư"]];
@@ -341,7 +341,7 @@ const S_THUE = ["Batdongsan – cho thuê Lumière SpringBay (giá thuê tham kh
 
 hi({id:"lsb", park:"op2", name:"Lumière SpringBay", short:"LSB", dev:"của Masterise Homes", paid:0.7, hand:1, pm:[63,86],
  alias:["lumiere springbay","springbay","spring bay","lumiere ocean park 2","toa vida","toa feliz","toa fira","toa amor"],
- ho:"đang nhận nhà từ 12/2026", hoShort:"theo tin rao; tài liệu bán hàng ghi quý I/2027", hoNote:"Nhiều tin rao 12/2026 ghi nhận nhà ngay hoặc nhận tháng 12/2026 ở tòa L1, L2, Z2, đã có 6 tin cho thuê; mốc công bố quý I/2027, cất nóc 2/10/2025. Liên hệ Nguyễn Tâm để được xác nhận mốc đúng căn.",
+ ho:"đang nhận nhà từ 12/2026", hoShort:"theo tin rao; tài liệu bán hàng ghi quý I/2027", hoNote:"Nhiều tin rao 12/2026 ghi nhận nhà ngay hoặc nhận tháng 12/2026 ở tòa L1, L2, Z2, đã có 18 tin cho thuê; mốc công bố quý I/2027, cất nóc 2/10/2025. Liên hệ Nguyễn Tâm để được xác nhận mốc đúng căn.",
  alt:"Masteri Trinity Square cùng Masterise, giá mềm hơn",
  zone:"Lumière SpringBay (Masterise Homes) gồm 4 tòa L1 Amor, L2 Vida, Z1 Fira, Z2 Feliz, 27 tầng, khoảng 1.800–1.900 căn, sát công viên sóng và K-Town. CĐT đã bán hết, chủ yếu mua lại",
  at:"Sát công viên sóng Royal Wave Park 18 ha và phố K-Town.",
@@ -350,18 +350,18 @@ hi({id:"lsb", park:"op2", name:"Lumière SpringBay", short:"LSB", dev:"của Mas
  phap:[80,"Đang nhận nhà, chưa có sổ: mua bằng chuyển nhượng HĐMB có xác nhận CĐT. Trang môi giới ghi sở hữu lâu dài.",[["Hình thức","chuyển nhượng HĐMB"]]], cdt:MS,
  xd:[86,"Chuẩn Lumière, tin rao ghi bàn giao đồ liền tường cao cấp: kiểm tra kỹ khi nhận nhà.",[["Bàn giao","đồ liền tường, chuẩn Lumière"]]],
  noi:[84,"Khu riêng 4 tòa: bể bơi, gym, sảnh đón; ra công viên sóng, K-Town đi bộ được. Tin rao ghi miễn phí dịch vụ thời gian đầu: hỏi rõ mấy năm."],
- lapnay:[62,"Vừa nhận nhà từ 12/2026, cư dân mới về, đã có 6 tin cho thuê."],
+ lapnay:[62,"Vừa nhận nhà từ 12/2026, cư dân mới về, đã có 18 tin cho thuê."],
  gia:[60,"Giá rao 12/2026 khoảng 63–86 triệu/m²: 2PN+ khoảng 4,3–5,5 tỷ. Thuộc nhóm cao ở Ocean Park 2, đổi lại nhận nhà sớm nhất."],
  tk:[56,"Khoảng 22 tin bán, 5 tin cắt lỗ; nhận nhà rồi nên dễ bán hơn các dự án còn chờ."], tang:[64,"Nhìn 3–5 năm: vị trí sát công viên sóng hiếm nhất khu; hạ tầng 2027 đỡ giá. Các dự án cùng khu giá mềm hơn là sức ép."],
  rr:[78,"Đang nhận nhà: kiểm tra căn đã bàn giao chưa, chất lượng hoàn thiện, HĐMB gốc, khoản vay của bên bán."], giugia:[60,"Khoảng 1/4 tin ghi cắt lỗ, có tin 2PN lỗ hơn 1 tỷ so với giá mua: giá chưa ổn định trong đợt nhận nhà."],
- buy:[["warn","2BR+ 60,5–66,7 m² khoảng 4,3–5,5 tỷ: 2/11 tin cắt lỗ, chọn căn nhìn công viên sóng, giá dưới HĐMB."],["warn","3BR 97–110 m² khoảng 8,2–8,39 tỷ: ít tin, tệp mua hẹp."],["warn","1BR+ khoảng 3–3,2 tỷ, 1/2 tin cắt lỗ: thuê 5–7,2 triệu/tháng (3 tin), ít khách thuê."]],
+ buy:[["warn","2BR+ 60,5–66,7 m² khoảng 4,3–5,5 tỷ: 2/11 tin cắt lỗ, chọn căn nhìn công viên sóng, giá dưới HĐMB."],["warn","3BR 97–110 m² khoảng 8,2–8,39 tỷ: ít tin, tệp mua hẹp."],["warn","1BR+ khoảng 3–3,2 tỷ, 1/2 tin cắt lỗ: thuê 6,5–7,5 triệu/tháng (8 tin)."]],
  risk:["Hỏi biên bản bàn giao và thời gian miễn phí quản lý còn lại của căn."], pick:"2PN+ góc nhìn công viên sóng, tầng trung, đã nhận nhà, giá dưới HĐMB gốc.",
  src:[SB("Lumière SpringBay","lumiere-springbay"),["Batdongsan – cho thuê Lumière SpringBay",BDS("cho-thue-can-ho-chung-cu-lumiere-springbay")],S_MAS,S_PK2,S_VE],
- s:S([60,"Giá rao 63–86 tr/m², thuộc nhóm cao ở Ocean Park 2.",[["Giá rao 12/2026","khoảng 63–86 tr/m²"],["2PN+","khoảng 4,3–5,5 tỷ"]]],[42,"Vị trí sát công viên sóng ít dự án có, nhưng khu nhiều căn hộ.",[["Số tòa","4"]]],[56,"Đã nhận nhà nên dễ bán hơn dự án còn chờ.",[["Tin bán / cho thuê","khoảng 15 / 6"]]],TS,[66,"2PN+ nhiều tin nhất.",[["2PN+","khoảng 4,3–5,5 tỷ"]]],[80,"Đang nhận nhà, chưa có sổ.",[["Tình trạng","nhận nhà từ 12/2026 (tin rao)"]]],[40,"1PN thuê 5–7,2 triệu, 2PN 7–11 triệu/tháng.",[LAI]]),
+ s:S([60,"Giá rao 63–86 tr/m², thuộc nhóm cao ở Ocean Park 2.",[["Giá rao 12/2026","khoảng 63–86 tr/m²"],["2PN+","khoảng 4,3–5,5 tỷ"]]],[42,"Vị trí sát công viên sóng ít dự án có, nhưng khu nhiều căn hộ.",[["Số tòa","4"]]],[56,"Đã nhận nhà nên dễ bán hơn dự án còn chờ.",[["Tin bán / cho thuê","khoảng 15 / 18"]]],TS,[66,"2PN+ nhiều tin nhất.",[["2PN+","khoảng 4,3–5,5 tỷ"]]],[80,"Đang nhận nhà, chưa có sổ.",[["Tình trạng","nhận nhà từ 12/2026 (tin rao)"]]],[40,"1PN thuê 6,5–7,5 triệu, 2PN 7–11 triệu/tháng.",[LAI]]),
  big:"CÂN NHẮC, chọn đúng căn: 2PN+ nhìn công viên sóng, giá dưới HĐMB, vay ít.", text:"Dự án căn hộ nhận nhà sớm nhất Ocean Park 2, sát công viên sóng. Giá cao và có tin cắt lỗ nên phải so từng căn.",
  fit:fit("Có cửa nếu mua dưới giá HĐMB, giữ qua 2027.","Tiền thuê còn thấp, ít tin.","Hợp: ở được sớm, tiện ích sát bên.","Vị trí tốt nhất nhóm căn hộ trong khu."),
  pbuy:[["warn","2PN+ dưới giá HĐMB."],["warn","1PN+: ít khách thuê."]], prisk:["Có tin cắt lỗ trong đợt nhận nhà.","Nhiều dự án căn hộ cùng khu giá mềm hơn."],
- sale:22, rentN:6, u:{"1PN":{p:[3,3.2],r:[5,7.2],k:"warn"},"2PN":{p:[4.3,5.5],r:[7,11],k:"ok"},"3PN":{p:[8.2,8.39],k:"warn"}}});
+ sale:22, rentN:18, u:{"1PN":{p:[3,3.2],r:[6.5,7.5],k:"warn"},"2PN":{p:[4.3,5.5],r:[7,11],k:"ok"},"3PN":{p:[8.2,8.39],k:"warn"}}});
 
 hi({id:"mtq", park:"op2", name:"Masteri Trinity Square", short:"Trinity", tw:"phân khu", dev:"của Masterise Homes", handed:false, paid:0.5, hand:6, pm:[48,76],
  alias:["masteri trinity square","trinity square","trinity","mas trinity","masteri trinity","masterise ocean park 2","southern square","central square","northern square"],

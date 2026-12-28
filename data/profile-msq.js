@@ -377,13 +377,13 @@ window.DXT_PROFILE.msq = {
   [["Đại lộ Tây Thăng Long", "dự kiến thông xe toàn tuyến 2027"], ["Cầu Hồng Hà, Vành đai 4", "dự kiến 2027"], ["Bàn giao Tower B", "khoảng quý III/2028"]]],
  /* giá thuê theo từng loại căn: tin rao cho thuê đúng loại căn ở dự án căn hộ đã vận hành phía Tây (12/2026); không quy đổi từ đơn giá m² của loại căn khác.
     Wonder City còn thưa dân nên lấy nửa dưới khoảng của Masteri West Heights. Duplex chưa có căn tương tự nên để trống. */
- rent: {"Studio": [6, 8], "1BR+": [8, 11], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [13, 17]},
+ rent: {"Studio": [5, 7], "1BR+": [8, 11], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [13, 17]},
  rentRef: {
-  "Studio": "khảo sát 12/2026: chưa có studio Masteri cho thuê quanh Wonder City; Masteri West Heights 1PN nhỏ rao từ khoảng 8 triệu, Vinhomes Smart City 1PN khoảng 6,5–10 triệu (Batdongsan 12/2026). Lấy mức thấp hơn vì 28,7 m² và khu còn thưa dân, độ tin cậy thấp",
-  "1BR+": "khảo sát 12/2026, căn 1 ngủ + 1: Masteri West Heights 1PN rao khoảng 8–13,6 triệu; Vinhomes Smart City 1PN khoảng 6,5–10 triệu (Batdongsan 12/2026). Wonder City còn thưa dân nên lấy nửa dưới",
-  "2BR": "khảo sát 12/2026, căn 2 phòng ngủ: Masteri West Heights 2PN rao khoảng 10,5–15 triệu; Lumière Evergreen khoảng 10–15 triệu; Vinhomes Smart City khoảng 8–16 triệu; Bắc Từ Liêm 2PN nội thất cơ bản khoảng 7,5–12 triệu (Batdongsan, Homedy 10–12/2026)",
+  "Studio": "khảo sát 28/12/2026, căn Studio: Vinhomes Smart City 28–35 m² rao khoảng 5–7 triệu (29 tin, Batdongsan); Masteri West Heights 28 m² chỉ 1 tin 8,5 triệu. Wonder City còn thưa dân nên lấy theo Vinhomes Smart City",
+  "1BR+": "khảo sát 28/12/2026, căn 1 ngủ + 1: Masteri West Heights 38–47 m² rao khoảng 8–10 triệu (9 tin); Lumière Evergreen khoảng 8–12,5 triệu (5 tin); Vinhomes Smart City khoảng 6–9,5 triệu (62 tin, Batdongsan)",
+  "2BR": "khảo sát 12/2026, căn 2 phòng ngủ: Masteri West Heights 2PN rao khoảng 9–14 triệu (9 tin); Lumière Evergreen khoảng 10–15 triệu (9 tin); Vinhomes Smart City khoảng 8–13 triệu (Batdongsan 28/12/2026); Bắc Từ Liêm 2PN nội thất cơ bản khoảng 7,5–12 triệu (Batdongsan, Homedy 10–12/2026)",
   "2BR+": "khảo sát 12/2026, căn 2 ngủ + 1 (65–81 m²): so với 2PN lớn ở Masteri West Heights khoảng 12–15 triệu và Goldmark City 2PN 72–78 m² đủ đồ khoảng 13–15 triệu (Homedy 10–11/2026); lấy thấp hơn vì khu còn thưa dân",
-  "3BR": "khảo sát 12/2026, căn 3 phòng ngủ: Masteri West Heights 3PN rao khoảng 10,5–17,3 triệu; Vinhomes Smart City 3PN khoảng 13–15,9 triệu; Lumière Evergreen 3PN khoảng 16–23 triệu (Batdongsan 12/2026)"
+  "3BR": "khảo sát 28/12/2026, căn 3 phòng ngủ: Masteri West Heights 3PN rao khoảng 11–17 triệu (5 tin); Vinhomes Smart City 3PN khoảng 9,5–17 triệu (36 tin); Lumière Evergreen 3PN khoảng 14–25 triệu (6 tin, Batdongsan)"
  },
  /* 2PN đẹp của Sky Tower B (theo mặt bằng tầng điển hình) */
  nice2: "2BR mặt Đông Bắc (trục 06, 08A) từ tầng 10 trở lên: mát chiều, view Adventure Park; mặt Tây Nam (trục 01, 12) view sông Spring Park nhưng nắng chiều. Đủ tiền thì nâng lên 2BR+ góc (trục 03, 05A, 09).",

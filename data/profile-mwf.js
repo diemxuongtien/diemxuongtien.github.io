@@ -2,7 +2,7 @@
    Dự án đã bàn giao (Miami 2023, Hawaii 2024), CĐT đã bán hết: chỉ còn mua lại (căn đã có sổ, hoặc chuyển nhượng HĐMB nếu chưa có sổ).
    - Quy mô, diện tích thông thủy từng loại căn: factsheet Masterise Homes (26/10/2022) và trang chính thức masterisehomes.com/masteri-waterfront.
    - Giá: tin rao bán lại trên Batdongsan (xem 28/12/2026, khoảng 79 tin không trùng), lấy khoảng giữa phần lớn tin, bỏ tin quá cao hoặc quá thấp.
-   - Giá thuê: tin rao cho thuê trên Batdongsan (xem 21/12/2026, 38 tin).
+   - Giá thuê: tin rao cho thuê trên Batdongsan (xem 28/12/2026, 33 tin); Studio chưa đủ 3 tin nên không ghi.
    Số liệu chưa xác thực ghi "khoảng" hoặc "cần xác nhận". Giá là giá rao, không phải giá giao dịch.
    File này sửa mục "mwf" có sẵn trong projects-2.js (không thêm dự án mới). */
 (function(){
@@ -16,7 +16,7 @@ Object.assign(P,{
  alias:["masteri waterfront","waterfront","masteri ocean park","masteri op1","masteri vin 1","masteri gia lam","miami","hawaii","m1 masteri","m2 masteri","m3 masteri","h1 masteri","h2 masteri","h3 masteri","the nomad","the envy","the collection"],
  s:{gia:[70,"Giá rao bán lại 12/2026 phần lớn khoảng 60–68 tr/m² thông thủy, cao hơn giá mở bán 2020–2021 (khoảng 47–58 tr/m²) khoảng 15–25% sau 5 năm. Ngang hoặc thấp hơn Masteri Lakeside cùng khu, cao hơn căn Vinhomes OP1 vì chuẩn bàn giao tốt hơn.",[["Giá rao bán lại","khoảng 60–68 tr/m²"],["Giá mở bán 2020–2021","khoảng 47–58 tr/m²"],["2PN (giá rao)","khoảng 3,3–4,5 tỷ"]]],
     khan:[56,"3.837 căn, 6 tòa: nguồn hàng bán lại nhiều (khoảng 96 tin rao 12/2026).",[["Tin rao bán","khoảng 96 tin"],["Quy mô","3.837 căn"]]],
-    tk:[74,"Đã có cư dân đông, tin mua bán và cho thuê nhiều; 2PN tổng tiền khoảng 3,3–4,5 tỷ vừa túi số đông.",[["Tin cho thuê","khoảng 38 tin"],["Thuê 2PN","khoảng 10–13 tr/tháng"]]],
+    tk:[74,"Đã có cư dân đông, tin mua bán và cho thuê nhiều; 2PN tổng tiền khoảng 3,3–4,5 tỷ vừa túi số đông.",[["Tin cho thuê","khoảng 33 tin"],["Thuê 2PN","khoảng 10–13 tr/tháng"]]],
     tang:[62,"Đã tăng khoảng 15–25% từ lúc mở bán. Dư địa tiếp theo dựa vào cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027).",[["Cầu Ngọc Hồi","mục tiêu 7/2027"]]],
     sp:[74,"1PN+, 2PN tổng tiền khoảng 2,7–4,5 tỷ, dễ ở, dễ cho thuê.",[["1PN+","khoảng 2,7–3,4 tỷ"],["2PN","khoảng 3,3–4,5 tỷ"]]],
     phap:[84,"Đã bàn giao; nhiều tin rao ghi đã có sổ. Căn chưa có sổ thì mua bằng chuyển nhượng HĐMB.",[["Tình trạng","đã bàn giao 2023–2024"],["Sở hữu","lâu dài (người Việt Nam)"]]],
@@ -173,7 +173,7 @@ window.DXT_PROFILE.mwf = {
  cpshNote: "Phí quản lý khoảng 16.000 đ/m² (Masteri) cộng khoảng 4.700 đ/m² (tiện ích Vinhomes), khoảng 20.700 đ/m²/tháng chưa VAT (trang môi giới, chưa có biểu phí chính thức).",
  gia: [70, "Giá rao bán lại 12/2026 phần lớn khoảng 60–68 triệu/m² thông thủy; mở bán 2020–2021 khoảng 47–58 triệu/m². Ngang hoặc thấp hơn Masteri Lakeside, cao hơn căn Vinhomes cùng khu. Giá đã phản ánh việc đã bàn giao, cư dân đông."],
  giaBig: "Dòng căn lớn (3PN, 3PN đặc biệt): ít căn, chủ đa phần ở thực nên ít bán cắt lỗ.",
- tk: [74, "Đã có sổ hoặc đã bàn giao nên mua bán, vay ngân hàng dễ hơn căn chưa bàn giao. Khoảng 96 tin bán, 38 tin thuê (12/2026): thanh khoản tốt nhưng cũng nhiều hàng cạnh tranh, nhất là 2PN thường."],
+ tk: [74, "Đã có sổ hoặc đã bàn giao nên mua bán, vay ngân hàng dễ hơn căn chưa bàn giao. Khoảng 96 tin bán, 33 tin thuê (12/2026): thanh khoản tốt nhưng cũng nhiều hàng cạnh tranh, nhất là 2PN thường."],
  who: {
   small: "Người mua lại dòng nhỏ (Studio, 1PN+): nhà đầu tư cho thuê (sinh viên VinUni, chuyên gia KCN Hưng Yên), người trẻ mua căn đầu tiên.",
   mid: "Người mua lại 1PN+, 2PN: gia đình trẻ, người làm ở phía Đông Hà Nội, người từ nội đô chuyển sang cần không gian xanh.",
@@ -195,13 +195,12 @@ window.DXT_PROFILE.mwf = {
  vonNote: "Mua lại căn đã bàn giao: không có chính sách vay của CĐT; ngân hàng thường cho vay tới khoảng 70% giá định giá, thế chấp chính căn hộ.",
  tang: [62, "Nhìn 3–5 năm tới. (1) Hạ tầng: cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027) rút ngắn đường vào trung tâm. (2) Ocean Park 2, 3 hình thành, OP1 thành lõi tiện ích phía Đông. (3) Giá đã tăng khoảng 15–25% từ mở bán nên dư địa còn lại vừa phải.",
   [["Giá rao so với mở bán", "cao hơn khoảng 15–25%"], ["Cầu Ngọc Hồi", "mục tiêu 7/2027"], ["Cầu Trần Hưng Đạo", "dự kiến 2027"]]],
- rent: {"Studio": [7, 8], "1BR+": [7.5, 9.5], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [15, 22]},
+ rent: {"1BR+": [7.5, 9], "2BR": [10, 13], "2BR+": [10, 12], "3BR": [15, 18]},
  rentRef: {
-  "Studio": "giá rao cho thuê Studio Masteri Waterfront 12/2026 (khoảng 6 tin, đủ đồ)",
-  "1BR+": "giá rao cho thuê 1PN+ Masteri Waterfront 12/2026 (khoảng 24 tin, phần lớn 7,8–8,5 triệu)",
-  "2BR": "giá rao cho thuê 2PN Masteri Waterfront 12/2026 (khoảng 35 tin, phần lớn 10–12 triệu)",
-  "2BR+": "giá rao cho thuê 2PN, 2PN+ Masteri Waterfront 12/2026 (2PN+ ước cao hơn 2PN khoảng 1 triệu)",
-  "3BR": "giá rao cho thuê 3PN Masteri Waterfront 12/2026 (khoảng 15 tin, phần lớn 15–18 triệu; căn góc H1, H3 đủ đồ 22–25 triệu)"
+  "1BR+": "giá rao cho thuê 1PN+ Masteri Waterfront (10 tin, căn 43–48 m², phần lớn 7,8–9 triệu, Batdongsan 28/12/2026)",
+  "2BR": "giá rao cho thuê 2PN Masteri Waterfront (6 tin, căn 55–62 m², Batdongsan 28/12/2026)",
+  "2BR+": "giá rao cho thuê 2PN+ Masteri Waterfront (8 tin, căn 63–65 m², Batdongsan 28/12/2026)",
+  "3BR": "giá rao cho thuê 3PN Masteri Waterfront (5 tin, căn 75–80 m², Batdongsan 28/12/2026)"
  },
  rentNote: "giá rao cho thuê đúng loại căn tại Masteri Waterfront (Batdongsan 12/2026)",
  rr: [86, "Đã bàn giao nên không có rủi ro tiến độ, chất lượng nhìn được tận nơi. Rủi ro chính khi mua lại: giấy tờ của bên bán (sổ, HĐMB, khoản vay đang thế chấp), nội thất và hiện trạng căn."],
@@ -212,8 +211,8 @@ window.DXT_PROFILE.mwf = {
   ["ok", "3BR phần lớn khoảng 4,6–5,4 tỷ (căn góc view hồ tới khoảng 8 tỷ): ít căn, chủ đa phần ở thực, ít bán cắt lỗ; tổng tiền vẫn vừa túi người mua ở phía Đông."],
   ["ok", "3BR+ (3PN đặc biệt, căn góc lớn): hiếm, giữ giá tốt; chưa có tin rao bán, cho thuê nên giá trên trang là ước, cần hỏi giá thật."],
   ["warn", "2BR khoảng 3,3–4,5 tỷ: nhiều căn nhất dự án (khoảng 31 tin rao), chỉ nên chọn căn view hồ, tầng trung trở lên."],
-  ["warn", "1BR+ khoảng 2,75–3,4 tỷ: dễ cho thuê (khoảng 7,5–9,5 triệu/tháng) nhưng nhiều người mua đầu tư, thị trường xuống dễ bị bán cắt lỗ."],
-  ["warn", "Studio khoảng 1,75–2,2 tỷ: tổng tiền thấp, cho thuê khoảng 7–8 triệu/tháng; dòng nhỏ dễ bị cắt lỗ khi thị trường xuống."],
+  ["warn", "1BR+ khoảng 2,75–3,4 tỷ: dễ cho thuê (khoảng 7,5–9 triệu/tháng) nhưng nhiều người mua đầu tư, thị trường xuống dễ bị bán cắt lỗ."],
+  ["warn", "Studio khoảng 1,75–2,2 tỷ: tổng tiền thấp, chưa đủ tin cho thuê để ghi giá thuê; dòng nhỏ dễ bị cắt lỗ khi thị trường xuống."],
   ["warn", "Duplex: rất ít căn, chưa có tin rao bán, cho thuê để so; giá trên trang là ước theo đơn giá dự án, tệp mua hẹp."]
  ],
  risk: [
@@ -228,7 +227,7 @@ window.DXT_PROFILE.mwf = {
   ["Masterise Homes – trang chính thức Masteri Waterfront", "https://masterisehomes.com/masteri-waterfront/"],
   ["Masterise Homes – factsheet Masteri Waterfront (26/10/2022)", "https://masterisehomes.com/masteri-waterfront/wp-content/uploads/2023/08/Masteri-Waterfront-Factsheet-VIE-26.10.2022-.pdf"],
   ["Batdongsan – bán căn hộ Masteri Waterfront (xem 21/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-waterfront"],
-  ["Batdongsan – cho thuê căn hộ Masteri Waterfront (xem 21/12/2026)", "https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-masteri-waterfront"]
+  ["Batdongsan – cho thuê căn hộ Masteri Waterfront (xem 28/12/2026)", "https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-masteri-waterfront"]
  ]
 };
 })();

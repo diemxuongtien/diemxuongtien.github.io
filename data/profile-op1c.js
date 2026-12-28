@@ -2,7 +2,7 @@
    Đại đô thị Vinhomes Ocean Park 1 (op1) giữ phiếu thấp tầng (liền kề, song lập, đơn lập, shophouse); căn hộ Vinhomes tách ra phiếu này,
    chia theo phân khu như trên Batdongsan: The Sapphire 1, The Sapphire 2, The Zenpark, The Pavilion, The Zurich, The Beverly, The London, The Paris.
    Masteri Waterfront, Masteri Lakeside có phiếu riêng (mwf, mls).
-   - Giá bán, giá thuê: tin rao trên trang từng phân khu Batdongsan (giá bán xem 28/12/2026, giá thuê xem 21/12/2026), lấy khoảng giữa (bỏ 15% tin rẻ nhất và 15% tin đắt nhất).
+   - Giá bán, giá thuê: tin rao trên trang từng phân khu Batdongsan (giá bán xem 28/12/2026, giá thuê xem 28/12/2026), lấy khoảng giữa (bỏ 15% tin rẻ nhất và 15% tin đắt nhất).
      Loại căn chia theo diện tích ghi trên tin: Studio dưới 36 m², 1PN+ 36–50, 2PN 50–61 (1 WC), 2PN+ 61–75 (2 WC), 3PN từ 75 m².
    - Số tòa: trang dự án Vinhomes và Batdongsan. Mốc bàn giao Metropolitan (Zurich, Beverly, London, Paris) các nguồn không khớp: ghi "cần xác nhận".
    - Không tự ước giá thuê: dòng nào không có tin cho thuê thì để trống (trang ghi "Chưa có dữ liệu").
@@ -37,7 +37,7 @@ D.projects.push({id:"op1c",parent:"op1",hide:true,tag:"OP1",name:"Căn hộ Vinh
  alias:["can ho ocean park 1","chung cu ocean park 1","can ho op1","chung cu op1","sapphire","the sapphire","sapphire 1","sapphire 2","zenpark","the zenpark","pavilion","the pavilion","zurich","the zurich","beverly","the beverly","london","the london","paris","the paris","metropolitan","the metropolitan","ocean view","s1","s2","vinhomes ocean park can ho"],
  s:{gia:[72,"Giá rao bán lại 12/2026 khoảng 45–80 tr/m², thấp nhất ở Sapphire (45–54), cao nhất ở Zenpark và Zurich (55–80). Ngang mặt bằng căn hộ bán lại Hà Nội dù đã đông dân, đủ tiện ích.",[["Sapphire 1, 2 (rao)","khoảng 45–54 tr/m²"],["Zenpark, Zurich (rao)","khoảng 55–80 tr/m²"],["Thứ cấp Hà Nội","khoảng 60 tr/m²"]]],
     khan:[42,"Hàng chục tòa căn hộ cùng khu, hàng trăm tin rao bán cùng lúc: nguồn cung thay thế rất lớn.",[["Tin rao bán căn hộ OP1","khoảng 863 tin"],["Số tòa Vinhomes","khoảng 50 tòa"]]],
-    tk:[84,"Đông cư dân, nhiều người mua lại và người thuê: sinh viên VinUni, chuyên gia KCN Hưng Yên, gia đình trẻ.",[["Tin cho thuê / tin bán","khoảng 299 / 863"]]],
+    tk:[84,"Đông cư dân, nhiều người mua lại và người thuê: sinh viên VinUni, chuyên gia KCN Hưng Yên, gia đình trẻ.",[["Tin cho thuê / tin bán","khoảng 209 / 863"]]],
     tang:[58,"Dự án đã hình thành, tăng giá chủ yếu theo hạ tầng phía Đông (cầu Ngọc Hồi, cầu Trần Hưng Đạo 2027).",[["Cầu Ngọc Hồi","mục tiêu 7/2027"]]],
     sp:[82,"Studio, 1PN+ tổng tiền khoảng 1,4–3 tỷ, vừa túi số đông; cho thuê được ngay.",[["Studio","khoảng 1,4–2,2 tỷ"],["1PN+","khoảng 2,05–3 tỷ"]]],
     phap:[88,"Đã bàn giao, Sapphire, Zenpark, Pavilion phần lớn đã có sổ; mua lại là nhận nhà ngay.",[["Tình trạng","đã bàn giao"]]],
@@ -51,7 +51,7 @@ D.projects.push({id:"op1c",parent:"op1",hide:true,tag:"OP1",name:"Căn hộ Vinh
   ["Chung cư bán lại Hà Nội (trung bình)","Chung cư","khoảng 60 tr/m²","ngang","Giá OP1 ngang mặt bằng chung dù đã đông dân.","Toàn Hà Nội"]],
  src:[["Batdongsan – bán căn hộ Vinhomes Ocean Park","https://batdongsan.com.vn/ban-can-ho-chung-cu-vinhomes-ocean-park-gia-lam"],["Batdongsan – cho thuê căn hộ Vinhomes Ocean Park","https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-vinhomes-ocean-park-gia-lam"]],
  q15:Object.assign({},OP1.q15||{}),
- u:{sale:863,rentN:299,units:{"Studio":{p:[1.4,2.25],r:[4.2,7.5],k:"ok"},"1PN":{p:[2.05,3],r:[5,7.5],k:"ok"},"2PN":{p:[2.5,4.95],r:[6,12],k:"ok"},"3PN":{p:[3.4,6.8],r:[7.5,19],k:"warn"}}}
+ u:{sale:863,rentN:209,units:{"Studio":{p:[1.4,2.25],r:[4.5,7.5],k:"ok"},"1PN":{p:[2.05,3],r:[5.5,7.5],k:"ok"},"2PN":{p:[2.5,4.95],r:[6,12.5],k:"ok"},"3PN":{p:[3.4,6.8],r:[8,19],k:"warn"}}}
 });
 
 if(DEEP){
@@ -127,75 +127,75 @@ window.DXT_PROFILE.op1c = {
  /* a = diện tích theo tin rao; g.cn = khoảng giá rao bán lại (tỷ); r = khoảng giá rao cho thuê (triệu/tháng), rn = số tin cho thuê; cut = số tin ghi cắt lỗ */
  towers: {
   S1: {name: "The Sapphire 1", per: 0, short: "11 tòa S1, bàn giao 2020",
-   info: "11 tòa S1.01–S1.12, phân khu bàn giao đầu tiên (2020), gần trường Vinschool và hồ Ngọc Trai; giá thấp nhất khu. Tin rao 12/2026: khoảng 79 tin bán, 24 tin cho thuê.",
+   info: "11 tòa S1.01–S1.12, phân khu bàn giao đầu tiên (2020), gần trường Vinschool và hồ Ngọc Trai; giá thấp nhất khu. Tin rao 12/2026: khoảng 79 tin bán, 25 tin cho thuê.",
    nice2: "2PN góc S1 hướng Đông Nam, view hồ, tầng trung",
    units: {
-    "Studio": U([27, 35], [1.44, 1.85], {k: "ok", r: [5.5, 6], rn: 13, note: "9 tin bán 1,44–1,85 tỷ (48–56 tr/m²); 13 tin cho thuê 5,5–6 triệu."}),
-    "1BR+": U([43, 48], [2.09, 2.3], {k: "ok", r: [6.5, 7], rn: 14, note: "24 tin bán 2,09–2,3 tỷ (48–53 tr/m²); 14 tin cho thuê 6,5–7 triệu."}),
-    "2BR": U([55, 60], [2.5, 2.85], {k: "warn", cut: 1, r: [7.5, 7.5], rn: 2, note: "18 tin bán 2,5–2,85 tỷ (45–52 tr/m²), 1 tin cắt lỗ; chỉ 2 tin cho thuê."}),
+    "Studio": U([27, 35], [1.44, 1.85], {k: "ok", r: [5.5, 6], rn: 7, note: "9 tin bán 1,44–1,85 tỷ (48–56 tr/m²); 7 tin cho thuê 5,5–6 triệu."}),
+    "1BR+": U([43, 48], [2.09, 2.3], {k: "ok", r: [6.5, 7], rn: 5, note: "24 tin bán 2,09–2,3 tỷ (48–53 tr/m²); 5 tin cho thuê 6,5–7 triệu."}),
+    "2BR": U([55, 60], [2.5, 2.85], {k: "warn", cut: 1, note: "18 tin bán 2,5–2,85 tỷ (45–52 tr/m²), 1 tin cắt lỗ; chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
     "2BR+": U([61, 70], [2.89, 3.65], {k: "ok", cut: 1, r: [8, 9.5], rn: 8, note: "18 tin bán 2,89–3,65 tỷ (45–53 tr/m²), 1 tin cắt lỗ; 8 tin cho thuê 8–9,5 triệu."}),
-    "3BR": U([75, 82], [3.7, 4.65], {k: "ok", r: [10, 10], rn: 2, note: "8 tin bán 3,7–4,65 tỷ (48–59 tr/m²); 2 tin cho thuê 10 triệu. Ít tin."})
+    "3BR": U([75, 82], [3.7, 4.65], {k: "ok", note: "8 tin bán 3,7–4,65 tỷ (48–59 tr/m²); chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026). Ít tin."})
    },
    faces: [["Mặt hồ Ngọc Trai", 86, "view hồ, thoáng"], ["Mặt trường học, nội khu", 76, "thoáng, ồn giờ đưa đón"], ["Mặt tòa đối diện", 64, "khoảng cách giữa các tòa S hẹp"]]},
   S2: {name: "The Sapphire 2", per: 0, short: "16 tòa S2, bàn giao 2020",
    info: "16 tòa S2.01–S2.19, phân khu lớn nhất, gần hồ trung tâm và biển hồ nước mặn. Tin rao 12/2026: khoảng 191 tin bán, 52 tin cho thuê; nhiều tin cắt lỗ nhất khu.",
    nice2: "2PN góc S2 mặt hồ, tầng trung",
    units: {
-    "Studio": U([27, 35], [1.4, 1.55], {k: "ok", cut: 1, r: [5.8, 6], rn: 5, note: "12 tin bán 1,4–1,55 tỷ (47–56 tr/m²), 1 tin cắt lỗ; 5 tin cho thuê 5,8–6 triệu."}),
+    "Studio": U([27, 35], [1.4, 1.55], {k: "ok", cut: 1, note: "12 tin bán 1,4–1,55 tỷ (47–56 tr/m²), 1 tin cắt lỗ; chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
     "1BR+": U([43, 48], [2, 2.29], {k: "warn", cut: 5, r: [6.5, 7], rn: 21, note: "58 tin bán 2–2,29 tỷ (48–53 tr/m²), 5 tin cắt lỗ; 21 tin cho thuê 6,5–7 triệu."}),
     "2BR": U([55, 60], [2.51, 2.99], {k: "warn", cut: 2, r: [7.5, 8], rn: 23, note: "41 tin bán 2,51–2,99 tỷ (45–54 tr/m²), 2 tin cắt lỗ; 23 tin cho thuê 7,5–8 triệu."}),
     "2BR+": U([61, 70], [3, 3.47], {k: "ok", cut: 3, r: [7, 8.5], rn: 12, note: "26 tin bán 3–3,47 tỷ (46–50 tr/m²), 3 tin cắt lỗ; 12 tin cho thuê 7–8,5 triệu."}),
-    "3BR": U([75, 82], [3.45, 3.8], {k: "ok", cut: 2, r: [10, 12], rn: 5, note: "20 tin bán 3,45–3,8 tỷ (45–50 tr/m²), 2 tin cắt lỗ; 5 tin cho thuê 10–12 triệu."})
+    "3BR": U([75, 82], [3.45, 3.8], {k: "ok", cut: 2, r: [10, 13.5], rn: 6, note: "20 tin bán 3,45–3,8 tỷ (45–50 tr/m²), 2 tin cắt lỗ; 6 tin cho thuê 10–13,5 triệu."})
    },
    faces: [["Mặt hồ trung tâm, biển hồ", 88, "view mặt nước lớn, giữ giá tốt"], ["Mặt nội khu, công viên", 76, "xanh, thoáng"], ["Mặt tòa đối diện", 64, "khoảng cách giữa các tòa S hẹp"]]},
   ZP: {name: "The Zenpark", per: 0, short: "phong cách Nhật, bàn giao 2021",
-   info: "Phân khu căn hộ phong cách Nhật Bản cạnh công viên Nhật, thuộc cụm The Ocean View, bàn giao từ 2021. Tin rao 12/2026: khoảng 65 tin bán, 24 tin cho thuê.",
+   info: "Phân khu căn hộ phong cách Nhật Bản cạnh công viên Nhật, thuộc cụm The Ocean View, bàn giao từ 2021. Tin rao 12/2026: khoảng 65 tin bán, 22 tin cho thuê.",
    nice2: "2PN+ góc mặt công viên Nhật",
    units: {
     "Studio": U([27, 33], [1.65, 2.2], {k: "ok", r: [6, 6.5], rn: 4, note: "6 tin bán 1,65–2,2 tỷ (57–81 tr/m²); 4 tin cho thuê 6–6,5 triệu."}),
     "1BR+": U([40, 47], [2.16, 2.8], {k: "ok", r: [7, 7.5], rn: 13, note: "21 tin bán 2,16–2,8 tỷ (52–61 tr/m²); 13 tin cho thuê 7–7,5 triệu."}),
-    "2BR+": U([63, 75], [3.78, 4.95], {k: "ok", cut: 1, r: [10, 11], rn: 17, note: "18 tin bán 3,78–4,95 tỷ (57–67 tr/m²), 1 tin cắt lỗ; 17 tin cho thuê 10–11 triệu."}),
-    "3BR": U([75, 85], [3.98, 6.3], {k: "ok", r: [13, 13], rn: 1, note: "6 tin bán 3,98–6,3 tỷ (52–84 tr/m²); 1 tin cho thuê 13 triệu. Ít tin."})
+    "2BR+": U([63, 75], [3.78, 4.95], {k: "ok", cut: 1, r: [10, 12.5], rn: 6, note: "18 tin bán 3,78–4,95 tỷ (57–67 tr/m²), 1 tin cắt lỗ; 6 tin cho thuê 10–12,5 triệu."}),
+    "3BR": U([75, 85], [3.98, 6.3], {k: "ok", note: "6 tin bán 3,98–6,3 tỷ (52–84 tr/m²); chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026). Ít tin."})
    },
    faces: [["Mặt công viên Nhật", 88, "xanh, yên tĩnh"], ["Mặt hồ", 86, "thoáng"], ["Mặt đường nội khu", 70, "tiện đi lại, ồn hơn"]]},
   PV: {name: "The Pavilion", per: 0, short: "4 tòa P1–P4, bàn giao 2021",
-   info: "4 tòa P1–P4 thuộc cụm The Ocean View, bàn giao từ 2021. Tin rao 12/2026: khoảng 54 tin bán, 21 tin cho thuê.",
+   info: "4 tòa P1–P4 thuộc cụm The Ocean View, bàn giao từ 2021. Tin rao 12/2026: khoảng 54 tin bán, 20 tin cho thuê.",
    nice2: "2PN+ góc tầng trung",
    units: {
-    "1BR+": U([43, 48], [2.45, 3], {k: "ok", r: [7.5, 7.5], rn: 3, note: "15 tin bán 2,45–3 tỷ (53–63 tr/m²); 3 tin cho thuê 7,5 triệu."}),
-    "2BR+": U([61, 70], [3.45, 4.15], {k: "ok", r: [9, 16], rn: 14, note: "22 tin bán 3,45–4,15 tỷ (54–62 tr/m²); 14 tin cho thuê 9–16 triệu (căn đủ nội thất giá cao)."}),
-    "3BR": U([75, 100], [4.2, 5.4], {k: "ok", note: "14 tin bán 4,2–5,4 tỷ (53–60 tr/m²). Tin cho thuê 3PN rất ít, giá lệch nhiều: chưa đủ để dùng."})
+    "1BR+": U([43, 48], [2.45, 3], {k: "ok", note: "15 tin bán 2,45–3 tỷ (53–63 tr/m²); chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
+    "2BR+": U([61, 70], [3.45, 4.15], {k: "ok", r: [9, 11], rn: 9, note: "22 tin bán 3,45–4,15 tỷ (54–62 tr/m²); 9 tin cho thuê 9–11 triệu (bỏ tin trùng 16 triệu)."}),
+    "3BR": U([75, 100], [4.2, 5.4], {k: "ok", r: [12, 12], rn: 3, note: "14 tin bán 4,2–5,4 tỷ (53–60 tr/m²). 3 tin cho thuê 12 triệu (bỏ 1 tin 26 triệu lệch hẳn)."})
    },
    faces: [["Mặt hồ, công viên", 84, "thoáng"], ["Mặt nội khu", 74, "yên tĩnh"], ["Mặt đường lớn", 66, "ồn, bụi"]]},
   ZR: {name: "The Zurich", per: 0, short: "3 tòa ZR1–ZR3, cụm Metropolitan",
    info: "3 tòa ZR1–ZR3 thuộc cụm The Metropolitan, bàn giao sau cùng (mốc từng tòa cần xác nhận). Đơn giá rao cao nhất khu. Tin rao 12/2026: khoảng 28 tin bán, 20 tin cho thuê.",
    nice2: "2PN+ góc tầng trung trở lên",
    units: {
-    "Studio": U([27, 33], [1.65, 2], {k: "ok", r: [4.5, 7.5], rn: 8, note: "7 tin bán 1,65–2 tỷ (59–66 tr/m²); 8 tin cho thuê 4,5–7,5 triệu."}),
-    "1BR+": U([43, 48], [2.2, 2.58], {k: "ok", cut: 1, r: [6, 7.5], rn: 7, note: "3 tin bán 2,2–2,58 tỷ (45–63 tr/m²), 1 tin cắt lỗ (tòa ZR1 49 m² 2,2 tỷ), ít tin; 7 tin cho thuê 6–7,5 triệu."}),
-    "2BR+": U([61, 72], [3.68, 4.5], {k: "ok", cut: 1, r: [9, 9.5], rn: 2, note: "14 tin bán 3,68–4,5 tỷ (56–65 tr/m²), 1 tin cắt lỗ; 2 tin cho thuê 9–9,5 triệu."}),
-    "3BR": U([80, 90], [5.6, 6.9], {k: "ok", cut: 1, r: [15, 17], rn: 5, note: "4 tin bán 5,6–6,9 tỷ (64–78 tr/m²), 1 tin cắt lỗ; 5 tin cho thuê 15–17 triệu."})
+    "Studio": U([27, 33], [1.65, 2], {k: "ok", r: [6.5, 7.5], rn: 5, note: "7 tin bán 1,65–2 tỷ (59–66 tr/m²); 5 tin cho thuê 6,5–7,5 triệu."}),
+    "1BR+": U([43, 48], [2.2, 2.58], {k: "ok", cut: 1, r: [6, 7.5], rn: 4, note: "3 tin bán 2,2–2,58 tỷ (45–63 tr/m²), 1 tin cắt lỗ (tòa ZR1 49 m² 2,2 tỷ), ít tin; 4 tin cho thuê 6–7,5 triệu."}),
+    "2BR+": U([61, 72], [3.68, 4.5], {k: "ok", cut: 1, r: [9, 10], rn: 3, note: "14 tin bán 3,68–4,5 tỷ (56–65 tr/m²), 1 tin cắt lỗ; 3 tin cho thuê 9–10 triệu."}),
+    "3BR": U([80, 90], [5.6, 6.9], {k: "ok", cut: 1, r: [14, 19], rn: 4, note: "4 tin bán 5,6–6,9 tỷ (64–78 tr/m²), 1 tin cắt lỗ; 4 tin cho thuê 14–19 triệu."})
    },
    faces: [["Mặt công viên, Grand World", 84, "nhộn nhịp, view đẹp"], ["Mặt nội khu", 74, "yên tĩnh"], ["Mặt đường lớn", 66, "ồn, bụi"]]},
   BE: {name: "The Beverly", per: 0, short: "4 tòa BE1–BE4, cụm Metropolitan",
-   info: "4 tòa BE1–BE4 thuộc cụm The Metropolitan, cạnh khu Grand World. Tin rao 12/2026: khoảng 54 tin bán, 34 tin cho thuê; 2PN+ có nhiều tin cắt lỗ (có tin ghi lỗ hơn 300 triệu).",
+   info: "4 tòa BE1–BE4 thuộc cụm The Metropolitan, cạnh khu Grand World. Tin rao 12/2026: khoảng 54 tin bán, 25 tin cho thuê; 2PN+ có nhiều tin cắt lỗ (có tin ghi lỗ hơn 300 triệu).",
    nice2: "2PN+ góc view công viên Grand World, tầng trung",
    units: {
-    "Studio": U([27, 33], [1.56, 1.9], {k: "warn", cut: 0, r: [5, 5.5], rn: 7, note: "4 tin bán 1,56–1,9 tỷ (52–66 tr/m²); 7 tin cho thuê 5–5,5 triệu."}),
+    "Studio": U([27, 33], [1.56, 1.9], {k: "warn", cut: 0, r: [4.5, 7], rn: 4, note: "4 tin bán 1,56–1,9 tỷ (52–66 tr/m²); 4 tin cho thuê 4,5–7 triệu."}),
     "1BR+": U([43, 48], [2.3, 2.95], {k: "ok", cut: 1, r: [5.5, 7], rn: 7, note: "11 tin bán 2,3–2,95 tỷ (53–61 tr/m²), 1 tin cắt lỗ; 7 tin cho thuê 5,5–7 triệu."}),
     "2BR+": U([61, 70], [3.35, 3.8], {k: "warn", cut: 5, r: [7, 12], rn: 19, note: "25 tin bán 3,35–3,8 tỷ (52–60 tr/m²), 5 tin cắt lỗ; 19 tin cho thuê 7–12 triệu."}),
-    "3BR": U([75, 90], [4.45, 5.8], {k: "ok", cut: 0, r: [9, 19], rn: 17, note: "7 tin bán 4,45–5,8 tỷ (56–66 tr/m²); 17 tin cho thuê 9–19 triệu (căn đủ nội thất giá cao)."})
+    "3BR": U([75, 90], [4.45, 5.8], {k: "ok", cut: 0, note: "7 tin bán 4,45–5,8 tỷ (56–66 tr/m²); chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."})
    },
    faces: [["Mặt công viên, Grand World", 84, "nhộn nhịp, view đẹp"], ["Mặt nội khu", 74, "yên tĩnh"], ["Mặt đường lớn", 66, "ồn, bụi"]]},
   LD: {name: "The London", per: 0, short: "3 tòa LD1–LD3, cụm Metropolitan",
-   info: "3 tòa LD1–LD3 thuộc cụm The Metropolitan. Tin rao 12/2026: khoảng 75 tin bán, 46 tin cho thuê; có tin cắt lỗ ở mọi dòng.",
+   info: "3 tòa LD1–LD3 thuộc cụm The Metropolitan. Tin rao 12/2026: khoảng 75 tin bán, 45 tin cho thuê; có tin cắt lỗ ở mọi dòng.",
    nice2: "2PN+ góc tầng trung",
    units: {
-    "Studio": U([27, 33], [1.69, 1.89], {k: "warn", cut: 2, r: [4.2, 6], rn: 15, note: "15 tin bán 1,69–1,89 tỷ (63–67 tr/m²), 2 tin cắt lỗ; 15 tin cho thuê 4,2–6 triệu."}),
+    "Studio": U([27, 33], [1.69, 1.89], {k: "warn", cut: 2, r: [4.5, 6], rn: 7, note: "15 tin bán 1,69–1,89 tỷ (63–67 tr/m²), 2 tin cắt lỗ; 7 tin cho thuê 4,5–6 triệu."}),
     "1BR+": U([43, 48], [2.45, 2.8], {k: "ok", cut: 1, r: [5, 7.5], rn: 17, note: "20 tin bán 2,45–2,8 tỷ (57–61 tr/m²), 1 tin cắt lỗ; 17 tin cho thuê 5–7,5 triệu."}),
-    "2BR": U([55, 60], [3.05, 3.65], {k: "warn", cut: 0, r: [7, 7], rn: 1, note: "6 tin bán 3,05–3,65 tỷ (54–67 tr/m²); 1 tin cho thuê 7 triệu."}),
-    "2BR+": U([61, 72], [3.35, 3.7], {k: "warn", cut: 5, r: [6, 10.5], rn: 24, note: "14 tin bán 3,35–3,7 tỷ (50–58 tr/m²), 5 tin cắt lỗ; 24 tin cho thuê 6–10,5 triệu."}),
-    "3BR": U([75, 95], [4.4, 5.3], {k: "ok", cut: 3, r: [7.5, 11], rn: 8, note: "13 tin bán 4,4–5,3 tỷ (52–59 tr/m²), 3 tin cắt lỗ; 8 tin cho thuê 7,5–11 triệu."})
+    "2BR": U([55, 60], [3.05, 3.65], {k: "warn", cut: 0, note: "6 tin bán 3,05–3,65 tỷ (54–67 tr/m²); chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
+    "2BR+": U([61, 72], [3.35, 3.7], {k: "warn", cut: 5, r: [6, 10], rn: 13, note: "14 tin bán 3,35–3,7 tỷ (50–58 tr/m²), 5 tin cắt lỗ; 13 tin cho thuê 6–10 triệu."}),
+    "3BR": U([75, 95], [4.4, 5.3], {k: "ok", cut: 3, r: [8, 13], rn: 3, note: "13 tin bán 4,4–5,3 tỷ (52–59 tr/m²), 3 tin cắt lỗ; 3 tin cho thuê 8–13 triệu."})
    },
    faces: [["Mặt công viên", 82, "xanh, thoáng"], ["Mặt nội khu", 74, "yên tĩnh"], ["Mặt đường lớn", 66, "ồn, bụi"]]},
   PR: {name: "The Paris", per: 0, short: "5 tòa PR, cụm Metropolitan",
@@ -215,9 +215,9 @@ window.DXT_PROFILE.op1c = {
    nice2: "2PN+ góc tầng trung",
    units: {
     "Studio": U([27, 30], [1.6, 1.85], {k: "warn", cut: 6, note: "20 tin bán 1,6–1,85 tỷ (57–67 tr/m²), 6 tin cắt lỗ. Chưa có tin cho thuê Studio Paris."}),
-    "1BR+": U([43, 48], [2.25, 2.68], {k: "warn", cut: 1, r: [5, 5.8], rn: 5, note: "10 tin bán 2,25–2,68 tỷ (52–55 tr/m²), 1 tin cắt lỗ; 5 tin cho thuê 5–5,8 triệu."}),
+    "1BR+": U([43, 48], [2.25, 2.68], {k: "warn", cut: 1, note: "10 tin bán 2,25–2,68 tỷ (52–55 tr/m²), 1 tin cắt lỗ; chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
     "2BR": U([55, 60], [2.65, 3.5], {k: "warn", cut: 1, note: "9 tin bán 2,65–3,5 tỷ (49–58 tr/m²), 1 tin cắt lỗ. Chưa có tin cho thuê 2PN Paris."}),
-    "2BR+": U([61, 72], [3.2, 4.1], {k: "warn", cut: 7, r: [6, 10], rn: 3, note: "16 tin bán 3,2–4,1 tỷ (51–60 tr/m²), 7 tin cắt lỗ; 3 tin cho thuê 6–10 triệu."}),
+    "2BR+": U([61, 72], [3.2, 4.1], {k: "warn", cut: 7, note: "16 tin bán 3,2–4,1 tỷ (51–60 tr/m²), 7 tin cắt lỗ; chưa đủ tin cho thuê (dưới 3 tin, xem 28/12/2026)."}),
     "3BR": U([75, 95], [4.1, 7.1], {k: "ok", cut: 1, note: "13 tin bán 4,1–7,1 tỷ (53–64 tr/m²), 1 tin cắt lỗ. Chưa có tin cho thuê 3PN Paris."})
    },
    faces: [["Mặt công viên", 82, "xanh, thoáng"], ["Mặt nội khu", 74, "yên tĩnh"], ["Mặt đường lớn", 66, "ồn, bụi"]]}
@@ -283,10 +283,10 @@ window.DXT_PROFILE.op1c = {
  giugia: [68, "Đông dân, thanh khoản tốt nên giữ giá ổn; nhưng nguồn cung lớn và nhiều tin cắt lỗ dòng nhỏ: khó tăng nhanh."],
  buy: [
   ["ok", "Studio, 1BR+ ở Sapphire 1 khoảng 1,44–2,3 tỷ: điểm vào thấp, nhiều tin cho thuê (5,5–7 triệu)."],
-  ["ok", "2BR+ ở Zenpark khoảng 3,78–4,95 tỷ: 17 tin cho thuê 10–11 triệu, ở thực tốt."],
-  ["ok", "3BR ở Zurich khoảng 5,6–6,9 tỷ: căn lớn, giá thuê 15–17 triệu."],
+  ["ok", "2BR+ ở Zenpark khoảng 3,78–4,95 tỷ: 6 tin cho thuê 10–12,5 triệu, ở thực tốt."],
+  ["ok", "3BR ở Zurich khoảng 5,6–6,9 tỷ: căn lớn, giá thuê 14–19 triệu."],
   ["warn", "2BR thường: nhiều căn, có tin cắt lỗ; chỉ chọn căn góc, view đẹp và trả giá."],
-  ["warn", "Studio The Paris: 6/20 tin cắt lỗ, chưa có tin cho thuê."]
+  ["warn", "Studio The Paris: 6/20 tin cắt lỗ, chưa đủ tin cho thuê."]
  ],
  risk: [
   "Mua lại: kiểm tra sổ hoặc HĐMB của bên bán, khoản vay đang có, phí quản lý còn nợ.",

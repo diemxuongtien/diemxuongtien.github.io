@@ -187,15 +187,14 @@ window.DXT_PROFILE.mls = {
  vonNote: "Mua chuyển nhượng: không có chính sách vay của CĐT cho người mua lại; ngân hàng thường cho vay tới khoảng 70%, thế chấp HĐMB nhận chuyển nhượng.",
  tang: [64, "Nhìn 3–5 năm tới. (1) Mua dưới giá HĐMB khoảng 8–17%: nếu giá hồi về giá gốc khi đã bàn giao, có cư dân thì có biên. (2) Hạ tầng: cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027). (3) Rủi ro: nhiều chủ cùng bán, giá chưa ổn định ngắn hạn.",
   [["Giá rao so với HĐMB", "thấp hơn khoảng 8–17%"], ["Cầu Ngọc Hồi", "mục tiêu 7/2027"], ["Bàn giao L1", "dự kiến cuối 2026 (tin rao)"]]],
- rent: {"Studio": [7, 8], "1BR+": [7.5, 9.5], "2BR": [10, 13], "2BR+": [11, 14], "3BR": [15, 22]},
+ rent: {"1BR+": [7.5, 9], "2BR": [10, 13], "2BR+": [10, 12], "3BR": [15, 18]},
  rentRef: {
-  "Studio": "chưa có tin cho thuê Lakeside; giá rao thuê Studio Masteri Waterfront cùng khu 12/2026",
-  "1BR+": "chưa có tin cho thuê Lakeside; giá rao thuê 1PN+ Masteri Waterfront cùng khu 12/2026",
-  "2BR": "chưa có tin cho thuê Lakeside; giá rao thuê 2PN Masteri Waterfront cùng khu 12/2026",
-  "2BR+": "chưa có tin cho thuê Lakeside; giá rao thuê 2PN, 2PN+ Masteri Waterfront cùng khu 12/2026",
-  "3BR": "chưa có tin cho thuê Lakeside; giá rao thuê 3PN Masteri Waterfront cùng khu 12/2026"
+  "1BR+": "chưa đủ tin cho thuê Lakeside; giá rao thuê 1PN+ Masteri Waterfront cùng khu (10 tin, căn 43–48 m², phần lớn 7,8–9 triệu, Batdongsan 28/12/2026)",
+  "2BR": "chưa đủ tin cho thuê Lakeside; giá rao thuê 2PN Masteri Waterfront cùng khu (6 tin, căn 55–62 m², Batdongsan 28/12/2026)",
+  "2BR+": "chưa đủ tin cho thuê Lakeside; giá rao thuê 2PN+ Masteri Waterfront cùng khu (8 tin, căn 63–65 m², Batdongsan 28/12/2026)",
+  "3BR": "chưa đủ tin cho thuê Lakeside; giá rao thuê 3PN Masteri Waterfront cùng khu (5 tin, căn 75–80 m², Batdongsan 28/12/2026)"
  },
- rentNote: "giá rao cho thuê đúng loại căn ở Masteri Waterfront cùng khu (Lakeside chưa bàn giao, chưa có tin cho thuê)",
+ rentNote: "giá rao cho thuê đúng loại căn ở Masteri Waterfront cùng khu (Lakeside chưa bàn giao, mới có 1 tin cho thuê)",
  rr: [78, "Đánh giá tại thời điểm nhận nhà (L1 dự kiến cuối 2026, L2, L3 chưa có mốc). Tiến độ và chất lượng: Masterise đã bàn giao Waterfront bên cạnh nên rủi ro thấp. Rủi ro chính: giấy tờ của bên bán (HĐMB, số tiền đã đóng, khoản vay), mốc bàn giao L2, L3 chưa rõ."],
  rrRate: "Khoản vay ngân hàng tự thu xếp: lãi ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu (thị trường 12/2026), sau đó thả nổi khoảng 13–16%/năm.",
  giugia: [70, "Thương hiệu Masteri, căn mới trong Ocean Park 1 đã đông dân. Nhưng 12/2026 gần một nửa tin rao bán dưới giá HĐMB: giá ngắn hạn chưa giữ được, chỉ nên kỳ vọng giữ giá dài hạn sau bàn giao."],

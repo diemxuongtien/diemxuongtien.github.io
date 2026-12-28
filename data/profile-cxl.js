@@ -189,8 +189,8 @@ window.DXT_PROFILE.cxl = {
   "Studio": "khảo sát 12/2026: quanh khu không có studio hạng sang khoảng 28 m² cho thuê để so; studio, căn mini 25–45 m² khu Thanh Xuân rao khoảng 4,5–8,5 triệu (Nhà Tốt, Muaban), studio 45 m² Lancaster Luminaire (Đường Láng) khoảng 13–15 triệu. Lấy khoảng giữa cho hàng mới hạng sang, độ tin cậy thấp",
   "1BR": "khảo sát 12/2026, căn 1 phòng ngủ: Royal City 1PN khoảng 55 m² rao khoảng 13,5–16 triệu (tổng hợp Batdongsan T11/2026 khoảng 15–18 triệu); Lancaster Luminaire 1PN 50 m² khoảng 13–15 triệu",
   "1BR+": "khảo sát 12/2026, căn 1 ngủ + 1 đa năng chưa có nhiều tin riêng nên so với căn cùng diện tích 67–86 m²: Imperia Garden 2PN 67–86 m² rao khoảng 14–17 triệu; Royal City 1PN đủ đồ khoảng 15–18 triệu",
-  "2BR": "khảo sát 12/2026, căn 2 phòng ngủ: Imperia Garden 2PN rao khoảng 14–17 triệu (Homedy, Alonhadat T10–11/2026); Royal City 2PN khoảng 16–19 triệu (Batdongsan T12/2026); The Matrix One (Mễ Trì) 2PN 87–90 m² khoảng 22–25 triệu. HSG là hàng mới hạng sang nên lấy nửa trên",
-  "2BR+": "khảo sát 12/2026, căn 2 ngủ lớn 100–124 m²: Royal City 2PN 109 m² khoảng 17–22 triệu, 124 m² đủ đồ khoảng 19 triệu (Batdongsan T12/2026); D'Capitale 2PN khoảng 17–23 triệu",
+  "2BR": "khảo sát 12/2026, căn 2 phòng ngủ: Imperia Garden 2PN rao khoảng 14–17 triệu (Homedy, Alonhadat T10–11/2026); Royal City 2PN khoảng 16–19 triệu (Batdongsan T12/2026); D'Capitale 2PN khoảng 15–20 triệu (26 tin), The Matrix One (Mễ Trì) 2PN 80–90 m² khoảng 17–22 triệu (21 tin, Batdongsan 28/12/2026). HSG là hàng mới hạng sang nên lấy nửa trên",
+  "2BR+": "khảo sát 12/2026, căn 2 ngủ lớn 100–124 m²: Royal City 2PN 109 m² khoảng 17–22 triệu, 124 m² đủ đồ khoảng 19 triệu (Batdongsan T12/2026); D'Capitale 2PN khoảng 15–20 triệu (Batdongsan 28/12/2026)",
   "3BR+": "khảo sát 12/2026, căn 3 phòng ngủ: Royal City 3PN 136–145 m² rao khoảng 19–24 triệu (tổng hợp khoảng 20–29 triệu); Imperia Garden 3PN 85–122 m² khoảng 18–21,5 triệu (Homedy, Thuecanho123)"
  },
  rentNote: "giá rao cho thuê đúng loại căn ở dự án cùng phân khúc quanh khu (Royal City, Imperia Garden, D'Capitale, Lancaster Luminaire, The Matrix One), khảo sát 12/2026",
