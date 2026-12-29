@@ -1,9 +1,9 @@
-/* Hồ sơ riêng Lumière Orient Pearl (id "lop", Vinhomes Ocean Park 1), cập nhật 28/12/2026.
+/* Hồ sơ riêng Lumière Orient Pearl (id "lop", Vinhomes Ocean Park 1), cập nhật 29/12/2026.
    Tên trước khi mở bán: Lumière Bayfront (phân khu The Bayfront, cụm The Ocean View cạnh Zenpark, Pavilion). CĐT Masterise Homes.
    - Quy mô: trang Masterise phân phối (masterisehomesland.vn, masteriseland.vn): đất khoảng 3,66 ha, mật độ khoảng 18,7%, 2 hầm thông nhau.
      4 tòa 30 tầng; đợt đang bán là The Palma gồm tòa Palma 1, Palma 2; phân khu còn lại (1 tòa căn hộ, 1 tòa thương mại) chưa ra mắt; tòa tiện ích Royal Sail.
      Khoảng 1.600 căn (nguồn khác ghi tới 2.570). Khởi công 2025, dự kiến bàn giao quý 3/2027 (mọi nguồn).
-   - Giá: tin rao Batdongsan (xem 28/12/2026, 19 tin bán không trùng, gồm chuyển nhượng HĐMB và vài tin ghi mua trực tiếp CĐT).
+   - Giá: tin rao Batdongsan (xem 29/12/2026, 19 tin bán không trùng, gồm chuyển nhượng HĐMB và vài tin ghi mua trực tiếp CĐT).
      Bảng giá CĐT tham khảo (trang phân phối, 27/10/2025): studio 3–3,9 tỷ, 1PN 4–4,9, 1PN+ 4,3–5,8, 2PN 5,7–7,2, 2PN+ 6,5–7,9, 3PN 8,7–11,2, 3PN thang máy riêng 10,4–12,3 (90–125 tr/m²).
      Tin rao 12/2026 thấp hơn bảng giá CĐT, khoảng 7/18 tin ghi cắt lỗ, giảm giá 350 triệu – 1,1 tỷ.
      Chia theo tòa: chỉ 3/18 tin ghi rõ tòa (đều Palma 1), chưa đủ để tách giá Palma 1 và Palma 2: 2 tòa dùng chung khoảng giá cả dự án.
@@ -51,7 +51,7 @@ const U = () => ({
  "1BR": {a: [39.3, 41.4], k: "warn", t: "1PN", g: {cn: [4.18, 4.87]}, cut: 1, note: "Tin rao 12/2026: 41 m² tòa Palma 1 view biển hồ 4,18 tỷ (ghi cắt lỗ 350 triệu), 40,1 m² 4,87 tỷ. Bảng giá CĐT 10/2025: 4–4,9 tỷ."},
  "1BR+": {a: [45.6, 47.2], k: "warn", t: "1PN+", g: {cn: [3.92, 4.95]}, cut: 1, note: "Tin rao 12/2026: 46,2 m² view nội khu 3,92 tỷ (ghi giảm 1,1 tỷ), 47 m² tầng 1x 4 tỷ (ghi chủ nhà tặng 1 tỷ), 47 m² tòa Palma 1 view biệt thự đảo 4,95 tỷ (tặng chủ mới 600 triệu). Bảng giá CĐT 10/2025: 4,3–5,8 tỷ."},
  "2BR": {a: [58.8, 63.8], k: "ok", t: "2PN", g: {cn: [4.88, 5.44]}, cut: 1, note: "Tin rao 12/2026: 59,1 m² 4,88 tỷ, 59,8 m² 5,44 tỷ (đóng theo tiến độ); thêm 3 tin 59 m² giá thỏa thuận, view công viên Foresta, 1 tin ghi cắt lỗ 350 triệu. Bảng giá CĐT 10/2025: 5,7–7,2 tỷ."},
- "2BR+": {a: [63.5, 70], k: "ok", t: "2PN+", g: {cn: [6.45, 6.45]}, cut: 1, note: "Tin rao 12/2026: 64,8 m² tầng trung view nội khu 6,45 tỷ (ghi mua trực tiếp CĐT); 70 m² tầng 8 giá thỏa thuận, ghi giảm 1 tỷ. Mới 1 tin có giá. Bảng giá CĐT 10/2025: 6,5–7,9 tỷ."},
+ "2BR+": {a: [63.5, 70], k: "ok", t: "2PN+", g: {cn: [6.45, 6.45]}, cut: 1, note: "Tin rao 12/2026: 64,8 m² tầng trung view nội khu 6,45 tỷ (ghi mua trực tiếp CĐT); 70 m² tầng 8 giá thỏa thuận, ghi giảm 1,4 tỷ (hôm trước ghi 1 tỷ). Mới 1 tin có giá. Bảng giá CĐT 10/2025: 6,5–7,9 tỷ."},
  "3BR": {a: [78.5, 89.2], k: "ok", t: "3PN", g: {cn: [8.87, 8.87]}, note: "Tin rao 12/2026: 86,6 m² 3PN 2WC 8,87 tỷ. Mới 1 tin có giá. Bảng giá CĐT 10/2025: 8,7–11,2 tỷ."},
  "3BR+": {a: [92.5, 103], k: "ok", t: "3PN thang máy riêng", g: {cn: [8.7, 9.9]}, note: "Tin rao 12/2026: 93,2 m² view biệt thự biển hồ 8,7 tỷ; 102 m² view hồ Ngọc Trai 9,9 tỷ; 103 m² tòa Palma 1 9,2 tỷ (chính chủ). Bảng giá CĐT 10/2025: 10,4–12,3 tỷ."},
  "Duplex": {a: [171, 186.1], k: "warn", t: "Duplex", kh: [84, "Duplex rất ít căn; bảng giá CĐT ghi đang cập nhật, chưa có tin rao có giá.", "0 tin rao 12/2026"], note: "Chưa có tin chuyển nhượng duplex; CĐT chưa công bố giá."},
@@ -67,7 +67,7 @@ const FACES = [
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.lop = {
  kinds: ["hi"],
- updated: "28/12/2026",
+ updated: "29/12/2026",
  short: "LOP",
  devWord: "của Masterise Homes",
  handed: false,
@@ -229,7 +229,7 @@ window.DXT_PROFILE.lop = {
   ["Masterise phân phối – bảng giá Lumière Orient Pearl (27/10/2025)", "https://masterisehomesland.vn/tin-tuc/bang-gia-lumiere-orient-pearl/"],
   ["Masteriseland – Lumière Orient Pearl", "https://masteriseland.vn/lumiere-orient-pearl/"],
   ["Batdongsan – dự án Vinhomes Ocean Park Gia Lâm (phân khu The Bayfront)", "https://batdongsan.com.vn/du-an-can-ho-chung-cu-gia-lam/vinhomes-ocean-park-gia-lam-pj2766"],
-  ["Batdongsan – bán căn hộ Lumière Orient Pearl (xem 28/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-orient-pearl"]
+  ["Batdongsan – bán căn hộ Lumière Orient Pearl (xem 29/12/2026)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-lumiere-orient-pearl"]
  ]
 };
 })();
