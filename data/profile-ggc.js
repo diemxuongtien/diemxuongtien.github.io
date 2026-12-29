@@ -288,7 +288,7 @@ build({id: "cos", name: "The Cosmopolitan", short: "COS", short0: "Cosmopolitan"
  pick: "Đẹp nhất là căn góc hướng Đông Nam view Trung tâm Triển lãm, cầu Tứ Liên; tránh căn tầng thấp nhìn khu thấp tầng.",
  src: [SRC_GG, ["Batdongsan – bán căn hộ Imperia Signature Cổ Loa (tin MIK)", "https://batdongsan.com.vn/ban-can-ho-chung-cu-imperia-signature-co-loa"], SRC_EW, ["Trang môi giới – các dự án căn hộ Vinhomes Global Gate", "https://duanvinhomecoloa.com/"]],
  s: S([56,"Ít tin, khoảng 80–92 tr/m².",[["Giá rao 12/2026","khoảng 80–92 tr/m²"]]],[46,"Khoảng 11 tòa căn hộ trong khu.",[["Tin rao bán","khoảng 4 tin có giá"]]],[44,"Ít tin, bàn giao 2028.",[["Bàn giao","dự kiến quý 1/2028"]]],[56,"Hạ tầng phía Bắc đang làm.",[["Cầu Tứ Liên","đang thi công"]]],[58,"2PN góc tổng tiền vừa.",[["2PN","khoảng 5,8–7 tỷ"]]],[70,"Chuyển nhượng HĐMB, bàn giao 2028.",[["Hình thức","chuyển nhượng HĐMB"]]],[32,"Chưa có tiền thuê tới 2028.",[["Lãi vay thả nổi","khoảng 13–16%/năm"]]]),
- big: "CÂN NHẮC: rất ít tin rao để so giá, bàn giao quý 1/2028, các tin đều cắt lỗ.",
+ big: "CÂN NHẮC: 2PN góc 72–76 m² khoảng 5,8–7 tỷ, trả giá được vì các tin đều ghi cắt lỗ; rất ít tin rao để so giá.",
  text: "Dự án căn hộ của MIK Group trong Vinhomes Global Gate (phân khu Cát Tường), 3 tòa M1 Mayfair, M2 Monaco, M3 Madison, dự kiến bàn giao quý 1/2028. Tin rao 12/2026 rất ít.",
  fit: fit("Phải giữ qua 2028; ít tin để biết giá thật.", "Chỉ có tiền thuê từ 2028; chưa có tin cho thuê thật.", "Hợp nếu chờ được tới 2028 và muốn gần Vincom, trường học theo quy hoạch.", "Giữ giá dài hạn kém hơn dự án Masterise cùng khu."),
  pbuy: [["ok","2PN góc cắt lỗ."],["warn","Ít tin để so."]],
