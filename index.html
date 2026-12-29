@@ -190,10 +190,9 @@ details.more p{margin:6px 0 0}
 details.more .st{display:inline-block;font-size:12px;border-radius:5px;padding:0 6px;margin-right:4px;background:color-mix(in srgb,var(--brown) 12%,transparent)}
 details.more .st.b{background:color-mix(in srgb,var(--ok) 18%,transparent)}
 details.more .st.p{background:color-mix(in srgb,var(--warn) 18%,transparent)}
-/* khóa kết quả: xem trước bị làm mờ, form nằm ngay bên dưới */
-.locked .preview{max-height:300px;overflow:hidden;position:relative}
-.locked .preview>*{filter:blur(6px);user-select:none;pointer-events:none}
-.locked .preview::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--card))}
+/* khóa kết quả: chưa điền form thì không in điểm ra trang (không làm mờ điểm thật), form nằm ngay bên dưới */
+.locked .dialrow{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:16px;margin-bottom:10px}
+.locked .dial{width:96px;height:96px}
 .asked .preview{display:none}.asked .gate{border-top:0;margin-top:0;padding-top:0}
 .gate{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
 form .f{display:grid;gap:4px;margin-bottom:12px}
@@ -1480,7 +1479,13 @@ function rentOff(){
     xs.forEach(n=>{ const e=n.parentElement; const t=n.nodeValue, h=e&&e.id==="cbig"?(t.match(/^[^:]*:\s*/)||[""])[0]:""; /* câu kết luận: giữ nguyên nhãn và dòng căn */ n.nodeValue=h?h+(noRent(t.slice(h.length)).trim()||"xem lý do ở từng tiêu chí bên dưới."):noRent(t); const b=e&&e.closest("li,p"); if(b&&!b.id&&!b.querySelector("[id]")&&(!b.textContent.trim()||(b.querySelector("b,.pill")&&b.textContent.trim()===[...b.querySelectorAll("b,.pill")].map(x=>x.textContent).join("").trim()&&!n.nodeValue.trim()))) b.remove(); }); }
 }
 
+/* thẻ khi chưa mở: vòng xám và dấu "?", không có điểm, màu điểm hay kết luận */
+function lockCard(){
+  $("dialrow").innerHTML=`<svg class="dial" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="color-mix(in srgb,currentColor 22%,transparent)" stroke-width="12"/><text x="75" y="93" text-anchor="middle" font-size="54" font-weight="800" fill="currentColor">?</text></svg><div><b>${chosen?"🔒 Điểm đang khóa":"Chưa chọn dự án"}</b><p class="small" style="margin:4px 0 0">${chosen?"Điền thông tin bên dưới để xem điểm, kết luận và lý do chấm.":"Chọn dự án trước, rồi điền thông tin để xem điểm."}</p></div>`;
+  $("rows").innerHTML="";
+}
 function renderCard(p){
+  if($("card").classList.contains("locked")) return lockCard();
   const t=total(p);
   const sel=selection();
   const nsrc=(p.src||[]).length+(DATA.marketSrc||[]).length;
@@ -1931,7 +1936,7 @@ function startOver(){
   contact=null; relock();
   document.querySelectorAll('#lform input[type=checkbox],#lform input[type=radio]').forEach(i=>{ if(i.id!=="ok") i.checked=false; i.disabled=false; });
   activeTower=""; phSel=""; activeUnit=""; vtSel={dir:"",pos:"",view:""}; buildQ1(null);
-  renderCard(P.find(x=>x.id==="cxl")||P[0]); needPick();
+  needPick(); renderCard(P.find(x=>x.id==="cxl")||P[0]);
   $("q").value=""; window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("q").focus(),400);
 }
 
