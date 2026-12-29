@@ -193,6 +193,20 @@ details.more .st.p{background:color-mix(in srgb,var(--warn) 18%,transparent)}
 /* khóa kết quả: chưa điền form thì không in điểm ra trang (không làm mờ điểm thật), form nằm ngay bên dưới */
 .locked .dialrow{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:16px;margin-bottom:10px}
 .locked .dial{width:96px;height:96px}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.goals button{font:inherit;font-weight:700;padding:12px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;line-height:1.25}
+.goals button:hover{border-color:var(--brown)}
+.goals button.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.goals.bar4{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.goals.bar4 button{font-size:14px;padding:6px 12px;border-radius:999px}
+#gatebox .gate{border-top:0;margin-top:0;padding-top:0}
+.ovg{margin-top:20px}.ovg>h4{margin:0 0 2px;font-size:18px;display:flex;justify-content:space-between;gap:10px}
+.ovk{display:grid;gap:10px;margin-top:8px}
+.ovk>div{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.ovk .sc{font-size:26px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.ovk p{margin:2px 0 0;font-size:14px}
+.ovcta{margin-top:20px;border:1.5px solid var(--brown);border-radius:12px;padding:16px;background:var(--card)}
+.ovcta h4{margin:0 0 6px;font-size:18px}
+@media(max-width:600px){.ovk>div{grid-template-columns:44px minmax(0,1fr)}.ovk>div>.btn{grid-column:1/-1}}
 .asked .preview{display:none}.asked .gate{border-top:0;margin-top:0;padding-top:0}
 .gate{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
 form .f{display:grid;gap:4px;margin-bottom:12px}
@@ -342,9 +356,9 @@ details.crit .cb .full{grid-column:1/-1}
   <div class="intro">
    <h1>Dự án này có đáng xuống tiền? Chấm điểm trên thang 100</h1>
    <ul class="lead pts">
-    <li>Nhập tên dự án, nhận phiếu chấm theo đúng mục đích: ở, đầu tư hay tích lũy.</li>
-    <li>Điểm 0–100 cho giá vốn, khan hiếm, thanh khoản, tăng giá, dòng căn, pháp lý, chủ đầu tư, dòng tiền.</li>
-    <li>Mỗi điểm kèm lý do và con số; cuối cùng là kết luận nên mua hay cân nhắc.</li>
+    <li>Chọn dự án, điền tên, liên hệ và mục đích là có đánh giá tổng quan ngay.</li>
+    <li>Tổng quan: vị trí, hạ tầng, tiện ích, pháp lý, chủ đầu tư, rủi ro của cả dự án hoặc cả khu.</li>
+    <li>Chi tiết: chấm đúng loại căn, tính theo số tiền của bạn, kết luận nên mua hay cân nhắc.</li>
    </ul>
    <div class="kpick" id="kpick" role="radiogroup" aria-label="Loại sản phẩm"><span class="small">Bạn tìm:</span> <button type="button" data-k="" class="on" aria-pressed="true">Tất cả</button><button type="button" data-k="hi" aria-pressed="false">Cao tầng (căn hộ)</button><button type="button" data-k="lo" aria-pressed="false">Thấp tầng (liền kề, biệt thự)</button></div>
    <form class="search" id="sform">
@@ -362,15 +376,37 @@ details.crit .cb .full{grid-column:1/-1}
     <div class="dialrow" id="dialrow"></div>
     <div class="rows" id="rows"></div>
    </div>
+   <form id="oform" novalidate>
+    <div class="f"><label class="lb" for="oname">Họ tên <span class="req">*</span></label><input type="text" id="oname" autocomplete="name"></div>
+    <div class="f"><label class="lb" for="ocontact">Số điện thoại hoặc email <span class="req">*</span></label><input type="text" id="ocontact" autocomplete="tel"></div>
+    <div class="f"><span class="lb">Bạn mua để làm gì? <span class="req">*</span></span><div id="ogoals"></div></div>
+    <label class="consent"><input type="checkbox" id="ook"> <span>Tôi đồng ý cho Nguyễn Tâm Thành Phát lưu và dùng thông tin trên để liên hệ tư vấn bất động sản, theo Nghị định 13/2023/NĐ-CP. Tôi có thể yêu cầu xóa bất kỳ lúc nào.</span></label>
+    <div class="err" id="oerr" role="alert"></div>
+    <button class="btn alt" type="submit" style="width:100%">Xem đánh giá tổng quan</button>
+   </form>
+   <div class="gate hide" id="gdone"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band hide" id="ovsec">
+  <div class="wrap">
+   <div class="concl" id="ov"></div>
+   <div class="panel hide" id="gatebox" style="margin-top:14px">
    <div class="gate" id="gate">
     <h3 id="gtitle">Nhận bảng điểm đầy đủ, miễn phí</h3>
     <p class="small" id="gsub">Để lại thông tin để mở kết quả. Bạn sẽ nhận thêm bảng giá và quỹ căn mới khi có cập nhật.</p>
     <form id="lform" novalidate>
      <fieldset id="fs" style="border:0;padding:0;margin:0;min-width:0">
+     <p class="small" id="who" style="margin:0 0 12px"></p>
+     <div id="cbox" class="hide">
      <div class="f"><label class="lb" for="name">Họ tên <span class="req">*</span></label><input type="text" id="name" autocomplete="name"></div>
      <div class="two">
-      <div class="f"><label class="lb" for="email">Email <span class="req">*</span></label><input type="email" id="email" autocomplete="email"></div>
-      <div class="f"><label class="lb" for="phone">Số điện thoại <span class="small">(không bắt buộc)</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="tel"></div>
+      <div class="f"><label class="lb" for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+      <div class="f"><label class="lb" for="phone">Số điện thoại</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel"></div>
+     </div>
+     <p class="small" style="margin:-4px 0 12px">Chỉ cần email hoặc số điện thoại, một trong hai.</p>
      </div>
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px">
       <legend class="lb" style="padding:0;margin-bottom:6px"><span id="q1lg">1. Bạn quan tâm loại sản phẩm nào?</span> <span class="req">*</span></legend>
@@ -384,19 +420,16 @@ details.crit .cb .full{grid-column:1/-1}
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">3. Dự định nắm giữ <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn thời gian nắm giữ"></summary><div class="opts" id="hold"></div></details></fieldset>
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">4. Số tiền bạn đang có (vốn tự có) <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn số tiền"></summary><div class="opts" id="budget"></div></details></fieldset>
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">5. Dự kiến vay ngân hàng (phần trăm giá căn) <span class="req">*</span></legend><details class="dd"><summary data-ph="Chọn mức vay"></summary><div class="opts" id="loan"></div></details></fieldset>
-     <label class="consent"><input type="checkbox" id="ok"> <span>Tôi đồng ý cho Nguyễn Tâm Thành Phát lưu và dùng thông tin trên để liên hệ tư vấn bất động sản, theo Nghị định 13/2023/NĐ-CP. Tôi có thể yêu cầu xóa bất kỳ lúc nào.</span></label>
+     <label class="consent hide"><input type="checkbox" id="ok"> <span>Tôi đồng ý cho Nguyễn Tâm Thành Phát lưu và dùng thông tin trên để liên hệ tư vấn bất động sản, theo Nghị định 13/2023/NĐ-CP. Tôi có thể yêu cầu xóa bất kỳ lúc nào.</span></label>
      <div class="err" id="err" role="alert"></div>
-     <button class="btn alt" type="submit" style="width:100%">Xem kết quả</button>
-     <p class="small" style="margin:8px 0 0">Mục có dấu <span class="req">*</span> là bắt buộc. Số điện thoại có thể để trống. Bạn trả lời càng đúng, bảng phân tích càng sát nhu cầu của bạn.</p>
+     <button class="btn alt" type="submit" style="width:100%">Xem phiếu chi tiết</button>
+     <p class="small" style="margin:8px 0 0">Mục có dấu <span class="req">*</span> là bắt buộc. Bạn trả lời càng đúng, bảng phân tích càng sát nhu cầu của bạn.</p>
      </fieldset>
     </form>
    </div>
-   <div class="gate hide" id="gdone"></div>
+   </div>
   </div>
- </div>
-</header>
-
-<main>
+ </section>
  <section class="band hide" id="report">
   <div class="wrap">
    <div class="concl" id="concl">
@@ -447,6 +480,7 @@ details.crit .cb .full{grid-column:1/-1}
     <div class="cta">
      <button class="btn alt" type="button" id="callme">Nhờ Nguyễn Tâm gọi lại cho tôi</button>
      <button class="btn zl" type="button" id="zchat">Nhắn Zalo cho Nguyễn Tâm</button>
+     <button class="btn ghost" type="button" id="toov">Xem lại tổng quan</button>
      <button class="btn ghost" type="button" id="again">Đánh giá lựa chọn khác</button>
      <span class="small" id="ctamsg" role="status"></span>
     </div>
@@ -1467,7 +1501,7 @@ const RCDT=/(^|[.!?] )?CĐT(?![\p{L}])/gu, RHD=/(^|[.!?] )?HĐMB(?![\p{L}])/gu;
 function plainWords(){
   const pr=current&&profOf(current), nt=pr?Object.values(pr.towers).map(t=>t.name):[], all=nt.length>2?nt.join(", "):null, allT=all&&`cả ${nt.length} ${pr.twWord||"tòa"}`;
   const full=(x,re,w)=>x.replace(re,(m,a,i)=>a===undefined&&i>0?w:(a||"")+w[0].toUpperCase()+w.slice(1));
-  for(const r of ["report","rows"]){ const w=document.createTreeWalker($(r),NodeFilter.SHOW_TEXT); let n;
+  for(const r of ["report","rows","ov"]){ const w=document.createTreeWalker($(r),NodeFilter.SHOW_TEXT); let n;
     while(n=w.nextNode()){ let x=n.nodeValue; const a=all&&x.includes(all); if(!a&&!ABBR.test(x)) continue; const e=n.parentElement; if(e.closest("#rsrc,textarea,script")) continue;
       if(a) x=x.split(all).join(allT);
       x=full(full(brTxt(x),RCDT,"chủ đầu tư"),RHD,"hợp đồng mua bán").replace(/thuế TNCN/g,"thuế thu nhập cá nhân").replace(/(\d) tr(?![\p{L}])/gu,"$1 triệu"); n.nodeValue=x; } }
@@ -1475,15 +1509,121 @@ function plainWords(){
 function liveOnly(){ rentOff(); plainWords(); }
 function rentOff(){
   if(wantRent()) return;
-  for(const r of ["report","card"]){ const w=document.createTreeWalker($(r),NodeFilter.SHOW_TEXT), xs=[]; while(w.nextNode()) if(RENTW.test(w.currentNode.nodeValue)&&!w.currentNode.parentElement.closest("#gate")) xs.push(w.currentNode);
+  for(const r of ["report","card","ov"]){ const w=document.createTreeWalker($(r),NodeFilter.SHOW_TEXT), xs=[]; while(w.nextNode()) if(RENTW.test(w.currentNode.nodeValue)&&!w.currentNode.parentElement.closest("#gate,.goals")) xs.push(w.currentNode);
     xs.forEach(n=>{ const e=n.parentElement; const t=n.nodeValue, h=e&&e.id==="cbig"?(t.match(/^[^:]*:\s*/)||[""])[0]:""; /* câu kết luận: giữ nguyên nhãn và dòng căn */ n.nodeValue=h?h+(noRent(t.slice(h.length)).trim()||"xem lý do ở từng tiêu chí bên dưới."):noRent(t); const b=e&&e.closest("li,p"); if(b&&!b.id&&!b.querySelector("[id]")&&(!b.textContent.trim()||(b.querySelector("b,.pill")&&b.textContent.trim()===[...b.querySelectorAll("b,.pill")].map(x=>x.textContent).join("").trim()&&!n.nodeValue.trim()))) b.remove(); }); }
 }
 
-/* thẻ khi chưa mở: vòng xám và dấu "?", không có điểm, màu điểm hay kết luận */
+/* thẻ khi chưa mở phiếu chi tiết: hỏi tên, SĐT hoặc email, mục đích rồi ra đánh giá tổng quan. Không in điểm ở đây.
+   guest: liên hệ khách đã để lại trong lượt này; có rồi thì đổi dự án, đổi mục đích không hỏi lại */
+let goal0="", guest=null;
+function tel0(x){ return x.replace(/[\s.\-()]/g,"").replace(/^\+?84(?=\d{9}$)/,"0"); }
+const goalBtns = cls => `<div class="goals${cls||""}">${GOAL.map(g=>`<button type="button" data-goal="${esc(g)}" class="${g===goal0?"on":""}" aria-pressed="${g===goal0}">${esc(g)}</button>`).join("")}</div>`;
 function lockCard(){
-  $("dialrow").innerHTML=`<svg class="dial" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="color-mix(in srgb,currentColor 22%,transparent)" stroke-width="12"/><text x="75" y="93" text-anchor="middle" font-size="54" font-weight="800" fill="currentColor">?</text></svg><div><b>${chosen?"🔒 Điểm đang khóa":"Chưa chọn dự án"}</b><p class="small" style="margin:4px 0 0">${chosen?"Điền thông tin bên dưới để xem điểm, kết luận và lý do chấm.":"Chọn dự án trước, rồi điền thông tin để xem điểm."}</p></div>`;
-  $("rows").innerHTML="";
+  if(guest&&chosen&&current&&goal0){ const t=withGoal(()=>ovScores(current,isKhu(current)).t);
+    $("dialrow").innerHTML=dial(t)+`<div><b>${esc(ovDirect&&kidsOf(current).length?`${ovKind(current)} ${nm0(current)}`:nm0(current))}</b><p style="margin:4px 0 0;font-weight:800;color:${colorOf(t)}">ĐIỂM CHUNG: ${ovLevel(t)}</p><button type="button" class="ulink" id="ovdown" style="text-align:left">Xem đánh giá tổng quan bên dưới</button></div>`;
+    $("rows").innerHTML=`<p class="small" style="margin:0">Mục đích: <b>${esc(goal0)}</b>. Đổi mục đích ngay trong phần tổng quan.</p>`; $("oform").classList.add("hide"); $("ogoals").innerHTML=""; return; }
+  $("dialrow").innerHTML=`<svg class="dial" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="color-mix(in srgb,currentColor 22%,transparent)" stroke-width="12"/><text x="75" y="93" text-anchor="middle" font-size="54" font-weight="800" fill="currentColor">?</text></svg><div><b>${chosen&&current?esc(current.hide?current.name:topOf(current).name):"Chưa chọn dự án"}</b><p class="small" style="margin:4px 0 0">${guest?(chosen?"Chọn mục đích để đổi đánh giá tổng quan bên dưới.":"Chọn dự án để xem đánh giá tổng quan."):chosen?"Điền thông tin bên dưới để xem đánh giá tổng quan.":"Chọn dự án trước, rồi điền thông tin bên dưới để xem đánh giá tổng quan."}</p></div>`;
+  $("rows").innerHTML=guest?`<div><b>Bạn mua để làm gì?</b>${goalBtns()}</div>`:"";
+  $("oform").classList.toggle("hide",!!guest); $("ogoals").innerHTML=guest?"":goalBtns();
 }
+/* ===== đánh giá tổng quan: chỉ chấm những mục không phụ thuộc căn cụ thể hay túi tiền của khách ===== */
+const OVG=[["Vị trí và hạ tầng",["vitri","qh","tang"]],["Tiện ích",["noi","ngoai"]],["Cộng đồng và mức độ đông dân",["cd","lapnay","laptl"]],["Pháp lý, chủ đầu tư, chất lượng",["phap","cdt","xd","tuoi"]],["Nguồn cung và rủi ro",["khanda","chuky","rr"]]];
+const OVKHU=["vitri","qh","tang","noi","ngoai","lapnay","laptl"];   /* đại đô thị có nhiều dự án: chỉ chấm mục chung của cả khu */
+let ovDirect=false, ovTw="";
+const kidsOf = p => P.filter(c=>childOf(c,p));
+const isKhu = p => !ovDirect&&kidsOf(p).length>0;
+const withGoal = f => { const o=contact; contact={goal:goal0}; try{ return f(); } finally{ contact=o; } };
+function ovScores(p,khu){
+  const sc=scoresOf(p), S={}, NA={};
+  for(const [,ks] of OVG) for(const k of ks){ if(khu&&!OVKHU.includes(k)) continue;
+    let s=k==="khanda"?(p.s.khan&&[p.s.khan[0],p.s.khan[1],p.s.khan[2]]):k==="tuoi"?tuoiScore(p,null):sc.S[k];
+    /* điểm phần chung: bỏ các điều chỉnh do một loại căn hoặc khoản vay gây ra */
+    if(s&&(k==="chuky"||k==="rr")){ const dv=(sc.lk[k]||[]).filter(([,x])=>!/^Pháp lý/.test(x)).reduce((a,[d])=>a+d,0); s=[Math.min(95,s[0]-dv),s[1],s[2],s[3]]; }
+    if(s) S[k]=s; else if(k==="lapnay"&&/^Chưa bàn giao/.test((hoOf(p)||{}).t||"")) NA[k]="Chưa bàn giao nên chưa có người ở, không chấm mục này."; }
+  const keys=Object.keys(S);
+  return {S,NA,keys,t:wAvg(keys,S),i:sc.i};
+}
+/* giá các loại căn của dự án, lấy từ hồ sơ */
+function ovUnits(p){ const pr=profOf(p); if(!pr) return []; const u=profUnits(pr,""); return unitOrder(pr).filter(k=>u[k]).map(k=>[k,profRaw(p,pr,k).d||{}]).filter(([,d])=>d.p||d.a); }
+const ovRange = us => { const x=us.filter(([,d])=>d.p).map(([,d])=>d.p); return x.length?`${rg([Math.min(...x.map(a=>a[0])),Math.max(...x.map(a=>a[1]))])} tỷ`:""; };
+const ovLevel = t => t>=VTH.buy?"TỐT":t>=VTH.sel?"KHÁ":t>=VTH.cons?"TRUNG BÌNH":"YẾU";
+const ovKind = p => { const k=kindsOf(p); return k.length>1?"Căn hộ và thấp tầng":k[0]==="lo"?"Thấp tầng":"Căn hộ"; };
+function ovHtml(p){
+  const khu=isKhu(p), o=ovScores(p,khu), pr=profOf(p), nm=nm0(p), par=p.parent&&P.find(x=>x.id===p.parent), us=ovUnits(p), all=khu?[p,...kidsOf(p)]:[], cnt=k=>all.filter(c=>kindsOf(c).includes(k)).length;
+  const khuTxt=khu?`Khu đô thị ở ${p.place}. Trang có số liệu ${all.length} dự án trong khu: ${[cnt("hi")?cnt("hi")+" dự án có căn hộ":"",cnt("lo")?cnt("lo")+" dự án có nhà thấp tầng":""].filter(Boolean).join(", ")}.`:"";
+  const nmk=k=>{ const n=QC[k].n; return Array.isArray(n)?n[o.i]:n; }, ab=s=>esc(brTxt(String(s||"").replace(/~\s?/g,"khoảng ")));
+  const seen=new Set();  /* danh sách hạ tầng dùng chung nhiều mục: chỉ in một lần */
+  const crit=(k,open)=>{ const s=o.S[k]; if(!s) return o.NA[k]?`<details class="row crit na"><summary><span aria-hidden="true">${ICON[k]}</span><span class="nm">${esc(nmk(k))}</span><span></span><b>Chưa chấm</b><span class="chev" aria-hidden="true"></span></summary><div class="cb"><p>${esc(o.NA[k])}</p></div></details>`:"";
+    const [a1,a2]=splitWhy(s[1]), w1=a1||a2, w2=a1?a2:"", mm=s[2]||[], x4=(s[3]||[]).filter(x=>{ const y=x.join("|"); return !seen.has(y)&&seen.add(y); });
+    return `<details class="row crit" data-ov="${k}"${open?" open":""}><summary><span aria-hidden="true">${ICON[k]||"•"}</span><span class="nm">${esc(nmk(k))}</span><div class="bar"><i style="width:0;background:${colorOf(s[0])}" data-w="${s[0]}%"></i></div><b>${s[0]}</b><span class="chev" aria-hidden="true"></span></summary><div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${w1?ptl(w1,ab):""}${w2?`<details class="more"><summary>Xem thêm</summary>${ptl(w2,ab)}</details>`:""}${critMore(k,x4)}</div></div></details>`; };
+  const groups=OVG.map(([h,ks],gi)=>{ const g=ks.filter(k=>o.S[k]||(o.NA[k]&&!khu)); if(!g.some(k=>o.S[k])) return ""; return `<div class="ovg"><h4>${esc(h)}</h4>${g.map(k=>crit(k,gi<2&&k!=="tang")).join("")}</div>`; }).join("");
+  const by=[...o.keys].sort((a,b)=>o.S[b][0]-o.S[a][0]), top=by.filter(k=>k!=="tuoi"&&o.S[k][0]>=70).slice(0,3), low=by.filter(k=>o.S[k][0]<70&&!top.includes(k)).slice(-3).reverse();
+  const fit=!khu&&(p.fit||{})[goal0], w=goal0.toLowerCase();
+  let list="";
+  if(khu){ const inK=all.filter(c=>!skind||kindsOf(c).includes(skind)), lst=inK.length?inK:all, cut=lst.length<all.length; const xs=lst.map(c=>({c,own:c===p,s:ovScores(c,false),us:ovUnits(c)})).sort((a,b)=>b.s.t-a.s.t);
+    list=`<div class="ovg"><h4>Dự án trong ${esc(nm)}</h4><p class="small" style="margin:0">Mỗi dự án có điểm riêng vì khác chủ đầu tư, pháp lý, mốc bàn giao. Bấm để xem tổng quan từng dự án.${cut?` Đang chỉ hiện dự án có ${skind==="lo"?"nhà thấp tầng":"căn hộ"}, bấm "Tất cả" ở đầu trang để xem đủ ${all.length} dự án.`:""}</p><div class="ovk">${xs.map(({c,own,s,us})=>`<div><span class="sc" style="color:${colorOf(s.t)}">${s.t}</span><div><b>${esc(own?`${ovKind(c)} ${nm}`:nm0(c))}</b>${(h=>h?`<span class="ho ho${h.st}">${h.st===1?"✅":h.st===0?"🏗️":"🔄"} ${ab(h.t.split(/;| - liên hệ/)[0])}</span>`:"")(hoOf(c))}${ovRange(us)?`<p>${esc((profOf(c)||{}).notSale?"Giá dự kiến":"Giá")} khoảng ${ovRange(us)}</p>`:""}${(c.fit||{})[goal0]?`<p>${ab(c.fit[goal0])}</p>`:""}</div><button type="button" class="btn ghost" data-ovgo="${c.id}">Xem dự án này</button></div>`).join("")}</div></div>`; }
+  const rent=wantRent(), utab=!khu&&us.length?`<div class="ovg"><h4>Các loại căn và giá</h4><div class="scroll"><table class="ualt stack"><thead><tr><th>Loại căn</th><th>Diện tích</th><th>${pr.notSale?"Giá dự kiến":"Giá"}</th>${rent?"<th>Giá thuê mỗi tháng</th>":""}</tr></thead><tbody>${us.map(([u,d])=>`<tr><td data-l="Loại căn"><b>${esc(u)}</b></td><td data-l="Diện tích">${d.a?rg(d.a)+" m²":"Chưa có dữ liệu"}</td><td data-l="${pr.notSale?"Giá dự kiến":"Giá"}">${d.p?`khoảng ${rg(d.p)} tỷ`:"Chưa có dữ liệu"}</td>${rent?`<td data-l="Giá thuê mỗi tháng">${d.r&&!d.est?`khoảng ${rg(d.r)} triệu`:"Chưa có dữ liệu"}</td>`:""}</tr>`).join("")}</tbody></table></div><p class="small" style="margin:6px 0 0">${pr.notSale?"Giá dự kiến, chủ đầu tư chưa mở bán.":pr.resale?"Giá rao bán lại, chưa phải giá giao dịch.":"Giá theo bảng giá hoặc tin rao gần nhất, có thể đổi theo tầng, hướng."}</p></div>`:"";
+  const risks=!khu&&pr?pr.risk.map(x=>typeof x==="string"?x:x.cash).filter(Boolean).slice(0,3):[];
+  const ask={"Mua để ở":"Bạn mua được căn nào, mỗi tháng trả bao nhiêu?","Đầu tư tăng giá":"Loại căn nào dễ bán lại, cần bao nhiêu vốn?","Mua cho thuê":"Loại căn nào cho thuê có lời hơn, tiền thuê có đủ trả lãi?","Tích lũy dài hạn":"Loại căn nào giữ giá, cần bao nhiêu vốn?"}[goal0];
+  return `${!khu&&(par||kidsOf(p).length)?`<button type="button" class="ulink" data-ovgo="@${(par||p).id}" style="margin-bottom:10px">← Xem cả khu ${esc(nm0(par||p))}</button>`:""}
+   <div class="hero"><div>${dial(o.t)}</div><div style="min-width:0"><div class="small">Đánh giá tổng quan ${khu?"cả khu":"cả dự án"}, ${esc(p.place)}</div><h2 style="margin:2px 0 4px">${esc(ovDirect&&kidsOf(p).length?`${ovKind(p)} ${nm}`:khu?nm:p.name)}</h2><p class="big" style="color:${colorOf(o.t)}">ĐIỂM CHUNG: ${ovLevel(o.t)}</p></div></div>
+   <p class="small" style="margin:10px 0 0">Điểm này chấm ${o.keys.length} mục chung ${khu?"của cả khu":"của dự án"}, chưa tính loại căn, giá bạn mua và số tiền bạn có, nên chưa phải lời khuyên mua.</p>
+   ${goalBtns(" bar4")}
+   ${ovTw?`<p class="note" style="margin:12px 0 0">Bạn tìm ${esc(ovTw)}. Phần này chấm chung cả dự án, điểm riêng của ${esc(ovTw)} có ở phiếu chi tiết.</p>`:""}
+   ${fit||(pr&&pr.notSale&&!khu)?`<div class="u sumbox" style="margin-top:14px">${fit?`<p style="margin:0"><b>${esc(goal0)}:</b> ${ab(fit)}</p>`:""}${pr.notSale&&!khu?`<p style="margin:4px 0 0"><b>Lưu ý:</b> ${ab(pr.notSale)}.</p>`:""}</div>`:""}
+   ${khu?`<div class="u" style="margin-top:14px"><p style="margin:0">${esc(khuTxt)}</p></div>`:`<div style="margin-top:14px">${infoOf(p,pr)}</div>`}
+   <div class="ovg"><h4>Mạnh và yếu</h4>${top.length?`<div class="chips">${top.map(k=>`<span>✓ ${esc(nmk(k))} (${o.S[k][0]})</span>`).join("")}</div>`:`<p class="small" style="margin:0">Chưa có mục nào đạt từ 70 điểm.</p>`}<p style="margin:0">${low.length?`<b>Điểm yếu:</b> ${low.map(k=>`${esc(nmk(k).toLowerCase())} (${o.S[k][0]})`).join(", ")}.`:"Chưa có mục chung nào dưới 70 điểm."}</p>${risks.length?`<p style="margin:8px 0 0"><b>Cần kiểm tra</b></p><ul class="ilist warn">${risks.map(x=>`<li>${ab(x)}</li>`).join("")}</ul>`:""}</div>
+   ${khu?list+groups:groups+utab}
+   <div class="ovcta"><h4>${esc(ask)}</h4><ul class="pts"><li>Chấm đúng loại căn và ${esc((pr&&pr.twWord)||"tòa")} bạn chọn, có kết luận nên mua hay cân nhắc.</li><li>Tính vốn cần có, khoản vay, lịch đóng tiền theo số tiền của bạn.</li><li>So với dự án khác cùng loại căn, và việc cần kiểm tra trước khi cọc.</li></ul><button type="button" class="btn alt" id="ovmore" style="width:100%;margin-top:8px">Xem đánh giá chi tiết</button></div>`;
+}
+const ovSent=new Set();
+function showOv(scroll){
+  const p=current; if(!p||!chosen||!goal0||!guest) return;
+  withGoal(()=>{ $("ov").innerHTML=ovHtml(p); $("ovsec").classList.remove("hide"); liveOnly(); });
+  const r=document.querySelector(`#goal input[value="${CSS.escape(goal0)}"]`); if(r&&!r.checked){ r.checked=true; ddSync(); }
+  lockCard();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("ov").querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w)));
+  /* lần đầu báo như khách mới (Sheet, Zalo); đổi dự án hoặc mục đích sau đó chỉ cập nhật Sheet, không báo Zalo nữa */
+  const k=p.id+goal0; if(!ovSent.has(k)){ ovSent.add(k); send(ovSent.size===1?"lead":"overview",{...guest,project:p.name,goal:goal0,searched:searched.join(" | "),score:withGoal(()=>ovScores(p,isKhu(p)).t)}); }
+  if(scroll) $("ovsec").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setGoal(g){
+  goal0=g; if(!guest) return lockCard(); if(!chosen||!current){ lockCard(); return blinkPick(); }
+  const was=!$("ovsec").classList.contains("hide"); showOv(!was);
+}
+$("oform").addEventListener("submit",e=>{
+  e.preventDefault(); const er=$("oerr"), name=$("oname").value.trim(), v=$("ocontact").value.trim(), mail=v.includes("@"), phone=mail?"":tel0(v); er.textContent="";
+  if(!chosen||!current){ er.textContent="Bạn chưa chọn dự án."; return blinkPick(); }
+  if(name.length<2){ $("oname").focus(); return er.textContent="Vui lòng nhập họ tên."; }
+  if(!v){ $("ocontact").focus(); return er.textContent="Vui lòng nhập số điện thoại hoặc email."; }
+  if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ $("ocontact").focus(); return er.textContent="Email chưa đúng."; }
+  if(!mail&&/[a-z]/i.test(v)){ $("ocontact").focus(); return er.textContent="Email chưa đúng, thiếu ký tự @."; }
+  if(!mail&&!/^(0|\+?84)\d{9}$/.test(phone)){ $("ocontact").focus(); return er.textContent="Số điện thoại chưa đúng (10 số)."; }
+  if(!goal0) return er.textContent="Vui lòng chọn mục đích mua.";
+  if(!$("ook").checked) return er.textContent="Vui lòng tick ô đồng ý để xem đánh giá.";
+  /* khách quay lại, lần trước để cả SĐT và email: giữ đủ hai */
+  const s=saved||{}; guest={name,phone:mail?(s.email===v?s.phone||"":""):phone,email:mail?v:(s.phone===phone?s.email||"":"")};
+  saved=guest; store.set("bds_lead",saved);
+  $("name").value=guest.name; $("phone").value=guest.phone; $("email").value=guest.email; $("ok").checked=true;
+  $("cbox").classList.add("hide"); whoTxt();
+  showOv(true);
+});
+function whoTxt(){ $("who").innerHTML=`Liên hệ: <b>${esc(guest.name)}</b>, ${esc([guest.phone,guest.email].filter(Boolean).join(", "))}. <button type="button" class="ulink" id="wedit">Sửa</button>`; $("wedit").onclick=()=>{ $("cbox").classList.remove("hide"); $("who").textContent=""; $("name").focus(); }; }
+function openForm(){ $("gatebox").classList.remove("hide"); $("gatebox").scrollIntoView({behavior:"smooth",block:"start"}); }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goal]"); if(g) return setGoal(g.dataset.goal);
+  if(e.target.closest("#ovmore")) return openForm();
+  if(e.target.closest("#ovdown")) return $("ovsec").scrollIntoView({behavior:"smooth",block:"start"});
+  const o=e.target.closest("[data-ovgo]"); if(!o) return;
+  /* "@" = về cả khu; còn lại mở tổng quan của riêng dự án đó */
+  const up=o.dataset.ovgo[0]==="@", q=P.find(x=>x.id===o.dataset.ovgo.replace("@","")); if(!q) return;
+  $("gatebox").classList.add("hide"); markKind("");
+  if(up){ $("q").value=q.name; select(q.name,q,true,""); } else switchPart(q.id,"");
+  $("ovsec").scrollIntoView({behavior:"instant",block:"start"});
+});
+const critMore = (k,x4) => x4&&x4.length?`<details class="more"><summary>${k==="cdt"?"Xem hồ sơ chủ đầu tư":k==="tang"||k==="qh"||k==="ngoai"?"Xem hạ tầng, tiện ích quanh dự án":"Xem chi tiết"}</summary><ul class="pts mlist">${x4.map(([h,t])=>{ t=String(t); if(t.includes('<span class="st')) return `<li><b>${esc(h)}:</b> ${t}</li>`;
+      const pp=sents(t).flatMap(x=>x.length>110?x.split(/;\s+/):[x]).map(x=>x.replace(/[.;]$/,""));
+      return pp.length<2?`<li><b>${esc(h)}:</b> ${esc(t)}</li>`:`<li><b>${esc(h)}:</b><ul>${pp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`; }).join("")}</ul></details>`:"";
 function renderCard(p){
   if($("card").classList.contains("locked")) return lockCard();
   const t=total(p);
@@ -1517,9 +1657,7 @@ function renderCard(p){
     if(!sc) return `<details class="row crit na"${k==="vtcan"?" open":""}>${sm(k==="chuky"?"Đang làm":"Chưa chấm")}<div class="cb">${tip}<p>${k==="vtcan"?"Chọn hướng, tầng (vị trí lô) và view của căn bạn quan tâm để chấm. ":""}Kiểm tra: ${esc(ds(k))}</p></div></details>`;
     const [v,why,m,x4]=sc, mm=(m||[]).filter(x=>k==="gia"||relevant(x[0]+" "+x[1],sel));
     const note=k==="tk"&&!pr?` <i style="font-style:normal">Điểm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công.</i>`:"";
-    const more=x4&&x4.length?`<details class="more"><summary>${k==="cdt"?"Xem hồ sơ chủ đầu tư":k==="tang"||k==="qh"||k==="ngoai"?"Xem hạ tầng, tiện ích quanh dự án":"Xem chi tiết"}</summary><ul class="pts mlist">${x4.map(([h,t])=>{ t=String(t); if(t.includes('<span class="st')) return `<li><b>${esc(h)}:</b> ${t}</li>`;
-      const pp=sents(t).flatMap(x=>x.length>110?x.split(/;\s+/):[x]).map(x=>x.replace(/[.;]$/,""));
-      return pp.length<2?`<li><b>${esc(h)}:</b> ${esc(t)}</li>`:`<li><b>${esc(h)}:</b><ul>${pp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`; }).join("")}</ul></details>`:"";
+    const more=critMore(k,x4);
     const [w1,w2]=splitWhy(why);
     return `<details class="row crit" id="cr-${k}"${k==="vtcan"&&tip?" open":""}>${sm(v,`<div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>`)}<div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${tip}${ptl(w1,ab,note)}${w2?`<details class="more"><summary>Đọc thêm</summary>${ptl(w2,ab)}</details>`:""}${rel(k)}${mm.length?"":more}</div>${mm.length&&more?`<div class="full">${more}</div>`:""}</div></details>`}).join("");
   const tl=kd==="hi"?"cao tầng":"thấp tầng";
@@ -1538,6 +1676,38 @@ function renderCard(p){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w)));
 }
 
+function infoOf(p,pr){
+  /* thông tin dự án: các dữ kiện chính, lấy từ hồ sơ (đã thay theo tòa đang xem) */
+  const few=(s,n)=>{ let a=""; for(const x of sents(s)){ if(a&&(a+" "+x).length>n) break; a+=(a?" ":"")+x; } return a; };
+  const tw0=pr&&towerOf(p), tInfo=tw0?few(pr.towers[tw0].info.replace(/Tin rao ít khi ghi rõ tòa[^.]*\./g,""),200).trim():"";
+  const nm1=p.name.replace(/\s*\(.*\)/,""), tq=(window.DXT_TQ||{})[p.id]||{}, up1=x=>x?x[0].toUpperCase()+x.slice(1):"", dot=x=>String(x).replace(/[.\s]*$/,"")+".", full=(t,ab,w)=>t.replace(new RegExp("(^|[.:!?] )?"+ab+"(?![\\p{L}])","gu"),(m,pre)=>pre===undefined?w:pre+w[0].toUpperCase()+w.slice(1)), oneL=x=>full(full(brTxt(x),"CĐT","chủ đầu tư"),"HĐMB","hợp đồng mua bán").replace(/tr\/m²/g,"triệu/m²").replace(/kick off/gi,"giới thiệu");
+  const dl=rows=>`<dl>${rows.filter(x=>x&&x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(dot(up1(oneL(b))))}</dd>`).join("")}</dl>`;
+  let infoH="";
+  if(pr){
+    const nTw=Object.keys(pr.towers).length, twN=pr.twWord||"tòa";
+    /* ô số liệu nhanh */
+    const hoS=pr.hoTxt?hoState(pr):up1(pr.handover||"Chưa công bố");
+    const stat=[...(tq.so||[]),tq.kc?["Khởi công",tq.kc[0]]:tq.rm?["Ra mắt",tq.rm[0]]:null,["Bàn giao",hoS]].filter(Boolean);
+    /* bản đọc lướt: mỗi mục một dòng ngắn; chi tiết đã có ở các tiêu chí bên dưới */
+    const clip=(x,n)=>{ let t=(sents(x)[0]||"").replace(/[.\s]+$/,""); if(t.length>n){ const k=t.slice(0,n), i=Math.max(k.lastIndexOf(", "),k.lastIndexOf("; ")); t=i>30?k.slice(0,i):k.replace(/\s+\S*$/,""); } const o=t.lastIndexOf("("); return (o>t.lastIndexOf(")")?t.slice(0,o):t).replace(/[\s,;:]+$/,""); };
+    const ut=Object.keys(profUnits(pr,towerOf(p))).map(k=>[k,profRaw(p,pr,k).d]).filter(x=>x[1]&&x[1].a), up=ut.filter(x=>x[1].p).map(x=>x[1].p);
+    const unitS=ut.length?ut.map(x=>x[0]).join(", ")+(up.length?`; ${pr.priceWord||"giá bán"} ${rg([Math.min(...up.map(x=>x[0])),Math.max(...up.map(x=>x[1]))])} tỷ`:""):"";
+    const sst=x=>up1(oneL(x).replace(/\s*\(.*?\)/g,"").split(/;|, /)[0].replace(/^khoảng /i,"~")), ntS=tq.n1!=null?tq.n1:(tq.nt||"").split(/ là | làm | thi công| có | và các | bàn giao |,|;| \(/)[0].replace(/\.$/,"");
+    const dev=(sents(pr.cdt[1])[0]||"").split(/:|;|,? thuộc | đã bàn giao| phát triển/)[0];
+    const miss=[!tq.kc&&"ngày khởi công",!tq.nt&&"nhà thầu",!tq.vh&&"đơn vị vận hành"].filter(Boolean);
+    const ms=[tq.kc?["Khởi công",tq.kc[1]]:null,tq.rm?["Ra mắt",tq.rm[1]]:null,tq.cn?["Cất nóc (xong phần thô)",tq.cn]:null,["Bàn giao",ASKHO(hoState(pr))]].filter(x=>x&&!stat.some(([c,d])=>c===x[0]&&sst(d)===up1(oneL(String(x[1]||""))).replace(/\.$/,"")));
+    infoH=`<div class="u pinfo"><h4>${esc(nm1)} là dự án gì?</h4><p class="lead">${esc(sents(tq.gt||oneL(pr.zone))[0]||"")}</p>
+      <div class="pst">${stat.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(sst(b))}</b></div>`).join("")}</div>
+      ${dl([pr.center?["🚗 Vào trung tâm",pr.center.v]:null,["👷 Chủ đầu tư",dev.replace(/ cùng .*/,"")+(ntS&&!/^Nhiều/.test(ntS)?"; nhà thầu "+ntS:"")],["🏊 Tiện ích",tq.ti||clip(pr.noi[1],80)],["🏠 Loại căn",unitS]])}
+      <details class="more2"><summary>Xem thêm</summary>
+      <ol class="pml">${ms.map(([a,b],i)=>`<li${i===ms.length-1?' class="last"':""}><b>${a}</b>: ${esc(oneL(b))}</li>`).join("")}</ol>
+      ${dl([["🏗️ Nhà thầu",tq.nt],["📐 Thiết kế",tq.tk],["🧑‍💼 Vận hành",tq.vh],["👷 Pháp nhân",tq.cdt]])}
+      ${nTw>1?`<ul class="pts">${sameTw(pr,Object.entries(pr.towers).map(([k,t])=>[k,t.short||""])).map(([n,x])=>`<li><b>${esc(n)}</b>${x?`: ${esc(oneL(x))}`:""}</li>`).join("")}</ul>`:""}
+      ${miss.length?`<p class="small" style="margin:8px 0 0">Chưa có nguồn công bố: ${esc(miss.join(", "))}.</p>`:""}
+      ${(tq.src||[]).length?`<p class="small" style="margin:8px 0 0">Nguồn: ${tq.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("; ")}.</p>`:""}</details></div>`;
+  }
+  return infoH;
+}
 function renderReport(p){
   const t=total(p);
   const sc=scoresOf(p), nmq=k=>{const n=QC[k].n;return (Array.isArray(n)?n[sc.i]:n).toLowerCase()};
@@ -1737,35 +1907,7 @@ function renderReport(p){
     :`<p class="small" style="margin:0">${pr?`Chưa có dự án ${devOf(p)==="mh"?"Masterise khác":"nào khác"} cùng thành phố có dòng ${esc(L)}${d&&d.p?" rẻ hơn":""} trong dữ liệu.`:`Chưa có dự án nào cùng thành phố có số liệu dòng ${esc(L)} trong dữ liệu.`}</p>${nearH}`;
   /* tóm tắt nhanh: 3 tiêu chí mạnh nhất, 3 việc phải kiểm tra */
   const real=sorted.filter(k=>(k!=="vtcan"||vtSel.view||vtSel.pos)&&(wantRent()||!RENTW.test(nmq(k)))), top3=real.filter(k=>sc.S[k][0]>=70).slice(0,3).map(k=>`${nmq(k)} (${sc.S[k][0]})`), low2=real.slice(-2).reverse().filter(k=>sc.S[k][0]<70).map(k=>`${nmq(k)} (${sc.S[k][0]})`), chk3=(pr?pr.risk.map(x=>typeof x==="string"?x:(c.loan==="Không vay"?x.cash:x.loan)):p.risk.filter(x=>relevant(x,sel))).slice(0,3);
-  /* thông tin dự án: các dữ kiện chính, lấy từ hồ sơ (đã thay theo tòa đang xem) */
-  const few=(s,n)=>{ let a=""; for(const x of sents(s)){ if(a&&(a+" "+x).length>n) break; a+=(a?" ":"")+x; } return a; };
-  const tw0=pr&&towerOf(p), tInfo=tw0?few(pr.towers[tw0].info.replace(/Tin rao ít khi ghi rõ tòa[^.]*\./g,""),200).trim():"";
-  const nm1=p.name.replace(/\s*\(.*\)/,""), tq=(window.DXT_TQ||{})[p.id]||{}, up1=x=>x?x[0].toUpperCase()+x.slice(1):"", dot=x=>String(x).replace(/[.\s]*$/,"")+".", full=(t,ab,w)=>t.replace(new RegExp("(^|[.:!?] )?"+ab+"(?![\\p{L}])","gu"),(m,pre)=>pre===undefined?w:pre+w[0].toUpperCase()+w.slice(1)), oneL=x=>full(full(brTxt(x),"CĐT","chủ đầu tư"),"HĐMB","hợp đồng mua bán").replace(/tr\/m²/g,"triệu/m²").replace(/kick off/gi,"giới thiệu");
-  const dl=rows=>`<dl>${rows.filter(x=>x&&x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(dot(up1(oneL(b))))}</dd>`).join("")}</dl>`;
-  let infoH="";
-  if(pr){
-    const nTw=Object.keys(pr.towers).length, twN=pr.twWord||"tòa";
-    /* ô số liệu nhanh */
-    const hoS=pr.hoTxt?hoState(pr):up1(pr.handover||"Chưa công bố");
-    const stat=[...(tq.so||[]),tq.kc?["Khởi công",tq.kc[0]]:tq.rm?["Ra mắt",tq.rm[0]]:null,["Bàn giao",hoS]].filter(Boolean);
-    /* bản đọc lướt: mỗi mục một dòng ngắn; chi tiết đã có ở các tiêu chí bên dưới */
-    const clip=(x,n)=>{ let t=(sents(x)[0]||"").replace(/[.\s]+$/,""); if(t.length>n){ const k=t.slice(0,n), i=Math.max(k.lastIndexOf(", "),k.lastIndexOf("; ")); t=i>30?k.slice(0,i):k.replace(/\s+\S*$/,""); } const o=t.lastIndexOf("("); return (o>t.lastIndexOf(")")?t.slice(0,o):t).replace(/[\s,;:]+$/,""); };
-    const ut=Object.keys(profUnits(pr,towerOf(p))).map(k=>[k,profRaw(p,pr,k).d]).filter(x=>x[1]&&x[1].a), up=ut.filter(x=>x[1].p).map(x=>x[1].p);
-    const unitS=ut.length?ut.map(x=>x[0]).join(", ")+(up.length?`; ${pr.priceWord||"giá bán"} ${rg([Math.min(...up.map(x=>x[0])),Math.max(...up.map(x=>x[1]))])} tỷ`:""):"";
-    const sst=x=>up1(oneL(x).replace(/\s*\(.*?\)/g,"").split(/;|, /)[0].replace(/^khoảng /i,"~")), ntS=tq.n1!=null?tq.n1:(tq.nt||"").split(/ là | làm | thi công| có | và các | bàn giao |,|;| \(/)[0].replace(/\.$/,"");
-    const dev=(sents(pr.cdt[1])[0]||"").split(/:|;|,? thuộc | đã bàn giao| phát triển/)[0];
-    const miss=[!tq.kc&&"ngày khởi công",!tq.nt&&"nhà thầu",!tq.vh&&"đơn vị vận hành"].filter(Boolean);
-    const ms=[tq.kc?["Khởi công",tq.kc[1]]:null,tq.rm?["Ra mắt",tq.rm[1]]:null,tq.cn?["Cất nóc (xong phần thô)",tq.cn]:null,["Bàn giao",ASKHO(hoState(pr))]].filter(Boolean);
-    infoH=`<div class="u pinfo"><h4>${esc(nm1)} là dự án gì?</h4><p class="lead">${esc(sents(tq.gt||oneL(pr.zone))[0]||"")}</p>
-      <div class="pst">${stat.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(sst(b))}</b></div>`).join("")}</div>
-      ${dl([pr.center?["🚗 Vào trung tâm",pr.center.v]:null,["👷 Chủ đầu tư",dev.replace(/ cùng .*/,"")+(ntS&&!/^Nhiều/.test(ntS)?"; nhà thầu "+ntS:"")],["🏊 Tiện ích",tq.ti||clip(pr.noi[1],80)],["🏠 Loại căn",unitS]])}
-      <details class="more2"><summary>Xem thêm</summary>
-      <ol class="pml">${ms.map(([a,b],i)=>`<li${i===ms.length-1?' class="last"':""}><b>${a}</b>: ${esc(oneL(b))}</li>`).join("")}</ol>
-      ${dl([["🏗️ Nhà thầu",tq.nt],["📐 Thiết kế",tq.tk],["🧑‍💼 Vận hành",tq.vh],["👷 Pháp nhân",tq.cdt]])}
-      ${nTw>1?`<ul class="pts">${sameTw(pr,Object.entries(pr.towers).map(([k,t])=>[k,t.short||""])).map(([n,x])=>`<li><b>${esc(n)}</b>${x?`: ${esc(oneL(x))}`:""}</li>`).join("")}</ul>`:""}
-      ${miss.length?`<p class="small" style="margin:8px 0 0">Chưa có nguồn công bố: ${esc(miss.join(", "))}.</p>`:""}
-      ${(tq.src||[]).length?`<p class="small" style="margin:8px 0 0">Nguồn: ${tq.src.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("; ")}.</p>`:""}</details></div>`;
-  }
+  const up1=x=>x?x[0].toUpperCase()+x.slice(1):"", infoH=infoOf(p,pr);
   const sumH=`<div class="u sumbox"><h4>Tóm tắt nhanh</h4><p style="margin:0"><b>Điểm mạnh</b></p>${top3.length?`<div class="chips">${top3.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div>`:`<p class="small" style="margin:0">Chưa có tiêu chí nào đạt từ 70 điểm.</p>`}${low2.length?`<p style="margin:0"><b>Điểm yếu:</b> ${esc(low2.join(", "))}.</p>`:""}<p style="margin:0"><b>Phải kiểm tra trước</b></p><ul class="ilist warn">${chk3.map(x=>`<li>${esc(brTxt(x))}</li>`).join("")}</ul></div>`;
   const check=[pr&&pr.handed!==true?"Xem HĐMB hoặc thỏa thuận đặt cọc / ký quỹ, thư bảo lãnh ngân hàng, văn bản đủ điều kiện bán nhà hình thành trong tương lai của Sở Xây dựng.":"Xem sổ hồng hoặc hợp đồng mua bán bản gốc, tình trạng thế chấp của căn.",pr&&pr.handed===false?"Hỏi CĐT số chỗ ô tô trên mỗi căn, phí gửi xe dự kiến, có chỗ đỗ cố định không.":hi?"Hỏi ban quản lý phí dịch vụ, phí gửi xe thực tế của tòa.":"Kiểm tra cao độ lô, lịch sử ngập của tuyến đường, quy định xây dựng của phân khu.",
     pr&&pr.notSale?"Chờ bảng giá chính thức của chủ đầu tư, không quyết theo giá dự kiến môi giới đưa ra.":"Hỏi giá giao dịch thật của căn tương tự gần đây, không chỉ giá rao.","Tính lại khả năng tài chính: tiền mặt sẵn có, số phải đóng từng đợt, thu nhập mỗi tháng sau chi tiêu; giữ dự phòng ít nhất 6 tháng trả góp.",c.loan&&c.loan!=="Không vay"?"Hỏi 2–3 ngân hàng điều kiện vay: hạn mức, lãi ưu đãi bao lâu, lãi thả nổi sau ưu đãi, ân hạn gốc, phí trả trước hạn; xin thẩm định thu nhập trước khi cọc và thử lãi 16% trong 2 năm.":pr&&pr.handed===true?"Hỏi bên bán ai chịu thuế, phí sang tên và nội thất nào để lại.":"Đối chiếu chính sách bán, chiết khấu hiện hành của chủ đầu tư.",pr&&pr.handed===false?"Đi xem nhà mẫu (nếu đã mở) và công trường: đường vào, tiếng ồn, tòa đã xây tới đâu.":hi?"Đi xem căn vào giờ cao điểm và buổi tối: tiếng ồn, ánh sáng, mật độ người ở.":"Đi xem nhà ban ngày và buổi tối: đường vào, tiếng ồn, ánh sáng, nhà bên cạnh đã có người ở chưa.",`Liên hệ ${CONFIG.ADVISOR} để nhận bảng hàng mới nhất, chính sách bán hàng đang áp dụng và danh sách căn còn trống đúng nhu cầu của bạn.`];
@@ -1841,7 +1983,7 @@ function gotoProject(id,isBack){
   if(backTo){ n.hidden=false; n.innerHTML=`<span>Đang xem phiếu chấm <b>${esc(short(q))}</b>, lựa chọn thay thế cho ${esc(short(backTo))}.</span> <button type="button" class="ulink" id="altback">← Quay lại ${esc(short(backTo))}</button>`;
     $("altback").onclick=()=>gotoProject(backTo.id,true); }
   else { n.hidden=true; n.innerHTML=""; }
-  current=q; curTab=0; vtSel={dir:"",pos:"",view:""}; activeTower=""; phSel=""; $("gtitle").textContent=`Bạn đã chọn: ${topOf(q).name}`;
+  current=q; curTab=0; vtSel={dir:"",pos:"",view:""}; activeTower=""; phSel=""; $("gtitle").textContent=`Đánh giá chi tiết: ${topOf(q).name}`;
   renderCard(q); const lk=$("card").classList.contains("locked"); if(!lk) renderReport(q);
   $(lk?"card":"report").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1893,9 +2035,12 @@ function select(q,direct,quiet,fk){
   searched=[label,...searched.filter(x=>x!==label)].slice(0,20); store.set("dxt_searched",searched);
   if(!quiet) send("search",{q:q.trim(),matched:p?p.name:"",score:p?total(p):null,name:(saved||{}).name||"",phone:(saved||{}).phone||"",email:(saved||{}).email||""});
   hideSug();
-  contact=null; relock();
+  const fo=!$("gatebox").classList.contains("hide")&&!$("ovsec").classList.contains("hide"), y0=fo?$("gatebox").getBoundingClientRect().top:0;
+  contact=null; relock(); ovDirect=partDirect; ovTw="";
   chosen=true; $("pickerr").textContent=""; $("err").textContent="";
-  if(p){ renderCard(p); $("gtitle").textContent=`Bạn đã chọn: ${topOf(p).name}`; $("gsub").textContent="Cho chúng tôi biết nhu cầu của bạn để bảng phân tích bám đúng loại sản phẩm, mục đích và khả năng tài chính của bạn."; }
+  if(p){ renderCard(p); $("gtitle").textContent=`Đánh giá chi tiết: ${topOf(p).name}`; $("gsub").textContent="Điền loại căn và số tiền của bạn để phiếu chấm đúng căn, đúng khả năng tài chính.";
+    /* đã chọn mục đích rồi thì ra tổng quan luôn; đang điền form mà đổi dự án con thì giữ form tại chỗ, không nhảy trang */
+    if(goal0&&guest){ showOv(false); if(fo){ $("gatebox").classList.remove("hide"); window.scrollBy(0,$("gatebox").getBoundingClientRect().top-y0); } else if(!quiet){ $("ovsec").scrollIntoView({behavior:"smooth",block:"start"}); return; } } }
   /* dự án chưa có trong dữ liệu: gửi ngay tên dự án cho Nguyễn Tâm, không bắt khách điền form; kèm liên hệ nếu khách đã để lại lần trước */
   else {
     renderCard(P.find(x=>x.id==="cxl")||P[0]); const s=saved||{}, k=norm(unknownQ);
@@ -1907,18 +2052,19 @@ function select(q,direct,quiet,fk){
 
 function relock(){
   const g=document.querySelector("header.top .wrap.grid"); if($("card").parentNode!==g) g.appendChild($("card"));
-  $("card").classList.add("locked"); $("card").classList.remove("asked"); $("gate").classList.remove("hide"); $("gdone").classList.add("hide"); $("report").classList.add("hide");
+  $("card").classList.add("locked"); $("card").classList.remove("asked"); $("gate").classList.remove("hide"); $("gdone").classList.add("hide"); $("report").classList.add("hide"); $("ovsec").classList.add("hide"); $("gatebox").classList.add("hide");
 }
 
 function unlock(){
+  $("oform").classList.add("hide");
   if(!current){
     $("gate").classList.add("hide"); $("gdone").classList.remove("hide"); $("card").classList.add("asked"); const s=saved||{};
-    $("gdone").innerHTML=`<h3>Đã gửi yêu cầu "${esc(unknownQ)}"</h3><p>Dự án này chưa có trong dữ liệu, ${esc(CONFIG.ADVISOR)} sẽ tìm hiểu thêm. Muốn nhận kết quả thì để lại email hoặc số điện thoại.</p><form id="rform" class="hide" novalidate style="margin-top:12px"><div class="two"><div class="f"><label class="lb" for="rphone">Số điện thoại</label><input type="tel" id="rphone" autocomplete="tel" inputmode="tel" value="${esc(s.phone||"")}"></div><div class="f"><label class="lb" for="remail">Email</label><input type="email" id="remail" autocomplete="email" value="${esc(s.email||"")}"></div></div><p class="small" style="margin:0">Chỉ cần một trong hai. Bấm gửi là bạn đồng ý để ${esc(CONFIG.ADVISOR)} dùng thông tin này liên hệ tư vấn.</p><div class="err" id="rerr" role="alert"></div><button class="btn alt" type="submit">Gửi liên hệ</button></form><div class="cta"><button class="btn alt" type="button" id="gleave">Để lại liên hệ</button>${CONFIG.ZALO?`<button class="btn zl" type="button" id="gz">Nhắn Zalo cho ${esc(CONFIG.ADVISOR)}</button>`:""}<button class="btn ghost" type="button" id="gagain">Tìm dự án khác</button></div>`;
+    $("gdone").innerHTML=`<h3>Đã gửi yêu cầu "${esc(unknownQ)}"</h3><p>Dự án này chưa có trong dữ liệu, ${esc(CONFIG.ADVISOR)} sẽ tìm hiểu thêm. ${guest?`Có thông tin sẽ liên hệ bạn qua ${esc([guest.phone,guest.email].filter(Boolean).join(" hoặc "))}.`:"Muốn nhận kết quả thì để lại email hoặc số điện thoại."}</p><form id="rform" class="hide" novalidate style="margin-top:12px"><div class="two"><div class="f"><label class="lb" for="rphone">Số điện thoại</label><input type="tel" id="rphone" autocomplete="tel" inputmode="tel" value="${esc(s.phone||"")}"></div><div class="f"><label class="lb" for="remail">Email</label><input type="email" id="remail" autocomplete="email" value="${esc(s.email||"")}"></div></div><p class="small" style="margin:0">Chỉ cần một trong hai. Bấm gửi là bạn đồng ý để ${esc(CONFIG.ADVISOR)} dùng thông tin này liên hệ tư vấn.</p><div class="err" id="rerr" role="alert"></div><button class="btn alt" type="submit">Gửi liên hệ</button></form><div class="cta"><button class="btn alt" type="button" id="gleave">${guest?"Đổi liên hệ":"Để lại liên hệ"}</button>${CONFIG.ZALO?`<button class="btn zl" type="button" id="gz">Nhắn Zalo cho ${esc(CONFIG.ADVISOR)}</button>`:""}<button class="btn ghost" type="button" id="gagain">Tìm dự án khác</button></div>`;
     const gz=$("gz"); if(gz) gz.addEventListener("click",()=>openZalo(false));
     $("gagain").addEventListener("click",startOver);
     $("gleave").addEventListener("click",()=>{ $("rform").classList.remove("hide"); $("gleave").classList.add("hide"); $("rphone").focus(); });
     $("rform").addEventListener("submit",e=>{
-      e.preventDefault(); const phone=$("rphone").value.replace(/[\s.\-]/g,""), email=$("remail").value.trim(), er=$("rerr"); er.textContent="";
+      e.preventDefault(); const phone=tel0($("rphone").value), email=$("remail").value.trim(), er=$("rerr"); er.textContent="";
       if(!phone&&!email) return er.textContent="Vui lòng nhập số điện thoại hoặc email.";
       if(phone&&!/^(0|\+?84)\d{9}$/.test(phone)){ $("rphone").focus(); return er.textContent="Số điện thoại chưa đúng (10 số)."; }
       if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("remail").focus(); return er.textContent="Email chưa đúng."; }
@@ -1928,11 +2074,12 @@ function unlock(){
     });
     return;
   }
-  $("card").classList.remove("locked"); $("gate").classList.add("hide"); $("critslot").appendChild($("card")); renderCard(current); renderReport(current);
+  $("card").classList.remove("locked"); $("gate").classList.add("hide"); $("ovsec").classList.add("hide"); $("critslot").appendChild($("card")); renderCard(current); renderReport(current);
 }
 
 /* làm lại từ đầu: giữ họ tên, email, SĐT; bỏ hết lựa chọn cũ */
 function startOver(){
+  goal0="";
   contact=null; relock();
   document.querySelectorAll('#lform input[type=checkbox],#lform input[type=radio]').forEach(i=>{ if(i.id!=="ok") i.checked=false; i.disabled=false; });
   activeTower=""; phSel=""; activeUnit=""; vtSel={dir:"",pos:"",view:""}; buildQ1(null);
@@ -2106,6 +2253,7 @@ function pickTower(p,t){
   r.checked=true; $("tower").dispatchEvent(new Event("change",{bubbles:true})); ddSync();
   /* giữ ô sổ chọn phân khu/tòa hiện ra, đã chọn sẵn: khách đổi lại được bất cứ lúc nào */
   $("subTower").classList.remove("hide");
+  ovTw=nm0(x); if(goal0&&guest) showOv(false);
 }
 $("unitHigh").addEventListener("click",e=>{ if(!e.target.closest("[data-allu]")) return; document.querySelectorAll("#unitHigh input").forEach(i=>i.checked=true); ddSync(); const dd=$("unitHigh").closest("details"); if(dd) dd.open=false; });
 $("goal").innerHTML=optHtml("goal",GOAL,"radio"); $("hold").innerHTML=optHtml("hold",HOLD,"radio"); $("budget").innerHTML=optHtml("budget",BUDGET,"radio"); $("loan").innerHTML=optHtml("loan",LOAN,"radio");
@@ -2117,20 +2265,23 @@ $("lform").addEventListener("change",e=>{
   else if(t.name==="uh"||t.name==="ul") document.querySelectorAll('input[name="kind"]').forEach(i=>i.checked=false);
 });
 $("lform").addEventListener("change",e=>{ ddSync(); const d=e.target.closest("details.dd"); if(d&&e.target.type==="radio") d.open=false; });
+$("goal").addEventListener("change",e=>{ if(e.target.name!=="goal"||!guest||!chosen||!current||e.target.value===goal0||$("ovsec").classList.contains("hide")) return;
+  const y0=$("gatebox").getBoundingClientRect().top; goal0=e.target.value; showOv(false); window.scrollBy(0,$("gatebox").getBoundingClientRect().top-y0); });
 const radio=name=>checked(name)[0]||"";
 buildQ1(null);
 /* điền sẵn liên hệ đã nhập lần trước, các lựa chọn để trống */
-if(saved){ $("name").value=saved.name||""; $("email").value=saved.email||""; $("phone").value=saved.phone||""; }
+if(saved){ $("name").value=saved.name||""; $("email").value=saved.email||""; $("phone").value=saved.phone||""; $("oname").value=saved.name||""; $("ocontact").value=saved.phone||saved.email||""; }
 
 $("lform").addEventListener("submit",e=>{
   e.preventDefault();
-  const name=$("name").value.trim(), phone=$("phone").value.replace(/[\s.\-]/g,""), email=$("email").value.trim();
+  const name=$("name").value.trim(), phone=tel0($("phone").value), email=$("email").value.trim();
   const err=$("err"); err.textContent="";
   if(!chosen){ err.textContent="Bạn chưa chọn dự án."; blinkPick(); return; }
   if(name.length<2){ $("name").focus(); return err.textContent="Vui lòng nhập họ tên."; }
   const okP=/^(0|\+?84)\d{9}$/.test(phone), okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  if(!okE){ $("email").focus(); return err.textContent="Vui lòng nhập email hợp lệ."; }
-  if(phone&&!okP){ $("phone").focus(); return err.textContent="Số điện thoại chưa đúng (10 số). Có thể để trống ô này."; }
+  if(!email&&!phone){ $("email").focus(); return err.textContent="Vui lòng nhập email hoặc số điện thoại."; }
+  if(email&&!okE){ $("email").focus(); return err.textContent="Email chưa đúng. Có thể để trống nếu đã nhập số điện thoại."; }
+  if(phone&&!okP){ $("phone").focus(); return err.textContent="Số điện thoại chưa đúng (10 số). Có thể để trống nếu đã nhập email."; }
   /* loại sản phẩm suy ra từ loại căn khách chọn (căn hộ / thấp tầng), không hỏi riêng */
   const pr=current?profOf(current):null, hold=radio("hold"),
     kind=pr?[KIND[0]]:checked("kind").length?[KIND[2]]:[checked("uh").length?KIND[0]:"",checked("ul").length?KIND[1]:""].filter(Boolean);
@@ -2149,7 +2300,7 @@ $("lform").addEventListener("submit",e=>{
     unitHigh:kind.includes(KIND[0])?checked("uh"):[], unitLow:kind.includes(KIND[1])?checked("ul"):[], tower:pr?radio("tower"):"",
     goal:radio("goal"),hold,budget:radio("budget"),loan:radio("loan")};
   activeTower=""; activeUnit="";
-  saved={name,email,phone:contact.phone}; store.set("bds_lead",saved);
+  saved={name,email,phone:contact.phone}; store.set("bds_lead",saved); if(guest){ guest=saved; $("cbox").classList.add("hide"); whoTxt(); }
   /* Sheet chưa có cột "nắm giữ": ghép vào cột Mục đích */
   /* dự án chưa có trong dữ liệu: gửi loại "request" để Nguyễn Tâm nhận báo (Zalo, email) và phân tích riêng */
   send(current?"lead":"request",leadPayload({goal:[contact.goal,hold?"giữ "+hold.toLowerCase():""].filter(Boolean).join(", "),request:current?"":unknownQ}));
@@ -2225,7 +2376,9 @@ function setKind(k){
   const mg=chosen&&current?(P.some(c=>childOf(c,current))?current:P.find(m=>m!==current&&childOf(current,m))):null;
   if(!kSync&&mg&&(current===mg||(skind&&!kindsOf(current).includes(skind)))){
     kSync=true;
-    try{ if(current!==mg){ $("q").value=mg.name; select(mg.name,mg,true,""); } partK=skind||null; pickPart=true; $("tower").innerHTML=""; drawPart(mg); }
+    try{ if(current!==mg){ $("q").value=mg.name; select(mg.name,mg,true,""); } partK=skind||null; pickPart=true; $("tower").innerHTML=""; drawPart(mg);
+      /* danh sách dự án trong tổng quan cả khu lọc theo loại vừa chọn, form bên dưới (nếu đang mở) đứng yên */
+      if(!$("ovsec").classList.contains("hide")){ const y0=$("gatebox").getBoundingClientRect().top, fo=!$("gatebox").classList.contains("hide"); showOv(false); if(fo) window.scrollBy(0,$("gatebox").getBoundingClientRect().top-y0); } }
     finally{ kSync=false; }
     return;
   }
@@ -2244,6 +2397,8 @@ fillTop([]);
 if(CONFIG.LEAD_ENDPOINT) fetch(CONFIG.LEAD_ENDPOINT+"?top=5").then(r=>r.json()).then(d=>fillTop((d.top||[]).map(x=>x.name))).catch(()=>{});
 $("chips").addEventListener("click",e=>{ const b=e.target.closest("[data-id]"); if(!b) return; const p=P.find(x=>x.id===b.dataset.id); $("q").value=p.name; select(p.name,p); });
 $("again").addEventListener("click",startOver);
+/* về tổng quan của dự án đang xem; form giữ nguyên các lựa chọn nên mở lại phiếu chỉ cần bấm gửi */
+$("toov").addEventListener("click",()=>{ if(!current||!guest) return startOver(); goal0=(contact&&contact.goal)||goal0; contact=null; relock(); showOv(true); });
 needPick();
 
 /* link thẳng tới dự án: ?p=op2 hoặc ?q=ten du an */
