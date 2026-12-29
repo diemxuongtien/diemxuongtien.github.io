@@ -1529,6 +1529,17 @@ function lockCard(){
 /* ===== đánh giá tổng quan: chỉ chấm những mục không phụ thuộc căn cụ thể hay túi tiền của khách ===== */
 const OVG=[["Vị trí và hạ tầng",["vitri","qh","tang"]],["Tiện ích",["noi","ngoai"]],["Cộng đồng và mức độ đông dân",["cd","lapnay","laptl"]],["Pháp lý, chủ đầu tư, chất lượng",["phap","cdt","xd","tuoi"]],["Nguồn cung và rủi ro",["khanda","chuky","rr"]]];
 const OVKHU=["vitri","qh","tang","noi","ngoai","lapnay","laptl"];   /* đại đô thị có nhiều dự án: chỉ chấm mục chung của cả khu */
+/* trọng số riêng của điểm tổng quan theo mục đích (phiếu chi tiết vẫn dùng WT). OVW: mục quyết định nặng hơn, mục ít liên quan nhẹ đi; không ghi = 1.
+   OVN: câu giải thích cho khách, phải khớp các mục nặng nhất ở OVW */
+const OVW={
+ "Mua để ở":{vitri:3,noi:2.5,ngoai:2,cd:2.5,lapnay:1.5,xd:2,phap:2,cdt:1.5,tuoi:1.5,laptl:0.7,tang:0.3,khanda:0.4,chuky:0.5},
+ "Đầu tư tăng giá":{tang:4,khanda:3,qh:2.5,laptl:2,chuky:2,phap:2,tuoi:2,cdt:1.5,rr:1.5,vitri:1.5,noi:0.6,ngoai:0.6,cd:0.5,lapnay:0.5,xd:0.5},
+ "Mua cho thuê":{vitri:3,lapnay:3,laptl:2,ngoai:2,noi:1.5,cd:1.5,phap:1.5,tuoi:1.5,xd:1.2,tang:0.4,qh:0.8,khanda:0.8},
+ "Tích lũy dài hạn":{phap:3,khanda:2.5,vitri:2,qh:2,laptl:2,cdt:2,tuoi:2,tang:1.5,chuky:0.5,lapnay:0.5,noi:0.7,ngoai:0.8,cd:0.8}
+};
+const OVN={"Mua để ở":"vị trí, tiện ích và cộng đồng cư dân","Đầu tư tăng giá":"tiềm năng tăng giá, hạ tầng tương lai và độ khan hiếm","Mua cho thuê":"vị trí và mức độ đông dân","Tích lũy dài hạn":"pháp lý, độ khan hiếm, vị trí và hạ tầng tương lai"};
+const OVNK={"Mua để ở":"vị trí, tiện ích và mức độ đông dân","Đầu tư tăng giá":"tiềm năng tăng giá và hạ tầng tương lai","Mua cho thuê":"vị trí và mức độ đông dân","Tích lũy dài hạn":"vị trí và hạ tầng tương lai"};  /* cả khu: chỉ có mục chung */
+const ovAvg=(ks,S)=>{ const o=OVW[goal0]||{}, w=k=>o[k]||1, s=ks.reduce((a,k)=>a+w(k),0); return s?Math.round(ks.reduce((a,k)=>a+S[k][0]*w(k),0)/s):0; };
 let ovDirect=false, ovTw="";
 const kidsOf = p => P.filter(c=>childOf(c,p));
 const isKhu = p => !ovDirect&&kidsOf(p).length>0;
@@ -1541,7 +1552,7 @@ function ovScores(p,khu){
     if(s&&(k==="chuky"||k==="rr")){ const dv=(sc.lk[k]||[]).filter(([,x])=>!/^Pháp lý/.test(x)).reduce((a,[d])=>a+d,0); s=[Math.min(95,s[0]-dv),s[1],s[2],s[3]]; }
     if(s) S[k]=s; else if(k==="lapnay"&&/^Chưa bàn giao/.test((hoOf(p)||{}).t||"")) NA[k]="Chưa bàn giao nên chưa có người ở, không chấm mục này."; }
   const keys=Object.keys(S);
-  return {S,NA,keys,t:wAvg(keys,S),i:sc.i};
+  return {S,NA,keys,t:ovAvg(keys,S),i:sc.i};
 }
 /* giá các loại căn của dự án, lấy từ hồ sơ */
 function ovUnits(p){ const pr=profOf(p); if(!pr) return []; const u=profUnits(pr,""); return unitOrder(pr).filter(k=>u[k]).map(k=>[k,profRaw(p,pr,k).d||{}]).filter(([,d])=>d.p||d.a); }
@@ -1569,6 +1580,7 @@ function ovHtml(p){
    <div class="hero"><div>${dial(o.t)}</div><div style="min-width:0"><div class="small">Đánh giá tổng quan ${khu?"cả khu":"cả dự án"}, ${esc(p.place)}</div><h2 style="margin:2px 0 4px">${esc(ovDirect&&kidsOf(p).length?`${ovKind(p)} ${nm}`:khu?nm:p.name)}</h2><p class="big" style="color:${colorOf(o.t)}">ĐIỂM CHUNG: ${ovLevel(o.t)}</p></div></div>
    <p class="small" style="margin:10px 0 0">Điểm này chấm ${o.keys.length} mục chung ${khu?"của cả khu":"của dự án"}, chưa tính loại căn, giá bạn mua và số tiền bạn có, nên chưa phải lời khuyên mua.</p>
    ${goalBtns(" bar4")}
+   <p class="small" style="margin:8px 0 0">${esc(goal0)}: tính nặng hơn ${esc((khu?OVNK:OVN)[goal0])}.</p>
    ${ovTw?`<p class="note" style="margin:12px 0 0">Bạn tìm ${esc(ovTw)}. Phần này chấm chung cả dự án, điểm riêng của ${esc(ovTw)} có ở phiếu chi tiết.</p>`:""}
    ${fit||(pr&&pr.notSale&&!khu)?`<div class="u sumbox" style="margin-top:14px">${fit?`<p style="margin:0"><b>${esc(goal0)}:</b> ${ab(fit)}</p>`:""}${pr.notSale&&!khu?`<p style="margin:4px 0 0"><b>Lưu ý:</b> ${ab(pr.notSale)}.</p>`:""}</div>`:""}
    ${khu?`<div class="u" style="margin-top:14px"><p style="margin:0">${esc(khuTxt)}</p></div>`:`<div style="margin-top:14px">${infoOf(p,pr)}</div>`}
