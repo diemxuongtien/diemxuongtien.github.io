@@ -234,7 +234,7 @@ details.crit.flash{outline:3px solid var(--go);outline-offset:2px;border-radius:
 .dd[open]>summary::after{transform:rotate(180deg)}
 .dd>summary.ph{color:var(--mute);font-weight:500}
 .dd .opts{flex-direction:column;flex-wrap:nowrap;gap:2px;margin-top:4px;padding:6px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--go) 45%,var(--line));border-radius:10px;max-height:320px;overflow:auto}
-.oh{font-weight:400;opacity:.8;line-height:1.35}.dd .opt span:has(.oh){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+.critbar button{white-space:nowrap;flex:none}.oh{font-weight:400;opacity:.8;line-height:1.35}.dd .opt span:has(.oh){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
 .dd .opt span{display:flex;width:100%;min-height:40px;border-color:transparent}
 .dd .opt:hover span{border-color:var(--go)}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute);margin:6px 0 12px}
@@ -1564,10 +1564,11 @@ function ovHtml(p){
   const khuTxt=khu?`Khu đô thị ở ${p.place}. Trang có số liệu ${all.length} dự án trong khu: ${[cnt("hi")?cnt("hi")+" dự án có căn hộ":"",cnt("lo")?cnt("lo")+" dự án có nhà thấp tầng":""].filter(Boolean).join(", ")}.`:"";
   const nmk=k=>{ const n=QC[k].n; return Array.isArray(n)?n[o.i]:n; }, ab=s=>esc(brTxt(String(s||"").replace(/~\s?/g,"khoảng ")));
   const seen=new Set();  /* danh sách hạ tầng dùng chung nhiều mục: chỉ in một lần */
-  const crit=(k,open)=>{ const s=o.S[k]; if(!s) return o.NA[k]?`<details class="row crit na"><summary><span aria-hidden="true">${ICON[k]}</span><span class="nm">${esc(nmk(k))}</span><span></span><b>Chưa chấm</b><span class="chev" aria-hidden="true"></span></summary><div class="cb"><p>${esc(o.NA[k])}</p></div></details>`:"";
+  const crit=k=>{ const s=o.S[k]; if(!s) return o.NA[k]?`<details class="row crit na"><summary><span aria-hidden="true">${ICON[k]}</span><span class="nm">${esc(nmk(k))}</span><span></span><b>Chưa chấm</b><span class="chev" aria-hidden="true"></span></summary><div class="cb"><p>${esc(o.NA[k])}</p></div></details>`:"";
     const [a1,a2]=splitWhy(s[1]), w1=a1||a2, w2=a1?a2:"", mm=s[2]||[], x4=(s[3]||[]).filter(x=>{ const y=x.join("|"); return !seen.has(y)&&seen.add(y); });
-    return `<details class="row crit" data-ov="${k}"${open?" open":""}><summary><span aria-hidden="true">${ICON[k]||"•"}</span><span class="nm">${esc(nmk(k))}</span><div class="bar"><i style="width:0;background:${colorOf(s[0])}" data-w="${s[0]}%"></i></div><b>${s[0]}</b><span class="chev" aria-hidden="true"></span></summary><div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${w1?ptl(w1,ab):""}${w2?`<details class="more"><summary>Xem thêm</summary>${ptl(w2,ab)}</details>`:""}${critMore(k,x4)}</div></div></details>`; };
-  const groups=OVG.map(([h,ks],gi)=>{ const g=ks.filter(k=>o.S[k]||(o.NA[k]&&!khu)); if(!g.some(k=>o.S[k])) return ""; return `<div class="ovg"><h4>${esc(h)}</h4>${g.map(k=>crit(k,gi<2&&k!=="tang")).join("")}</div>`; }).join("");
+    return `<details class="row crit" data-ov="${k}"><summary><span aria-hidden="true">${ICON[k]||"•"}</span><span class="nm">${esc(nmk(k))}</span><div class="bar"><i style="width:0;background:${colorOf(s[0])}" data-w="${s[0]}%"></i></div><b>${s[0]}</b><span class="chev" aria-hidden="true"></span></summary><div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${w1?ptl(w1,ab):""}${w2?`<details class="more"><summary>Xem thêm</summary>${ptl(w2,ab)}</details>`:""}${critMore(k,x4)}</div></div></details>`; };
+  const bar=`<div class="critbar" style="margin-top:18px"><span class="small">Bấm vào từng tiêu chí để xem lý do và con số.</span><button type="button" id="ovall">Mở tất cả</button></div>`;
+  const groups=bar+OVG.map(([h,ks])=>{ const g=ks.filter(k=>o.S[k]||(o.NA[k]&&!khu)); if(!g.some(k=>o.S[k])) return ""; return `<div class="ovg"><h4>${esc(h)}</h4>${g.map(k=>crit(k)).join("")}</div>`; }).join("");
   const by=[...o.keys].sort((a,b)=>o.S[b][0]-o.S[a][0]), top=by.filter(k=>k!=="tuoi"&&o.S[k][0]>=70).slice(0,3), low=by.filter(k=>o.S[k][0]<70&&!top.includes(k)).slice(-3).reverse();
   const fit=!khu&&(p.fit||{})[goal0], w=goal0.toLowerCase();
   let list="";
@@ -1591,7 +1592,9 @@ function ovHtml(p){
 const ovSent=new Set();
 function showOv(scroll){
   const p=current; if(!p||!chosen||!goal0||!guest) return;
-  withGoal(()=>{ $("ov").innerHTML=ovHtml(p); $("ovsec").classList.remove("hide"); liveOnly(); });
+  const id=p.id+(isKhu(p)?"@":""), was=$("ov").dataset.p===id?[...$("ov").querySelectorAll("details.crit[open]")].map(x=>x.dataset.ov):[];   /* đổi mục đích: mục khách đang mở vẫn mở */
+  withGoal(()=>{ $("ov").innerHTML=ovHtml(p); $("ov").dataset.p=id; $("ovsec").classList.remove("hide"); liveOnly(); });
+  was.forEach(k=>{ const x=k&&$("ov").querySelector(`[data-ov="${k}"]`); if(x) x.open=true; });
   const r=document.querySelector(`#goal input[value="${CSS.escape(goal0)}"]`); if(r&&!r.checked){ r.checked=true; ddSync(); }
   lockCard();
   requestAnimationFrame(()=>requestAnimationFrame(()=>$("ov").querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w)));
@@ -1624,6 +1627,7 @@ function whoTxt(){ $("who").innerHTML=`Liên hệ: <b>${esc(guest.name)}</b>, ${
 function openForm(){ $("gatebox").classList.remove("hide"); $("gatebox").scrollIntoView({behavior:"smooth",block:"start"}); }
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-goal]"); if(g) return setGoal(g.dataset.goal);
+  if(e.target.closest("#ovall")){ const ds=[...$("ov").querySelectorAll("details.crit")], open=ds.some(x=>!x.open); ds.forEach(x=>x.open=open); $("ovall").textContent=open?"Thu gọn":"Mở tất cả"; return; }
   if(e.target.closest("#ovmore")) return openForm();
   if(e.target.closest("#ovdown")) return $("ovsec").scrollIntoView({behavior:"smooth",block:"start"});
   const o=e.target.closest("[data-ovgo]"); if(!o) return;
@@ -1662,16 +1666,17 @@ function renderCard(p){
   const rows=keys.map(k=>{
     const sc=S[k], tip=pr&&k==="vtcan"?`<div class="vtsel"><select data-vt="view" aria-label="${kd==="hi"?"Mặt căn":"Mặt nhà"}">${opts(profFaces(p,pr),vtSel.view,kd==="hi"?"Chọn mặt căn (hướng, view)":"Chọn mặt nhà (hướng, view)")}</select><select data-vt="pos" aria-label="${kd==="hi"?"Tầng":"Vị trí lô"}">${opts(pr.floors,vtSel.pos,kd==="hi"?"Chọn tầng":"Chọn vị trí lô")}</select></div>`
       :k==="vtcan"?`<div class="vtsel"><select data-vt="dir" aria-label="Hướng căn">${opts(VT_DIR,vtSel.dir,"Chọn hướng")}</select><select data-vt="pos" aria-label="${kd==="hi"?"Tầng":"Vị trí lô"}">${opts(kd==="hi"?VT_FLOOR:VT_LOT,vtSel.pos,kd==="hi"?"Chọn tầng":"Chọn vị trí lô")}</select><select data-vt="view" aria-label="View">${opts(viewsOf(p),vtSel.view,"Chọn view")}</select></div>`:"";
+    const vtOn=k==="vtcan"&&!!tip&&Object.values(vtSel).some(Boolean), vtHint=k==="vtcan"&&tip&&!vtOn?`<small class="oh" style="display:block">bấm để chọn ${kd==="hi"?"tầng, hướng":"vị trí lô, hướng"}</small>`:"";
     const ab=s=>esc(brTxt(String(s||"").replace(/~\s?/g,"khoảng ")));
-    const sm=(right,bar)=>`<summary><span aria-hidden="true">${ICON[k]||"•"}</span><span class="nm">${esc(nm(k))}</span>${bar||"<span></span>"}<b>${right}</b><span class="chev" aria-hidden="true"></span></summary>`;
+    const sm=(right,bar)=>`<summary><span aria-hidden="true">${ICON[k]||"•"}</span><span class="nm">${esc(nm(k))}${vtHint}</span>${bar||"<span></span>"}<b>${right}</b><span class="chev" aria-hidden="true"></span></summary>`;
     if(!sc&&noKind) return `<details class="row crit na">${sm("–")}<div class="cb"><p>${esc(p.name)} không bán dòng ${esc(label)} nên không chấm mục này. Xem gợi ý phân khu hoặc dự án khác ở trên.</p></div></details>`;
     if(!sc&&na&&na[k]) return `<details class="row crit na">${sm("Chưa có dữ liệu")}<div class="cb">${ptl(na[k])}</div></details>`;
-    if(!sc) return `<details class="row crit na"${k==="vtcan"?" open":""}>${sm(k==="chuky"?"Đang làm":"Chưa chấm")}<div class="cb">${tip}<p>${k==="vtcan"?"Chọn hướng, tầng (vị trí lô) và view của căn bạn quan tâm để chấm. ":""}Kiểm tra: ${esc(ds(k))}</p></div></details>`;
+    if(!sc) return `<details class="row crit na"${vtOn?" open":""}>${sm(k==="chuky"?"Đang làm":"Chưa chấm")}<div class="cb">${tip}<p>${k==="vtcan"?"Chọn hướng, tầng (vị trí lô) và view của căn bạn quan tâm để chấm. ":""}Kiểm tra: ${esc(ds(k))}</p></div></details>`;
     const [v,why,m,x4]=sc, mm=(m||[]).filter(x=>k==="gia"||relevant(x[0]+" "+x[1],sel));
     const note=k==="tk"&&!pr?` <i style="font-style:normal">Điểm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công.</i>`:"";
     const more=critMore(k,x4);
     const [w1,w2]=splitWhy(why);
-    return `<details class="row crit" id="cr-${k}"${k==="vtcan"&&tip?" open":""}>${sm(v,`<div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>`)}<div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${tip}${ptl(w1,ab,note)}${w2?`<details class="more"><summary>Đọc thêm</summary>${ptl(w2,ab)}</details>`:""}${rel(k)}${mm.length?"":more}</div>${mm.length&&more?`<div class="full">${more}</div>`:""}</div></details>`}).join("");
+    return `<details class="row crit" id="cr-${k}"${vtOn?" open":""}>${sm(v,`<div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>`)}<div class="cb${mm.length?" two":""}">${mm.length?`<div class="mets">${mm.map(x=>`<span${(String(x[0])+x[1]).length>38?' class="w"':""}>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}<div>${tip}${ptl(w1,ab,note)}${w2?`<details class="more"><summary>Đọc thêm</summary>${ptl(w2,ab)}</details>`:""}${rel(k)}${mm.length?"":more}</div>${mm.length&&more?`<div class="full">${more}</div>`:""}</div></details>`}).join("");
   const tl=kd==="hi"?"cao tầng":"thấp tầng";
   const fin=finStatus(p,pr,c,ud,label);
   $("rows").innerHTML = ubar+`<div class="small"><div class="gates"><span>${pr?esc(pr.gate):"Pháp lý: Đạt ở cấp dự án (chủ đầu tư lớn), vẫn kiểm tra hồ sơ căn"}</span><span>Tài chính: ${esc(fin)}</span></div>`
