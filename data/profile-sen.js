@@ -1,8 +1,8 @@
-/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 29/12/2026.
+/* Hồ sơ riêng The Senique Hanoi (id "sen", Vinhomes Ocean Park 1), cập nhật 30/12/2026.
    CĐT CapitaLand Development (cùng Nomura Real Estate, Mitsubishi Estate), lô B6-CT02 trong Ocean Park 1. 3 tòa 37 tầng: The Senique I, The Senique II, The Senique Premier; khoảng 2.150 căn.
    - Quy mô, tiến độ: trang chính thức CapitaLand (capitaland.com/sites/theseniquehanoi, tiến độ tới 10/2026), Báo Đầu tư 10/2024.
      Khởi công 10/2024, cất nóc cả 3 tòa 5/2026; CĐT dự kiến bàn giao quý 2/2027 (tòa I, theo trang phân phối), nguồn khác ghi 8/2027.
-   - Giá: tin rao chuyển nhượng HĐMB Batdongsan (xem 29/12/2026, 41 tin bán không trùng), khoảng giữa bỏ 15% tin rẻ nhất và 15% tin đắt nhất.
+   - Giá: tin rao chuyển nhượng HĐMB Batdongsan (xem 30/12/2026, 43 tin bán không trùng), khoảng giữa bỏ 15% tin rẻ nhất và 15% tin đắt nhất.
      Chia theo tòa: đọc nội dung từng tin, 21/35 tin ghi rõ tòa; tòa Premier rao cao nhất, tòa I thấp nhất. Giá mở bán theo trang phân phối: từ khoảng 68 tr/m² (chưa VAT).
    - Loại căn theo diện tích CĐT (tòa I): 1PN 42 m², 2PN 54–81 m², 3PN 83–108 m², duplex 118–190 m², 4PN (tầng 37) 154–188 m².
    - Giá thuê: chưa bàn giao, chưa có tin cho thuê căn hộ: không ghi (trang hiện "Chưa có dữ liệu"). Không tự ước theo công thức.
@@ -35,7 +35,7 @@ D.projects.push({id:"sen",parent:"op1",tag:"OP1",name:"The Senique Hanoi",place:
   ["Vinhomes Ocean Park 1 (các tòa Vinhomes)","Chung cư bán lại","45–80 tr/m²","thap","Đã bàn giao, cư dân đông, giá mềm hơn.","Gia Lâm, Hà Nội"]],
  src:[["CapitaLand – trang chính thức The Senique Hanoi","https://www.capitaland.com/sites/theseniquehanoi/vn/index.html"],["Batdongsan – bán căn hộ The Senique Hanoi","https://batdongsan.com.vn/ban-can-ho-chung-cu-chung-cu-the-senique-hanoi"]],
  q15:Object.assign({},(OP1&&OP1.q15)||{}),
- u:{sale:35,rentN:0,units:{"2PN":{p:[3.55,4.75],k:"warn"},"3PN":{p:[5.2,7.1],k:"ok"}}}
+ u:{sale:43,rentN:0,units:{"2PN":{p:[3.55,4.75],k:"warn"},"3PN":{p:[5.2,7.1],k:"ok"}}}
 });
 
 if(DEEP){
@@ -48,7 +48,7 @@ if(DEEP){
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.sen = {
  kinds: ["hi"],
- updated: "29/12/2026",
+ updated: "30/12/2026",
  short: "SEN",
  devWord: "của CapitaLand",
  handed: false,
@@ -114,8 +114,8 @@ window.DXT_PROFILE.sen = {
    nice2: "2PN 54 m² hướng Đông Nam, tầng trung",
    units: {
     "1BR+": {a: [42, 42], k: "warn", t: "1PN", kh: [70, "1PN 42 m² chỉ có ở tòa I, tầng 2–19; tin rao 12/2026 chưa có căn 1PN có giá.", "0 tin rao 12/2026"], note: "Trang CĐT có 1PN 42 m² (tầng 2–19 tòa I). Chưa có tin chuyển nhượng 1PN có giá trong đợt xem 12/2026."},
-    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.55, 4]}, cut: 2, note: "Tin ghi tòa I: 2 tin 54 m² 3,55 tỷ (có tin trục 10 Tây Bắc tầng trung), đều ghi cắt lỗ khoảng 700 triệu, 54 m² Đông Nam tầng trung 4 tỷ. Cả dự án 10 tin 2PN 54 m², 7 tin ghi cắt lỗ; thấp nhất 3,28 tỷ (tin không ghi tòa)."},
-    "2BR+": {a: [64, 81], k: "ok", t: "2PN 64–81 m²", g: {cn: [4.3, 4.75]}, note: "Chưa có tin 2PN 64–81 m² ghi rõ tòa I; khoảng giá cả dự án (64 m² khoảng 4,29–4,75 tỷ; ngày 29/12 có 4 tin 4,29, 4,49, 4,55 (65 m², ghi cắt lỗ 500 triệu) và 4,75 tỷ (lô góc))."},
+    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.55, 4]}, cut: 2, note: "Tin ghi tòa I: 2 tin 54 m² 3,55 tỷ (có tin trục 10 Tây Bắc tầng trung), đều ghi cắt lỗ khoảng 700 triệu, 54 m² Đông Nam tầng trung 4 tỷ. Cả dự án 11 tin 2PN 54–55 m², 8 tin ghi cắt lỗ; thấp nhất 3,28 tỷ (tin không ghi tòa)."},
+    "2BR+": {a: [64, 81], k: "ok", t: "2PN 64–81 m²", g: {cn: [4.3, 4.75]}, note: "Chưa có tin 2PN 64–81 m² ghi rõ tòa I; khoảng giá cả dự án (64 m² khoảng 4,29–4,75 tỷ; ngày 30/12 có 4 tin 4,29, 4,49, 4,55 (65 m², ghi cắt lỗ 500 triệu) và 4,75 tỷ (lô góc))."},
     "3BR": {a: [83, 108], k: "ok", g: {cn: [5.8, 6.3]}, cut: 1, note: "Tin ghi tòa I: 96,8 m² tầng 9 view công viên 5,81 tỷ (ghi cắt lỗ), 101,5 m² tầng thấp ban công Tây Bắc 6,2 tỷ, thêm 1 tin 101,5 m² 6,3 tỷ (25/12). Thấp hơn tòa II và Premier cùng diện tích."},
     "Duplex": {a: [117, 190], k: "warn", t: "Duplex", g: {cn: [10.2, 11.2]}, cut: 1, note: "Tin ghi tòa I: 133,7 m² ban công Đông Nam view biển hồ 10,2 tỷ (ghi cắt lỗ 1,5 tỷ), 147 m² tầng 2x 11,2 tỷ. Ít tin, tệp mua hẹp."},
     "Penthouse": {a: [153, 188], k: "warn", t: "Penthouse 4PN", kh: [80, "4PN chỉ ở tầng 37, rất ít căn; chưa có tin rao 4PN tòa I có giá.", "0 tin rao tòa I"], note: "Chưa có tin chuyển nhượng 4PN tòa I; tòa II có 2 tin 13,8–17,5 tỷ."}
@@ -130,9 +130,9 @@ window.DXT_PROFILE.sen = {
    info: "37 tầng, cạnh tòa I (phía Đông Nam). Tin rao 12/2026: 3PN ban công Đông Nam view biển hồ, hồ Đảo Cọ rao cao hơn tòa I; có tin 4PN tầng 37.",
    nice2: "2PN 64 m² hoặc 3PN ban công Đông Nam view biển hồ",
    units: {
-    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.4, 4]}, cut: 1, note: "Tin tòa II: 54 m² tầng 5 view bể bơi 50 m, giá thỏa thuận, ghi giảm 20% giá gốc. Tin mới 22/12/2026: 54,4 m² tòa Sen 2 view bể bơi 3,4 tỷ (khoảng 62 tr/m²). Mới 1 tin có giá: dùng khoảng cả dự án (3,4–4 tỷ)."},
-    "2BR+": {a: [64, 81], k: "ok", t: "2PN 64–81 m²", g: {cn: [4.3, 4.75]}, note: "Chưa có tin 2PN 64–81 m² ghi rõ tòa II; khoảng giá cả dự án (64 m² khoảng 4,29–4,75 tỷ; ngày 29/12 có 4 tin 4,29, 4,49, 4,55 (65 m², ghi cắt lỗ 500 triệu) và 4,75 tỷ (lô góc))."},
-    "3BR": {a: [83, 108], k: "ok", g: {cn: [5, 8.5]}, cut: 1, note: "Tin ghi tòa II: 83,2 m² Tây Bắc tầng trung 4,99 tỷ; 96,8 m² Đông Nam view hồ Đảo Cọ 7,1 tỷ (ghi cắt lỗ 10%); 101,5 m² Đông Nam tầng trung view biển hồ 7,55 tỷ; 101 m² view hồ điều hòa 8,5 tỷ."},
+    "2BR": {a: [54, 55], k: "warn", t: "2PN 54 m²", g: {cn: [3.4, 4]}, cut: 2, note: "Tin tòa II: 54 m² tầng 5 view bể bơi 50 m, giá thỏa thuận, ghi giảm 20% giá gốc; tin mới 29/12: 55 m² Đông Nam 3,72 tỷ, ghi cắt lỗ. Tin mới 22/12/2026: 54,4 m² tòa Sen 2 view bể bơi 3,4 tỷ (khoảng 62 tr/m²). Mới 2 tin có giá: dùng khoảng cả dự án (3,4–4 tỷ)."},
+    "2BR+": {a: [64, 81], k: "ok", t: "2PN 64–81 m²", g: {cn: [4.3, 4.75]}, note: "Chưa có tin 2PN 64–81 m² ghi rõ tòa II; khoảng giá cả dự án (64 m² khoảng 4,29–4,75 tỷ; ngày 30/12 có 4 tin 4,29, 4,49, 4,55 (65 m², ghi cắt lỗ 500 triệu) và 4,75 tỷ (lô góc))."},
+    "3BR": {a: [83, 108], k: "ok", g: {cn: [4.9, 8.5]}, cut: 1, note: "Tin ghi tòa II: 83,2 m² Tây Bắc tầng trung 4,9 tỷ (hôm trước 4,99); 96,8 m² Đông Nam view hồ Đảo Cọ 7,1 tỷ (ghi cắt lỗ 10%); 101,5 m² Đông Nam tầng trung view biển hồ 7,55 tỷ; 101 m² view hồ điều hòa 8,5 tỷ."},
     "Duplex": {a: [117, 190], k: "warn", t: "Duplex", g: {cn: [10.2, 13.5]}, note: "Chưa có tin duplex ghi rõ tòa II; khoảng giá cả dự án 10,2–13,5 tỷ (3 tin, 134–148 m²; tin 117 m² 7,6 tỷ đã gỡ)."},
     "Penthouse": {a: [153, 188], k: "warn", t: "Penthouse 4PN", g: {cn: [13.8, 17.5]}, note: "Tin ghi tòa II: 153,6 m² ban công Tây Bắc view đảo Ngọc Trai 13,8 tỷ, 177,5 m² ban công Đông Nam 17,5 tỷ (90–99 tr/m²). Chỉ tầng 37, tệp mua rất hẹp."}
    },
@@ -196,7 +196,7 @@ window.DXT_PROFILE.sen = {
  cpshNote: "Mức phí theo trang tổng hợp phí Ocean Park (khoảng 10/2025), chưa VAT. Đơn vị vận hành: CapitaLand chưa công bố. Các dự án CapitaLand ở Hà Nội trước đây đều thuê đơn vị chuyên nghiệp vận hành trong tòa (Mulberry Lane: PMC; Seasons Avenue: Savills), không giao Vinhomes. Dự án không phải Vinhomes trong Ocean Park như Masteri Waterfront cũng vậy: trong tòa do đơn vị của CĐT vận hành, cư dân đóng thêm phí khu đô thị Ocean Park ngoài tòa. Nên The Senique nhiều khả năng: trong tòa do đơn vị CapitaLand chọn, ngoài tòa theo khu đô thị Ocean Park (chưa có văn bản xác nhận). Liên hệ Nguyễn Tâm để được báo biểu phí và đơn vị vận hành chính thức.",
  gia: [62, "Giá rao chuyển nhượng 12/2026 khoảng 60–74 triệu/m², ngang Masteri Lakeside, cao hơn căn Vinhomes đã bàn giao cùng khu. Trả giá được vì nhiều chủ đang cắt lỗ, nhất là 2PN 54 m²."],
  giaBig: "Dòng căn lớn (3PN): ít tin cắt lỗ hơn dòng 2PN nhỏ.",
- tk: [52, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB (có thủ tục, phí). Khoảng 35 tin rao bán 12/2026, khoảng 1/3 ghi cắt lỗ: bán lại ngắn hạn phải cạnh tranh giá."],
+ tk: [52, "Trước bàn giao chỉ bán lại được bằng chuyển nhượng HĐMB (có thủ tục, phí). Khoảng 43 tin rao bán 12/2026, khoảng 1/3 ghi cắt lỗ: bán lại ngắn hạn phải cạnh tranh giá."],
  who: {
   small: "Người mua lại 1PN: người trẻ, nhà đầu tư cho thuê chuyên gia, sinh viên VinUni.",
   mid: "Người mua lại 2PN: gia đình trẻ phía Đông Hà Nội, người từ nội đô chuyển sang cần không gian xanh.",
@@ -228,9 +228,9 @@ window.DXT_PROFILE.sen = {
  rrRate: "Khoản vay ngân hàng tự thu xếp: lãi ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu (thị trường 12/2026), sau đó thả nổi khoảng 13–16%/năm.",
  giugia: [70, "CĐT nước ngoài, căn mới trong Ocean Park 1 đã đông dân. Nhưng 12/2026 khoảng 1/3 tin rao ghi cắt lỗ: giá ngắn hạn chưa giữ được, chỉ nên kỳ vọng giữ giá dài hạn sau bàn giao."],
  buy: [
-  ["ok", "3BR khoảng 5,2–7,1 tỷ (tòa I khoảng 5,8–6,3, tòa II 5–8,5, Premier 6–8,2): căn để ở, ít tin cắt lỗ hơn; chọn ban công Đông Nam view biển hồ."],
+  ["ok", "3BR khoảng 5,2–7,1 tỷ (tòa I khoảng 5,8–6,3, tòa II 4,9–8,5, Premier 6–8,2): căn để ở, ít tin cắt lỗ hơn; chọn ban công Đông Nam view biển hồ."],
   ["ok", "2BR+ 64 m² khoảng 4,3–4,75 tỷ: 2 phòng ngủ rộng hơn, căn góc."],
-  ["warn", "2BR 54 m² khoảng 3,4–4 tỷ: 7/10 tin ghi cắt lỗ 400–700 triệu; chỉ mua khi trả được giá thấp."],
+  ["warn", "2BR 54 m² khoảng 3,4–4 tỷ: 8/11 tin ghi cắt lỗ 400–700 triệu; chỉ mua khi trả được giá thấp."],
   ["warn", "1BR+ (1PN 42 m²): chưa có tin rao có giá."],
   ["warn", "Duplex khoảng 10,2–13,5 tỷ: ít tin, tệp mua hẹp."],
   ["warn", "Penthouse khoảng 13,8–17,5 tỷ: rất ít căn, tệp mua rất hẹp."]

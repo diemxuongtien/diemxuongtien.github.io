@@ -240,7 +240,7 @@ const gc = lo({
  nbRead:"Global Centre chưa có giá CĐT để so. Các khu Vinhomes quanh Hà Nội đang rao thấp tầng bình quân khoảng 211 tr/m² đất: dùng làm mốc khi CĐT ra giá.",
  zone:"Vinhomes Global Centre (tên cũ Vinhomes Olympic, Global Sportia) rộng khoảng 9.139 ha ở phía Nam Hà Nội, chia 4 phân khu A, B, C, D, quy mô khoảng 1,15 triệu dân. Khởi công 12/2025, toàn khu tới 2036. CĐT chưa mở bán, chưa có bảng giá",
  pm:[0,0], pmCmp:null, pmNote:"chưa có giá CĐT", pmTxt:"chưa có giá CĐT",
- giaMets:[["Giá CĐT","chưa công bố"],["Thấp tầng Global Gate (rao)","khoảng 235–380 tr/m² đất"],["Thấp tầng Ocean Park 2 (rao)","khoảng 110–185 tr/m² đất"]],
+ giaMets:[["Giá CĐT","chưa công bố"],["Thấp tầng Global Gate (rao)","khoảng 220–300 tr/m² đất"],["Thấp tầng Ocean Park 2 (rao)","khoảng 110–185 tr/m² đất"]],
  towers:gcTowers(true,()=>({"Liền kề":NO("Liền kề",GC_W("Liền kề"),20),"Shophouse":NO("Shophouse",GC_W("Shophouse"),24),"Song lập":NO("Song lập",GC_W("Song lập"),36),"Đơn lập":NO("Đơn lập",GC_W("Đơn lập"),44)}),GC_FACES),
  facesNote:"Chưa có mặt bằng chi tiết; mức điểm theo vị trí thường gặp.",
  phap:[38,"Đã có chủ trương, khởi công 12/2025; giải phóng mặt bằng phê duyệt khoảng 84,7% (15/10/2026). Tháng 10/2026 mới đủ điều kiện huy động vốn, chưa phải đủ điều kiện bán nhà. Theo luật, tiền cọc trước khi ký không quá 5%.",[["Mở bán","chưa có lịch"],["Giải phóng mặt bằng","khoảng 84,7%"]]],

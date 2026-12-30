@@ -1,8 +1,8 @@
-/* Hồ sơ riêng Masteri Lakeside (id "mls", Vinhomes Ocean Park 1), cập nhật 29/12/2026.
+/* Hồ sơ riêng Masteri Lakeside (id "mls", Vinhomes Ocean Park 1), cập nhật 30/12/2026.
    Chưa bàn giao: tòa L1 The Liberty theo tin rao dự kiến nhận nhà cuối 2026 (một tin ghi tháng 10/2026), L2, L3 chưa có mốc.
    Mua bằng chuyển nhượng HĐMB từ người mua đợt trước (trang không có bảng hàng CĐT cho dự án này; Salepro 12/2026 không phân phối).
    - Quy mô, tiện ích, mật độ: trang chính thức masterisehomes.com/masteri-lakeside; tổng căn 2.461 theo tổng hợp báo chí (chưa có trên trang CĐT).
-   - Giá: tin rao chuyển nhượng Batdongsan (xem 29/12/2026, 40 tin không trùng). Nhiều tin ghi giá gốc HĐMB, dùng để tính mức cắt lỗ.
+   - Giá: tin rao chuyển nhượng Batdongsan (xem 30/12/2026, 40 tin không trùng). Nhiều tin ghi giá gốc HĐMB, dùng để tính mức cắt lỗ.
    - Diện tích: theo tin rao (CĐT chưa công bố bảng diện tích trên trang).
    - Giá thuê: dự án chưa bàn giao, chưa có tin cho thuê; dùng giá rao thuê đúng loại căn ở Masteri Waterfront cùng khu (dự án so sánh).
    Số liệu chưa xác thực ghi "khoảng" hoặc "cần xác nhận". Giá là giá rao, không phải giá giao dịch.
@@ -36,7 +36,7 @@ Object.assign(P,{
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.mls = {
  kinds: ["hi"],
- updated: "29/12/2026",
+ updated: "30/12/2026",
  short: "MLS",
  handed: false,
  handover: "cuối 2026 – đầu 2027 (L1)",
@@ -101,7 +101,7 @@ window.DXT_PROFILE.mls = {
     "1BR+": {a: [45, 47], k: "warn", g: {cn: [3, 3.5]}, cut: 3, note: "Tin rao 12/2026 (cả dự án): 8 tin 1PN+ 41–48 m², phần lớn khoảng 3–3,5 tỷ; 3 tin 47 m² 3 tỷ ghi lỗ khoảng 480–500 triệu (1 tin ghi tòa L1, có thể là cùng một căn); tin giảm 300 triệu đã gỡ."},
     "2BR": {a: [62, 66], k: "warn", g: {cn: [4.2, 4.68]}, cut: 3, note: "Tin rao 12/2026 (cả dự án): 24 tin 2PN 62–66 m² khoảng 4,2–4,7 tỷ, 16 tin cắt lỗ (3 tin 66 m² 4,3–4,4 tỷ không ghi tòa). Căn góc L1 66 m² giá gốc 5,235 tỷ rao 4,35 tỷ (lỗ khoảng 900 triệu); nhiều tin khác ghi lỗ 400–700 triệu."},
     "2BR+": {a: [66, 69], k: "ok", g: {cn: [4.9, 5.55]}, cut: 0, note: "Tin rao 12/2026 (cả dự án): 2PN+, 2PN góc 66–69 m² khoảng 4,9–5,5 tỷ; tin tòa L1 67 m² 4,9 tỷ ghi cắt lỗ đã gỡ (28/12)."},
-    "3BR": {a: [86, 90], k: "ok", g: {cn: [5.8, 7.2]}, note: "Tin rao (cả dự án, ít tin): 3PN 86–90 m² khoảng 5,8–7,2 tỷ (69–83 tr/m²); ngày 29/12 chỉ có 1 tin 82,3 m² 5,4 tỷ (66 tr/m²), giữ giá cũ. Ít tin, cần thêm căn để so."},
+    "3BR": {a: [86, 90], k: "ok", g: {cn: [5.8, 7.2]}, note: "Tin rao (cả dự án, ít tin): 3PN 86–90 m² khoảng 5,8–7,2 tỷ (69–83 tr/m²); ngày 30/12 chỉ có 1 tin 82,3 m² 5,4 tỷ (66 tr/m²), giữ giá cũ. Ít tin, cần thêm căn để so."},
     "Penthouse": {a: null, k: "warn", t: "Penthouse", kh: [86, "Penthouse chỉ ở tầng trên cùng, rất ít căn; chưa có tin chuyển nhượng, chưa có giá. Rất hiếm, nhưng tệp mua rất hẹp.", "rất ít căn, 0 tin rao"], note: "Trang CĐT có liệt kê Penthouse; chưa có diện tích, giá, tin chuyển nhượng."}
    },
    faces: [
@@ -118,7 +118,7 @@ window.DXT_PROFILE.mls = {
     "1BR+": {a: [45, 47], k: "warn", g: {cn: [3, 3.5]}, cut: 1, note: "Tin rao 12/2026 (cả dự án): 1PN+ phần lớn khoảng 3–3,5 tỷ (8 tin); 1 tin tòa L2 44 m² 3,08 tỷ ghi cắt lỗ 400 triệu."},
     "2BR": {a: [62, 66], k: "warn", g: {cn: [4.2, 4.68]}, cut: 3, note: "Tin rao 12/2026: L3 căn góc 62 m² khoảng 4,25 tỷ; L3 65 m² rao 4,43 tỷ ghi lỗ 700 triệu; tòa U38a 63 m² 4,25 tỷ ghi cắt lỗ sâu; L3 66 m² 4,9 tỷ ghi lỗ 700 triệu."},
     "2BR+": {a: [66, 69], k: "ok", g: {cn: [4.9, 5.55]}, cut: 1, note: "Tin rao 12/2026: L2 căn góc 69 m² view hồ Ngọc Trai khoảng 5,53 tỷ, ghi lỗ 400 triệu."},
-    "3BR": {a: [86, 90], k: "ok", g: {cn: [5.8, 7.2]}, note: "Tin rao (cả dự án, ít tin): 3PN 86–90 m² khoảng 5,8–7,2 tỷ; ngày 29/12 chỉ có 1 tin 82,3 m² 5,4 tỷ (66 tr/m²), giữ giá cũ."}
+    "3BR": {a: [86, 90], k: "ok", g: {cn: [5.8, 7.2]}, note: "Tin rao (cả dự án, ít tin): 3PN 86–90 m² khoảng 5,8–7,2 tỷ; ngày 30/12 chỉ có 1 tin 82,3 m² 5,4 tỷ (66 tr/m²), giữ giá cũ."}
    },
    faces: [
     ["Mặt hồ Ngọc Trai", 88, "Theo tin rao L2: view hồ đẹp."],

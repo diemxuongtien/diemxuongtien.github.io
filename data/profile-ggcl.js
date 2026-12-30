@@ -1,8 +1,8 @@
-/* Hồ sơ riêng thấp tầng Vinhomes Global Gate (id "ggcl", Cổ Loa, Đông Anh, Hà Nội), cập nhật 29/12/2026: chia theo 3 phân khu Tinh Hoa, Thịnh Vượng, Cát Tường.
+/* Hồ sơ riêng thấp tầng Vinhomes Global Gate (id "ggcl", Cổ Loa, Đông Anh, Hà Nội), cập nhật 30/12/2026: chia theo 3 phân khu Tinh Hoa, Thịnh Vượng, Cát Tường.
    - Phân khu: Tinh Hoa (Thiên Nga, Hoàng Gia: đơn lập, song lập, tứ lập, liền kề), Thịnh Vượng (Ngôi Sao, Thời Đại), Cát Tường (Viễn Đông, Nhật Nguyệt, Ánh Dương: liền kề, shophouse)
      theo trang giới thiệu dự án của môi giới (vinhomescoloadonganh.com.vn 6/2025, duanvinhomecoloa.com). Tổng khoảng 4.147 căn thấp tầng.
    - Cao tầng trong khu: Masteri Grand Avenue (Masterise, phiếu riêng mga); các dự án căn hộ khác (Lumière Prime Hills, The Continental, The Cosmopolitan của MIK) chưa có phiếu.
-   - Giá bán, giá thuê: tin rao Batdongsan (giá bán xem 29/12/2026, giá thuê xem 28/12/2026: khoảng 330 tin bán, 30 tin cho thuê thấp tầng). Phân khu lấy theo tên khu, mã căn ghi trong tin
+   - Giá bán, giá thuê: tin rao Batdongsan (giá bán xem 30/12/2026, giá thuê xem 28/12/2026: khoảng 284 tin bán, 30 tin cho thuê thấp tầng). Phân khu lấy theo tên khu, mã căn ghi trong tin
      (TN, HG = Tinh Hoa; NS, TĐ = Thịnh Vượng; VĐ, NN, AD = Cát Tường); loại nhà theo tin, không ghi thì theo diện tích đất. Lấy khoảng giữa (bỏ 15% rẻ nhất, 15% đắt nhất).
    - Giá thuê: tin cho thuê ít ghi phân khu: dùng tin cả khu cùng loại nhà, ghi rõ trong note; bỏ tin thuê từng tầng, 1 phòng. Không tự ước theo công thức.
    - Diện tích là diện tích đất ghi trên tin. Giá là giá rao, không phải giá giao dịch. */
@@ -25,7 +25,7 @@ const NO = (t,k,why) => ({a: null, k: k||"warn", t, kh: [80, why, "0 tin có gi�
 
 PR.ggcl = {
  kinds: ["lo"],
- updated: "29/12/2026",
+ updated: "30/12/2026",
  short: "VGG",
  devWord: "của Vinhomes",
  twWord: "phân khu",
@@ -50,41 +50,41 @@ PR.ggcl = {
   {n: "Thấp tầng Vinhomes Wonder City", at: "Đan Phượng, Hà Nội", km: 30, st: "Đang bàn giao từ 3/2026", m: [130, 230], p2: null, r2: null, tip: "Khu mới phía Tây, giá thấp hơn."}
  ],
  nearbyNote: "Giá là giá rao trên Batdongsan (12/2026), đơn giá theo m² đất.",
- nbRead: "Đơn giá rao liền kề Global Gate khoảng 235–380 tr/m² đất (Batdongsan 12/2026), cao hơn Wonder City, ngang phần mềm của OP1.",
+ nbRead: "Đơn giá rao liền kề Global Gate khoảng 220–300 tr/m² đất (Batdongsan 12/2026), cao hơn Wonder City, ngang phần mềm của OP1.",
  zone: "Thấp tầng Global Gate gồm 3 phân khu: Tinh Hoa (Thiên Nga, Hoàng Gia; biệt thự, liền kề quanh hồ, đắt nhất), Thịnh Vượng (Ngôi Sao, Thời Đại), Cát Tường (Viễn Đông, Nhật Nguyệt, Ánh Dương; liền kề, shophouse, gần Vincom). Đang bàn giao theo đợt",
- pm: [235, 380],
- pmCmp: [235, 380],
- pmNote: "đơn giá rao liền kề Global Gate khoảng 235–380 triệu/m² đất (Batdongsan 12/2026), tùy phân khu, mặt đường",
- pmTxt: "khoảng 235–380 tr/m² đất",
- giaMets: [["Liền kề Tinh Hoa (rao)", "khoảng 18–38,5 tỷ"], ["Liền kề Cát Tường (rao)", "khoảng 14,7–23,8 tỷ"], ["Song lập (rao)", "khoảng 29–54 tỷ"], ["Tin ghi cắt lỗ, giảm giá", "khoảng 1/5 tin liền kề"]],
+ pm: [220, 300],
+ pmCmp: [220, 300],
+ pmNote: "đơn giá rao liền kề Global Gate khoảng 220–300 triệu/m² đất (Batdongsan 12/2026), tùy phân khu, mặt đường",
+ pmTxt: "khoảng 220–300 tr/m² đất",
+ giaMets: [["Liền kề Tinh Hoa (rao)", "khoảng 17–23,5 tỷ"], ["Liền kề Cát Tường (rao)", "khoảng 13,9–18,3 tỷ"], ["Song lập (rao)", "khoảng 29–54 tỷ"], ["Tin ghi cắt lỗ, giảm giá", "khoảng 1/4 tin liền kề"]],
  rentNote: "Batdongsan 12/2026",
  towers: {
   TH: {name: "Phân khu Tinh Hoa", alias: ["thien nga", "hoang gia"], lo: true, per: 0, short: "Thiên Nga, Hoàng Gia, quanh hồ, đắt nhất",
-   info: "Gồm Thiên Nga (TN) và Hoàng Gia (HG): biệt thự đơn lập, song lập, tứ lập, liền kề, cạnh hồ và công viên Xứ Sở Thần Tiên. Giá cao nhất khu. Tin rao 12/2026: khoảng 95 tin ghi rõ Tinh Hoa, khoảng 1/4 tin liền kề ghi cắt lỗ.",
+   info: "Gồm Thiên Nga (TN) và Hoàng Gia (HG): biệt thự đơn lập, song lập, tứ lập, liền kề, cạnh hồ và công viên Xứ Sở Thần Tiên. Giá cao nhất khu. Tin rao 12/2026: khoảng 47 tin ghi rõ Tinh Hoa, khoảng 1/4 tin liền kề ghi cắt lỗ.",
    nice2: "liền kề, tứ lập sát hồ, công viên Thiên Nga",
    units: {
-    "Liền kề": U([63, 96], [18, 38.5], Object.assign({k: "ok", cut: 8, note: "81 tin ghi Tinh Hoa: 63–96 m² khoảng 18–38,5 tỷ (259–381 tr/m²), 20 tin ghi cắt lỗ (xem 29/12: đọc 36 tin, 8 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thiên Nga riêng: 15–25 triệu."}, LK_R)),
-    "Tứ lập": U([127, 127.5], [39, 40], {k: "warn", cut: 0, note: "Khoảng 4–5 tin tứ lập 127,5 m²: khoảng 39–40 tỷ; ngày 29/12 không có tin cắt lỗ. Chưa có tin cho thuê."}),
+    "Liền kề": U([63, 85], [17, 23.5], Object.assign({k: "ok", cut: 8, note: "35 tin ghi rõ Tinh Hoa (đọc 30/12/2026, đủ 230 tin liền kề, biệt thự của khu): 63–85 m² phần lớn khoảng 17–23,5 tỷ (246–299 tr/m²), căn lớn hoặc vị trí đẹp rao tới 28,9 tỷ; 8 tin cắt lỗ trong 30 ngày gần nhất." + RNOTE_LK + " Tin Thiên Nga riêng: 15–25 triệu."}, LK_R)),
+    "Tứ lập": U([127, 127.5], [39, 40], {k: "warn", cut: 0, note: "Khoảng 4–5 tin tứ lập 127,5 m²: khoảng 39–40 tỷ; ngày 30/12 không có tin cắt lỗ. Chưa có tin cho thuê."}),
     "Song lập": U([150, 165], [42, 54], {k: "warn", cut: 1, note: "6 tin song lập: khoảng 42–54 tỷ; 1 tin Thiên Nga 143 m² 45 tỷ ghi cắt lỗ sâu 20 tỷ (29/12). Tin cho thuê song lập cả khu 19–80 triệu (3 tin, căn góc kinh doanh), chưa đủ để dùng."}),
     "Đơn lập": NO("Đơn lập", "warn", "Đơn lập Tinh Hoa rất ít tin có giá (1 tin 115 tỷ, các tin khác giá thỏa thuận); liên hệ Nguyễn Tâm để được báo giá thật."),
     "Shophouse": U([75, 85], [25, 33], {k: "warn", note: "Chỉ 2 tin shophouse ghi Tinh Hoa: 25–33 tỷ (75–85 m²). Ít tin, cần so thêm. Giá thuê shophouse cả khu 10–40 triệu/tháng (6 tin)."})
    },
    faces},
   TV: {name: "Phân khu Thịnh Vượng", alias: ["ngoi sao", "thoi dai"], lo: true, per: 0, short: "Ngôi Sao, Thời Đại, liền kề giá vừa",
-   info: "Gồm Ngôi Sao (NS) và Thời Đại (TĐ): chủ yếu liền kề, ít song lập, đơn lập ven hồ; có Masteri Grand Avenue và The Continental trong phân khu. Tin rao 12/2026: khoảng 25 tin ghi rõ Thịnh Vượng, gần 40% ghi cắt lỗ.",
+   info: "Gồm Ngôi Sao (NS) và Thời Đại (TĐ): chủ yếu liền kề, ít song lập, đơn lập ven hồ; có Masteri Grand Avenue và The Continental trong phân khu. Tin rao 12/2026: khoảng 23 tin ghi rõ Thịnh Vượng, gần 40% ghi cắt lỗ.",
    nice2: "liền kề đối diện chung cư hoặc mặt đường lớn",
    units: {
-    "Liền kề": U([63, 85], [15.9, 24], Object.assign({k: "ok", cut: 8, note: "23 tin ghi Thịnh Vượng: 63–85 m² khoảng 15,9–24 tỷ (250–317 tr/m²), 9 tin ghi cắt lỗ (xem 29/12: đọc 22 tin, 8 tin cắt lỗ trong 30 ngày gần nhất)." + RNOTE_LK + " Tin Thịnh Vượng riêng: 1 tin thuê tầng 1 TP1 15 triệu."}, LK_R)),
-    "Shophouse": U([93, 108], [12.8, 12.8], {k: "warn", cut: 1, note: "Chỉ 1 tin shophouse ghi Thịnh Vượng: 108 m² 12,8 tỷ (cắt lỗ). Ít tin. Có 1 tin cho thuê shophouse Thời Đại đối diện chung cư 93 m² 15 triệu/tháng."}),
+    "Liền kề": U([63, 85], [15, 21], Object.assign({k: "ok", cut: 8, note: "22 tin ghi rõ Thịnh Vượng (đọc 30/12/2026): 63–85 m² phần lớn khoảng 15–21 tỷ (238–267 tr/m²), 8 tin cắt lỗ trong 30 ngày gần nhất." + RNOTE_LK + " Tin Thịnh Vượng riêng: 1 tin thuê tầng 1 TP1 15 triệu."}, LK_R)),
+    "Shophouse": U([93, 108], [12.8, 12.8], {k: "warn", cut: 0, note: "Tin duy nhất ghi Thịnh Vượng (108 m² 12,8 tỷ, cắt lỗ) đã gỡ, giữ giá cũ để tham khảo. Ít tin. Có 1 tin cho thuê shophouse Thời Đại đối diện chung cư 93 m² 15 triệu/tháng."}),
     "Song lập": NO("Song lập", "warn", "Chưa có tin song lập ghi rõ Thịnh Vượng có giá; liên hệ Nguyễn Tâm để được báo giá thật."),
     "Đơn lập": NO("Đơn lập", "warn", "Đơn lập Thịnh Vượng rất ít (khoảng 4 căn ven hồ), chưa có tin có giá; liên hệ Nguyễn Tâm để được báo giá thật.")
    },
    faces},
   CT: {name: "Phân khu Cát Tường", alias: ["vien dong", "nhat nguyet", "anh duong"], lo: true, per: 0, short: "Viễn Đông, Nhật Nguyệt, Ánh Dương, gần Vincom, giá mềm nhất",
-   info: "Gồm Viễn Đông (VĐ), Nhật Nguyệt (NN), Ánh Dương (AD): chủ yếu liền kề, shophouse; khu mở, có Vincom và trường học theo quy hoạch, đối diện Trung tâm Triển lãm. Tin rao 12/2026: khoảng 55 tin ghi rõ Cát Tường.",
+   info: "Gồm Viễn Đông (VĐ), Nhật Nguyệt (NN), Ánh Dương (AD): chủ yếu liền kề, shophouse; khu mở, có Vincom và trường học theo quy hoạch, đối diện Trung tâm Triển lãm. Tin rao 12/2026: khoảng 35 tin ghi rõ Cát Tường.",
    nice2: "liền kề, shophouse gần Vincom hoặc mặt trục đối diện Trung tâm Triển lãm",
    units: {
-    "Liền kề": U([62.5, 80], [14.7, 23.8], Object.assign({k: "ok", cut: 7, note: "49 tin ghi Cát Tường: 62,5–80 m² khoảng 14,7–23,8 tỷ (235–274 tr/m²), 7 tin ghi cắt lỗ (xem 29/12: đọc 31 tin, 7 tin cắt lỗ trong 30 ngày gần nhất; thấp nhất Ánh Dương 62,5 m² 13,9 tỷ)." + RNOTE_LK + " Tin Cát Tường riêng: 1 tin Viễn Đông 135 m² làm văn phòng 50 triệu."}, LK_R)),
+    "Liền kề": U([62.5, 80], [13.9, 18.3], Object.assign({k: "ok", cut: 7, note: "30 tin ghi rõ Cát Tường (đọc 30/12/2026): 62,5–80 m² phần lớn khoảng 13,9–18,3 tỷ (221–266 tr/m²), thấp nhất 62,5 m² 13,5 tỷ, căn lớn tới 28 tỷ; 7 tin cắt lỗ trong 30 ngày gần nhất." + RNOTE_LK + " Tin Cát Tường riêng: 1 tin Viễn Đông 135 m² làm văn phòng 50 triệu."}, LK_R)),
     "Shophouse": U([85, 156], [14.4, 30], Object.assign({k: "warn", cut: 1, note: "Tin shophouse hầu hết không ghi phân khu: dùng tin cả khu, 39 tin 85–156 m² khoảng 14,4–30 tỷ, 3 tin cắt lỗ. Tin ghi rõ Cát Tường chỉ 2 tin (141–240 m², khoảng 40 tỷ). Giá thuê shophouse cả khu 10–40 triệu/tháng (6 tin)."}, SH_R)),
     "Song lập": U([125, 125], [30.2, 32], {k: "warn", note: "Chỉ 2 tin song lập ghi Cát Tường: 125 m² khoảng 30,2–32 tỷ. Ít tin. Chưa có tin cho thuê."})
    },
@@ -123,9 +123,9 @@ PR.ggcl = {
  cpshFee: null,
  cpsh: [60, "Thấp tầng: phí dịch vụ tính theo m² đất; chi phí lớn là tự hoàn thiện, bảo trì nhà."],
  cpshNote: "",
- gia: [48, "Thấp tầng 12/2026: liền kề Tinh Hoa khoảng 18–38,5 tỷ, Thịnh Vượng khoảng 15,9–24 tỷ, Cát Tường khoảng 14,7–23,8 tỷ (235–380 tr/m² đất); song lập khoảng 29–54 tỷ. Khoảng 1/5 tin liền kề ghi cắt lỗ; giá rao cả khu đã giảm khoảng 16,6% trong 12 tháng."],
+ gia: [48, "Thấp tầng 12/2026: liền kề Tinh Hoa khoảng 17–23,5 tỷ, Thịnh Vượng khoảng 15–21 tỷ, Cát Tường khoảng 13,9–18,3 tỷ (220–300 tr/m² đất); song lập khoảng 29–54 tỷ. Khoảng 1/4 tin liền kề ghi cắt lỗ; giá rao cả khu đã giảm khoảng 16,6% trong 12 tháng."],
  giaBig: "Song lập, đơn lập: ít người đủ tiền mua, bán lâu.",
- tk: [46, "Khoảng 4.147 căn thấp tầng, khoảng 330 tin rao bán lại cùng lúc, nhiều tin cắt lỗ: bán lại ngắn hạn khó."],
+ tk: [46, "Khoảng 4.147 căn thấp tầng, khoảng 284 tin rao bán lại cùng lúc, nhiều tin cắt lỗ: bán lại ngắn hạn khó."],
  who: {
   small: "Người mua liền kề, shophouse: gia đình phía Bắc Hà Nội muốn nhà đất, người kinh doanh trên trục đối diện chung cư, Trung tâm Triển lãm.",
   mid: "Người mua song lập, tứ lập: gia đình khá giả, nhiều thế hệ.",
@@ -136,7 +136,7 @@ PR.ggcl = {
   mid: "Người mua song lập, tứ lập: gia đình khá giả, nhiều thế hệ.",
   big: "Người mua đơn lập: chủ doanh nghiệp, gia đình tài chính rất mạnh. Tệp rất hẹp."
  },
- khanTxt: [42, "Khoảng 4.147 căn thấp tầng, 330 tin rao bán lại, CĐT vẫn có hàng: nguồn cung cùng loại nhiều."],
+ khanTxt: [42, "Khoảng 4.147 căn thấp tầng, 284 tin rao bán lại, CĐT vẫn có hàng: nguồn cung cùng loại nhiều."],
  bigHold: [3, "Nhà đất gần trung tâm (8,9 km) giữ giá tốt hơn khi khu đông dân; giá rao đang điều chỉnh."],
  nice2: "liền kề góc gần hồ, công viên hoặc trục kinh doanh",
  chuky: [62, "Thị trường 12/2026: lãi vay thả nổi khoảng 13–16%/năm; nhiều chủ cắt lỗ, giá rao đã giảm: người có tiền sẵn trả giá được."],
@@ -146,8 +146,8 @@ PR.ggcl = {
  rrRate: OC.rrRate,
  giugia: [54, "Giá rao đã giảm khoảng 16,6% trong 12 tháng, nhiều tin cắt lỗ: chưa giữ giá; kỳ vọng khi khu đông dân."],
  buy: [
-  ["ok", "Liền kề Cát Tường, Thịnh Vượng khoảng 14,7–24 tỷ: dòng nhiều tin, trả giá được (nhiều tin cắt lỗ)."],
-  ["warn", "Liền kề Tinh Hoa khoảng 18–38,5 tỷ: đẹp nhất, gần hồ, nhưng đơn giá cao nhất khu."],
+  ["ok", "Liền kề Cát Tường, Thịnh Vượng khoảng 13,9–21 tỷ: dòng nhiều tin, trả giá được (nhiều tin cắt lỗ)."],
+  ["warn", "Liền kề Tinh Hoa khoảng 17–23,5 tỷ: đẹp nhất, gần hồ, nhưng đơn giá cao nhất khu."],
   ["warn", "Shophouse khoảng 14,4–30 tỷ: chỉ mua khi đã thấy khách thuê thật; tiền thuê 10–40 triệu/tháng."],
   ["warn", "Song lập, tứ lập khoảng 29–54 tỷ: vốn lớn, ít tin cho thuê; đơn lập rất ít tin có giá."]
  ],
