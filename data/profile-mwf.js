@@ -1,7 +1,7 @@
-/* Hồ sơ riêng Masteri Waterfront (id "mwf", Vinhomes Ocean Park 1), cập nhật 30/12/2026.
+/* Hồ sơ riêng Masteri Waterfront (id "mwf", Vinhomes Ocean Park 1), cập nhật 31/12/2026.
    Dự án đã bàn giao (Miami 2023, Hawaii 2024), CĐT đã bán hết: chỉ còn mua lại (căn đã có sổ, hoặc chuyển nhượng HĐMB nếu chưa có sổ).
    - Quy mô, diện tích thông thủy từng loại căn: factsheet Masterise Homes (26/10/2022) và trang chính thức masterisehomes.com/masteri-waterfront.
-   - Giá: tin rao bán lại trên Batdongsan (xem 30/12/2026, khoảng 78 tin không trùng), lấy khoảng giữa phần lớn tin, bỏ tin quá cao hoặc quá thấp.
+   - Giá: tin rao bán lại trên Batdongsan (xem 31/12/2026, khoảng 73 tin không trùng), lấy khoảng giữa phần lớn tin, bỏ tin quá cao hoặc quá thấp.
    - Giá thuê: tin rao cho thuê trên Batdongsan (xem 28/12/2026, 33 tin); Studio chưa đủ 3 tin nên không ghi.
    Số liệu chưa xác thực ghi "khoảng" hoặc "cần xác nhận". Giá là giá rao, không phải giá giao dịch.
    File này sửa mục "mwf" có sẵn trong projects-2.js (không thêm dự án mới). */
@@ -15,7 +15,7 @@ Object.assign(P,{
  parent:"op1", conf:"Trung bình",
  alias:["masteri waterfront","waterfront","masteri ocean park","masteri op1","masteri vin 1","masteri gia lam","miami","hawaii","m1 masteri","m2 masteri","m3 masteri","h1 masteri","h2 masteri","h3 masteri","the nomad","the envy","the collection"],
  s:{gia:[70,"Giá rao bán lại 12/2026 phần lớn khoảng 60–68 tr/m² thông thủy, cao hơn giá mở bán 2020–2021 (khoảng 47–58 tr/m²) khoảng 15–25% sau 5 năm. Ngang hoặc thấp hơn Masteri Lakeside cùng khu, cao hơn căn Vinhomes OP1 vì chuẩn bàn giao tốt hơn.",[["Giá rao bán lại","khoảng 60–68 tr/m²"],["Giá mở bán 2020–2021","khoảng 47–58 tr/m²"],["2PN (giá rao)","khoảng 3,3–4,5 tỷ"]]],
-    khan:[56,"3.837 căn, 6 tòa: nguồn hàng bán lại nhiều (khoảng 96 tin rao 12/2026).",[["Tin rao bán","khoảng 96 tin"],["Quy mô","3.837 căn"]]],
+    khan:[56,"3.837 căn, 6 tòa: nguồn hàng bán lại nhiều (khoảng 74 tin rao 12/2026).",[["Tin rao bán","khoảng 74 tin"],["Quy mô","3.837 căn"]]],
     tk:[74,"Đã có cư dân đông, tin mua bán và cho thuê nhiều; 2PN tổng tiền khoảng 3,3–4,5 tỷ vừa túi số đông.",[["Tin cho thuê","khoảng 33 tin"],["Thuê 2PN","khoảng 10–13 tr/tháng"]]],
     tang:[62,"Đã tăng khoảng 15–25% từ lúc mở bán. Dư địa tiếp theo dựa vào cầu Ngọc Hồi, cầu Trần Hưng Đạo (dự kiến 2027).",[["Cầu Ngọc Hồi","mục tiêu 7/2027"]]],
     sp:[74,"1PN+, 2PN tổng tiền khoảng 2,7–4,5 tỷ, dễ ở, dễ cho thuê.",[["1PN+","khoảng 2,7–3,4 tỷ"],["2PN","khoảng 3,3–4,5 tỷ"]]],
@@ -29,7 +29,7 @@ Object.assign(P,{
  comp:[["Masteri Lakeside","Chung cư","67–83 tr/m²","cao","Cùng OP1, cùng thương hiệu, mới hơn.","Gia Lâm, Hà Nội"],
   ["Vinhomes Ocean Park 1","Chung cư","47–73 tr/m²","thap","Cùng khu, chuẩn bàn giao Vinhomes thấp hơn, giá mềm hơn.","Gia Lâm, Hà Nội"]],
  src:[["Masterise Homes – trang chính thức Masteri Waterfront","https://masterisehomes.com/masteri-waterfront/"],["Masterise Homes – factsheet Masteri Waterfront (10/2022)","https://masterisehomes.com/masteri-waterfront/wp-content/uploads/2023/08/Masteri-Waterfront-Factsheet-VIE-26.10.2022-.pdf"],["Batdongsan – bán căn hộ Masteri Waterfront","https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-waterfront"],["Batdongsan – cho thuê căn hộ Masteri Waterfront","https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-masteri-waterfront"]],
- u:{sale:96,rentN:38,units:{"Studio":{p:[1.75,2.2],r:[7,8],k:"warn"},"1PN":{p:[2.75,3.4],r:[7.5,9.5],k:"warn"},"2PN":{p:[3.3,4.6],r:[10,14],k:"ok"},"3PN":{p:[4.6,5.6],r:[15,18],k:"ok"}}}
+ u:{sale:74,rentN:38,units:{"Studio":{p:[1.75,2.2],r:[7,8],k:"warn"},"1PN":{p:[2.75,3.4],r:[7.5,9.5],k:"warn"},"2PN":{p:[3.3,4.6],r:[10,14],k:"ok"},"3PN":{p:[4.6,5.6],r:[15,18],k:"ok"}}}
 });
 function LV0(){ return ["Lãi vay thả nổi","khoảng 13–16%/năm"]; }
 
@@ -37,7 +37,7 @@ function LV0(){ return ["Lãi vay thả nổi","khoảng 13–16%/năm"]; }
 window.DXT_PROFILE = window.DXT_PROFILE || {};
 window.DXT_PROFILE.mwf = {
  kinds: ["hi"],
- updated: "30/12/2026",
+ updated: "31/12/2026",
  short: "MWF",
  /* gom theo phân khu thay cho tòa: trang ghi "phân khu" ở nút chọn */
  twWord: "phân khu",
@@ -101,11 +101,11 @@ window.DXT_PROFILE.mwf = {
    info: "3 tòa: M1 26 tầng (khoảng 517 căn), M2 30 tầng (khoảng 632 căn), M3 26 tầng (khoảng 517 căn). Bàn giao từ quý II/2023. Nằm cạnh The Sapphire, VinUni, hồ Ngọc Trai. Tiện ích riêng: bể bơi trong nhà, vườn trên không, gym, Business Lounge.",
    nice2: "2PN view hồ Ngọc Trai hoặc Malibu, tầng trung trở lên",
    units: {
-    "Studio": {a: [25.4, 35.1], k: "warn", g: {cn: [1.75, 2.2]}, note: "Tin rao 12/2026 (cả dự án, 12 tin): khoảng 1,75–2,2 tỷ, phần lớn ở M2 và Hawaii. Diện tích theo factsheet CĐT."},
+    "Studio": {a: [25.4, 35.1], k: "warn", g: {cn: [1.75, 2.2]}, note: "Tin rao 12/2026 (cả dự án, 11 tin): khoảng 1,75–2,2 tỷ, phần lớn ở M2 và Hawaii. Diện tích theo factsheet CĐT."},
     "1BR+": {a: [41.2, 48.2], k: "warn", g: {cn: [2.75, 3.4]}, note: "Tin rao 12/2026 (cả dự án, 13 tin): phần lớn khoảng 2,75–3,15 tỷ; M3 có tin 2,82 tỷ view Malibu."},
-    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 3, note: "Tin rao 12/2026 (cả dự án, 22 tin): phần lớn khoảng 3,6–3,9 tỷ; M2 view hồ Ngọc Trai rao cao hơn. 3 tin ghi cắt lỗ hoặc bán thấp hơn giá mua (cả dự án): 60 m² 3,6 tỷ ghi cắt lỗ, 62 m² ghi mua hơn 6 tỷ nay bán 3,9 tỷ, 55 m² ghi mua 5 tỷ nay bán 3,75 tỷ."},
-    "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, cut: 2, note: "Tin rao 12/2026 (cả dự án, 17 tin): phần lớn khoảng 3,7–4,45 tỷ. 2 tin ghi cắt lỗ (cả dự án), tin 65 m² view VinUni 4,18 tỷ ghi lỗ 800 triệu."},
-    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, khoảng 14 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc, H2 view hồ khoảng 7,35–8 tỷ. 1 tin ghi cắt lỗ (cả dự án)."},
+    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 3, note: "Tin rao 12/2026 (cả dự án, 23 tin): phần lớn khoảng 3,6–3,9 tỷ; M2 view hồ Ngọc Trai rao cao hơn. 3 tin ghi cắt lỗ hoặc bán thấp hơn giá mua (cả dự án): 60 m² 3,6 tỷ ghi cắt lỗ, 62 m² ghi mua hơn 6 tỷ nay bán 3,9 tỷ, 55 m² ghi mua 5 tỷ nay bán 3,75 tỷ."},
+    "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, cut: 2, note: "Tin rao 12/2026 (cả dự án, 16 tin): phần lớn khoảng 3,7–4,45 tỷ. 2 tin ghi cắt lỗ (cả dự án), tin 65 m² view VinUni 4,18 tỷ ghi lỗ 800 triệu."},
+    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 9 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc, H2 view hồ khoảng 7,35–8 tỷ. 1 tin ghi cắt lỗ (cả dự án)."},
     "3BR+": {a: [97, 106.8], k: "ok", kh: [78, "3PN đặc biệt (căn góc lớn 97–107 m²) chỉ có ở một số trục mỗi tòa, ít hơn hẳn 3PN thường; Batdongsan 12/2026 không có tin rao bán hay cho thuê dòng này. Ít hàng cạnh tranh nhưng tệp mua cũng hẹp.", "ít căn, 0 tin rao 12/2026"], t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
     "Duplex": {a: [129.6, 153.3], k: "warn", kh: [86, "Duplex rất ít căn trong cả dự án (OneHousing ghi khu Hawaii chỉ có 2 căn, ở tòa H2 tầng 36–37; trang khác ghi cả dự án 3 căn hoặc 8 căn); 12/2026 không có tin rao bán hay cho thuê duplex. Căn 129–140 m² đang rao là căn đập thông, không phải duplex. Rất hiếm, nhưng tổng tiền lớn nên tệp mua hẹp.", "khoảng 2–8 căn tùy nguồn, 0 tin rao 12/2026"], t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026; rất ít căn, tệp mua hẹp."}
    },
@@ -119,11 +119,11 @@ window.DXT_PROFILE.mwf = {
    info: "3 tòa: H1 The Nomad 26 tầng (563 căn), H2 The Envy 38 tầng (1.045 căn), H3 The Collection 26 tầng (563 căn). Bàn giao năm 2024. Tiện ích riêng: bể bơi 4 mùa trên mái, vườn trên không, gym, sân chơi thú cưng, golf 3D. H2 là tòa cao nhất, giá rao nhỉnh hơn.",
    nice2: "2PN view hồ Lagoon hoặc công viên, tầng trung trở lên; H2 tầng cao",
    units: {
-    "Studio": {a: [25.4, 35.1], k: "warn", g: {cn: [1.75, 2.2]}, note: "Tin rao 12/2026 (cả dự án, 12 tin): khoảng 1,75–2,2 tỷ, nhiều tin ở H2."},
+    "Studio": {a: [25.4, 35.1], k: "warn", g: {cn: [1.75, 2.2]}, note: "Tin rao 12/2026 (cả dự án, 11 tin): khoảng 1,75–2,2 tỷ, nhiều tin ở H2."},
     "1BR+": {a: [41.2, 48.2], k: "warn", g: {cn: [2.75, 3.4]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 13 tin): phần lớn khoảng 2,75–3,15 tỷ. 1 tin H1 ghi cắt lỗ, 2,74 tỷ."},
-    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 0, note: "Tin rao 12/2026 (cả dự án, 22 tin): phần lớn khoảng 3,6–3,9 tỷ; H2 rao cao hơn mặt bằng. Tin H1 55 m² 3,6 tỷ ghi cắt lỗ đã gỡ (30/12)."},
-    "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, note: "Tin rao 12/2026 (cả dự án, 17 tin): phần lớn khoảng 3,7–4,45 tỷ."},
-    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, note: "Tin rao 12/2026 (cả dự án, khoảng 14 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc H2 view hồ khoảng 7,35–8 tỷ, H1 tầng trung view công viên khoảng 5,8 tỷ."},
+    "2BR": {a: [54.2, 62.8], k: "warn", g: {cn: [3.3, 4.5]}, cut: 1, note: "Tin rao 12/2026 (cả dự án, 23 tin): phần lớn khoảng 3,6–3,9 tỷ; H2 rao cao hơn mặt bằng. 1 tin H1 55 m² 3,6 tỷ ghi cắt lỗ, đăng lại ngày 31/12."},
+    "2BR+": {a: [63.3, 65], k: "ok", g: {cn: [3.5, 4.6]}, note: "Tin rao 12/2026 (cả dự án, 16 tin): phần lớn khoảng 3,7–4,45 tỷ."},
+    "3BR": {a: [74.6, 79.8], k: "ok", g: {cn: [4.6, 8.0]}, note: "Tin rao 12/2026 (cả dự án, 9 tin): phần lớn khoảng 4,6–5,4 tỷ; căn góc H2 view hồ khoảng 7,35–8 tỷ, H1 tầng trung view công viên khoảng 5,8 tỷ."},
     "3BR+": {a: [97, 106.8], k: "ok", kh: [78, "3PN đặc biệt (căn góc lớn 97–107 m²) chỉ có ở một số trục mỗi tòa, ít hơn hẳn 3PN thường; Batdongsan 12/2026 không có tin rao bán hay cho thuê dòng này. Ít hàng cạnh tranh nhưng tệp mua cũng hẹp.", "ít căn, 0 tin rao 12/2026"], t: "3PN đặc biệt (căn góc lớn)", note: "Factsheet CĐT: 3PN đặc biệt 97–106,8 m². Chưa thấy tin rao 12/2026; giá ước theo đơn giá bán lại của dự án."},
     "Duplex": {a: [129.6, 153.3], k: "warn", kh: [86, "Duplex rất ít căn trong cả dự án (OneHousing ghi khu Hawaii chỉ có 2 căn, ở tòa H2 tầng 36–37; trang khác ghi cả dự án 3 căn hoặc 8 căn); 12/2026 không có tin rao bán hay cho thuê duplex. Căn 129–140 m² đang rao là căn đập thông, không phải duplex. Rất hiếm, nhưng tổng tiền lớn nên tệp mua hẹp.", "khoảng 2–8 căn tùy nguồn, 0 tin rao 12/2026"], t: "Duplex", note: "Factsheet CĐT: Duplex 129,6–153,3 m². Chưa thấy tin rao 12/2026."}
    },
@@ -173,7 +173,7 @@ window.DXT_PROFILE.mwf = {
  cpshNote: "Phí quản lý khoảng 16.000 đ/m² (Masteri) cộng khoảng 4.700 đ/m² (tiện ích Vinhomes), khoảng 20.700 đ/m²/tháng chưa VAT (trang môi giới, chưa có biểu phí chính thức).",
  gia: [70, "Giá rao bán lại 12/2026 phần lớn khoảng 60–68 triệu/m² thông thủy; mở bán 2020–2021 khoảng 47–58 triệu/m². Ngang hoặc thấp hơn Masteri Lakeside, cao hơn căn Vinhomes cùng khu. Giá đã phản ánh việc đã bàn giao, cư dân đông."],
  giaBig: "Dòng căn lớn (3PN, 3PN đặc biệt): ít căn, chủ đa phần ở thực nên ít bán cắt lỗ.",
- tk: [74, "Đã có sổ hoặc đã bàn giao nên mua bán, vay ngân hàng dễ hơn căn chưa bàn giao. Khoảng 96 tin bán, 33 tin thuê (12/2026): thanh khoản tốt nhưng cũng nhiều hàng cạnh tranh, nhất là 2PN thường."],
+ tk: [74, "Đã có sổ hoặc đã bàn giao nên mua bán, vay ngân hàng dễ hơn căn chưa bàn giao. Khoảng 74 tin bán, 33 tin thuê (12/2026): thanh khoản tốt nhưng cũng nhiều hàng cạnh tranh, nhất là 2PN thường."],
  who: {
   small: "Người mua lại dòng nhỏ (Studio, 1PN+): nhà đầu tư cho thuê (sinh viên VinUni, chuyên gia KCN Hưng Yên), người trẻ mua căn đầu tiên.",
   mid: "Người mua lại 1PN+, 2PN: gia đình trẻ, người làm ở phía Đông Hà Nội, người từ nội đô chuyển sang cần không gian xanh.",
@@ -188,7 +188,7 @@ window.DXT_PROFILE.mwf = {
   "3BR+": "Người mua lại 3PN đặc biệt (căn góc lớn): gia đình đông người, nhiều thế hệ, tài chính khá, mua để ở lâu dài. Ít người bán, nhưng cũng ít người đủ tiền mua.",
   "Duplex": "Người mua lại Duplex: gia đình tài chính mạnh muốn không gian như nhà riêng trong khu căn hộ, chủ doanh nghiệp. Tệp rất hẹp: dự án gần như không có tin mua bán duplex nên bán lại có thể lâu. Người thuê: rất ít, người đủ tiền thường mua luôn hoặc ở biệt thự liền kề trong Ocean Park nếu thích rộng."
  },
- khanTxt: [58, "Dự án lớn (3.837 căn, 6 tòa), khoảng 96 tin rao bán 12/2026: nguồn hàng bán lại nhiều, khi thị trường xuống phải cạnh tranh giá với nhiều căn cùng loại."],
+ khanTxt: [58, "Dự án lớn (3.837 căn, 6 tòa), khoảng 74 tin rao bán 12/2026: nguồn hàng bán lại nhiều, khi thị trường xuống phải cạnh tranh giá với nhiều căn cùng loại."],
  bigHold: [6, "Căn lớn (3PN, 3PN đặc biệt, căn góc) giữ giá tốt hơn: ít căn trong tòa, đa phần người mua để ở nên ít người bán."],
  nice2: "2PN view hồ (Ngọc Trai, Lagoon) hoặc công viên, tầng trung trở lên; tránh 2PN nhìn tòa đối diện hoặc sát cao tốc",
  chuky: [66, "Thị trường 12/2026: lãi vay thả nổi phổ biến khoảng 13–16%/năm; gói ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu. Căn đã bàn giao, giá đã điều chỉnh từ đỉnh ở một số tin, có cửa trả giá."],
@@ -205,7 +205,7 @@ window.DXT_PROFILE.mwf = {
  rentNote: "giá rao cho thuê đúng loại căn tại Masteri Waterfront (Batdongsan 12/2026)",
  rr: [86, "Đã bàn giao nên không có rủi ro tiến độ, chất lượng nhìn được tận nơi. Rủi ro chính khi mua lại: giấy tờ của bên bán (sổ, HĐMB, khoản vay đang thế chấp), nội thất và hiện trạng căn."],
  rrRate: "Khoản vay ngân hàng tự thu xếp: lãi ưu đãi cố định khoảng 5,8–10%/năm trong 12–36 tháng đầu (thị trường 12/2026), sau đó thả nổi khoảng 13–16%/năm.",
- giugia: [78, "Thương hiệu Masteri, đã bàn giao, cư dân đông, nằm ở lõi Ocean Park 1: giữ giá tốt hơn căn Vinhomes cùng khu. Tin cắt lỗ ít (khoảng 7/78 tin 12/2026)."],
+ giugia: [78, "Thương hiệu Masteri, đã bàn giao, cư dân đông, nằm ở lõi Ocean Park 1: giữ giá tốt hơn căn Vinhomes cùng khu. Tin cắt lỗ ít (khoảng 8/73 tin 12/2026)."],
  buy: [
   ["ok", "2BR+ khoảng 3,5–4,6 tỷ: thêm phòng đa năng, giá nhỉnh hơn 2PN thường không nhiều; hợp gia đình trẻ ở lâu dài."],
   ["ok", "3BR phần lớn khoảng 4,6–5,4 tỷ (căn góc view hồ tới khoảng 8 tỷ): ít căn, chủ đa phần ở thực, ít bán cắt lỗ; tổng tiền vẫn vừa túi người mua ở phía Đông."],
